@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'">
+<title>@@TITLE@@</title>
+<style>
+:root{--paper:#faf5e9;--forest:#123f38;--brass:#995724;--line:#d6c5a6;color:#213830;font:18px/1.52 Georgia,"Times New Roman",serif;background:#eae3d5}
+*{box-sizing:border-box}
+body{margin:0}
+main{margin:auto;width:min(1200px,100%)}
+a{color:#086256;text-decoration-color:#bc8648;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:4px solid #ffa630;outline-offset:3px}
+a:hover{color:#a24419}
+section{background:var(--paper);margin:0 0 32px;box-shadow:0 5px 30px #291e0e17}
+.tree{position:relative;isolation:isolate;overflow:hidden;width:1200px;height:840px;display:block;background:linear-gradient(#0c251fee,#15241940 19%,#2816000c 61%,#182e2244 83%,#101d16f7),url("@@OAK@@") center/cover;color:var(--paper)}
+.tree svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;fill:none;stroke:#ffedb0;stroke-width:4.5;filter:drop-shadow(1px 1px 1px #221403) drop-shadow(-1px -1px 1px #221403)}
+.dash{stroke-dasharray:10 8}
+header,footer{position:absolute;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{top:22px;padding-bottom:13px;border-bottom:1px solid #f3e4be80}
+footer{bottom:21px;font:16px/1.3 Arial,sans-serif}
+header a,footer a{color:inherit;font:17px Arial,sans-serif;text-decoration-color:#fff0ba}
+header a:hover,footer a:hover{color:#ffe7a8}
+h1{font-weight:normal;font-size:40px;line-height:1.2;letter-spacing:.01em;margin:0}
+.card{display:flex;position:absolute;align-items:center;justify-content:center;flex-direction:column;text-align:center;border-radius:6px;width:266px;height:124px;background:#fdf8eaf7;padding:8px 10px;border:1px solid #fff5cf;outline:1px solid #bd9867;outline-offset:-5px;box-shadow:0 5px 14px #071a1657;color:var(--forest);text-decoration:none;line-height:1.08;overflow-wrap:anywhere}
+.card strong{display:block;font-size:21px;font-weight:normal}
+.card span{display:block;font:15px/1.15 Arial,sans-serif;margin-top:5px;color:#704624}
+.card.root,.card:hover{color:#fff9dc;background:#113c35;outline-color:#dfbb7c}
+.card.root span,.card:hover span{color:#ffe4ad}
+.chapter{padding:54px 8%;overflow-wrap:anywhere}
+h2,h3{font-weight:normal;color:var(--forest);line-height:1.18;break-after:avoid}
+h2{margin:0 0 .65em;font-size:40px;padding:16px 0;border-block:1px solid var(--line)}
+h3{font-size:27px;margin:10px 0}
+h3 strong{font-weight:normal}
+h3 span{display:block;font:17px/1.5 Arial,sans-serif;color:var(--brass);margin:6px 0}
+p{white-space:pre-line;margin:.55em 0;widows:3;orphans:3}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-bottom:35px}
+nav a{padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;break-inside:avoid}
+article{border-top:1px solid var(--line);padding:18px 0;break-inside:avoid}
+article:first-of-type{border:0}
+small,article a,.back{font:15px/1.35 Arial,sans-serif}
+small{color:var(--brass);break-after:avoid;display:block}
+.maybe{padding:.7em 1em;border-left:3px solid #af6b31;background:#f2e5ca}
+img,video,audio{max-width:100%;max-height:530px;display:block;margin:auto}
+img{cursor:zoom-in}
+.media{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;margin-top:18px;align-items:start}
+.media.long{display:block}
+.media.long small{margin-top:18px}
+.back{float:right;clear:both;margin:10px 0 8px 20px}
+:target:not(section){box-shadow:inset 3px 0 #c38e4d;padding-left:20px}
+aside{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;padding:9px;background:var(--forest);color:white;font:15px Arial;position:sticky;top:0;z-index:10}
+aside a{color:#ffefcc}
+button{cursor:pointer;padding:5px 12px;border:1px solid #f1e2c1;color:inherit;background:transparent;border-radius:4px}
+dialog{padding:10px;max-width:95vw;background:#fffbed;border:0}
+dialog::backdrop{background:#182d28eb}
+dialog img{max-width:100%;max-height:88vh;cursor:zoom-out}
+@media screen{
+  :target{scroll-margin-top:90px}
+  .tree{transform-origin:top left}
+  .frame{overflow:auto;margin-bottom:20px}
+  .frame .tree{margin:0}
+  .tree h1{max-width:calc(100% - 190px)}
+}
+@media(max-width:730px){nav,.media{display:block}nav a{display:block}.chapter{padding:24px}h2{font-size:30px}aside{gap:7px}}
+@page{size:1200px 840px;margin:48px 65px 56px;@bottom-center{content:counter(page);font:15px Georgia;color:#855129}}
+@page tree{size:1200px 840px;margin:0;@bottom-center{content:none}}
+@media print{
+  html,body,main{margin:0;width:auto;background:var(--paper);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .screen,dialog{display:none!important}
+  section{margin:0;box-shadow:none}
+  .tree{page:tree;break-after:page;transform:none!important}
+  .frame{display:contents}
+  .chapter{break-before:page;padding:0}
+  .back{float:none;display:block;text-align:right;margin:0;break-after:avoid}
+  h3{margin-top:4px}
+  article{padding:12px 0}
+  .bio p{margin:.3em 0}
+  :target:not(section){padding-left:0;box-shadow:none}
+  .media{break-inside:avoid}
+  .media.long,article.long{break-inside:auto}
+  article.long p{break-inside:auto}
+  img{max-height:450px}
+  video,audio{display:none}
+}
+</style>
+<body>
+<aside class="screen"><a href="#home">К корню</a><a href="#contents">Содержание</a>
+<button id="zoom">Увеличить дерево</button><span>Поиск по книге · Ctrl/⌘ F</span></aside>
+<main id="home">@@BODY@@</main>
+<dialog aria-label="Увеличенное изображение"><img alt="Закрыть по щелчку"></dialog>
+<script>
+"use strict";
+const one = sel => document.querySelector(sel), all = sel => [...document.querySelectorAll(sel)];
+const root = one(".tree").id;
+for (const item of all("article")) {
+  const back = document.createElement("a");
+  back.className = "back"; back.href="#"+root; back.textContent = "К дереву ↑";
+  item.prepend(back);
+  if(item.offsetHeight>680){
+    item.classList.add("long");
+    item.querySelector(".media")?.classList.add("long");
+  }
+}
+let large=false;
+function resize(){
+  for (const t of all(".tree")){
+    const wrap=t.parentNode;
+    const scale=large ? 1 : Math.min(1,wrap.clientWidth/1200);
+    t.style.transform="scale("+scale+")";
+    wrap.style.height=(840*scale)+"px";
+    wrap.style.overflow=scale===1?"auto":"hidden";
+  }
+}
+for (const t of all(".tree")){
+  const wrap=document.createElement("div"); wrap.className="frame";
+  t.before(wrap);wrap.append(t);
+  for(const c of t.querySelectorAll(".card")){
+    for(let n=21;n>=15;n--){
+      c.querySelector("strong").style.fontSize=n+"px";
+      if(c.scrollHeight<=c.clientHeight) break;
+    }
+  }
+}
+resize(); window.addEventListener("resize",resize);
+one("#zoom").onclick=()=>{
+  large=!large; resize();
+  one("#zoom").textContent=large?"Вписать дерево":"Увеличить дерево";
+};
+const dlg=one("dialog");
+for(const img of all("article img")){
+  img.tabIndex=0;
+  img.onclick=()=>{dlg.querySelector("img").src=img.src;dlg.showModal()};
+  img.onkeydown=e=>{if(e.key==="Enter")img.click()};
+}
+dlg.onclick=()=>dlg.close();
+function audit(){
+  for(const item of all("article")) if(item.offsetHeight>680){item.classList.add("long");item.querySelector(".media")?.classList.add("long")}
+  const bad=[];
+  for (const a of all('a[href^="#"]')) if(!document.getElementById(a.hash.slice(1)))bad.push(a.hash);
+  for (const img of all("article img")) if(!img.naturalWidth)bad.push(img.alt);
+  for (const t of all(".tree")){
+    const cards=[...t.querySelectorAll(".card,header,footer")];
+    for(const [i,c] of cards.entries()){
+      const b=c.getBoundingClientRect();
+      if(c.scrollHeight>c.clientHeight+1||c.scrollWidth>c.clientWidth+1)bad.push(c.textContent);
+      for(const a of cards.slice(i+1)){
+        const d=a.getBoundingClientRect();
+        if(b.left<d.right&&d.left<b.right&&b.top<d.bottom&&d.top<b.bottom)bad.push(t.id);
+      }
+    }
+  }
+  return bad;
+}
+</script></body></html>

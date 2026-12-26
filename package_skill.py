@@ -1,0 +1,59 @@
+"""Сборка двух переносимых вариантов только из явно перечисленных файлов."""
+
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+ROOT = Path(__file__).resolve().parent
+NAME = "empire-ussr-genealogy"
+SOURCE = ROOT / "skills" / NAME
+GUIDES = ["intake", "evidence", "sources", "regions", "letters", "book"]
+FILES = [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "assets/layout.htm",
+    "assets/oak.png",
+    "assets/CREDITS.md",
+    "assets/note.png",
+    "assets/example.json",
+    "scripts/project.py",
+    "scripts/book.py",
+    "scripts/requirements.txt",
+] + [f"references/{name}.md" for name in GUIDES]
+
+
+def main():
+    out = ROOT / "dist"
+    out.mkdir(exist_ok=True)
+    with ZipFile(out / (NAME + ".zip"), "w", compression=ZIP_DEFLATED) as z:
+        for name in FILES:
+            path = SOURCE / name
+            if path.is_symlink() or SOURCE.resolve() not in path.resolve().parents:
+                raise ValueError(name)
+            z.write(path, NAME + "/" + name)
+        z.write(ROOT / "LICENSE", NAME + "/LICENSE")
+    header = (SOURCE / "SKILL.md").read_text(encoding="utf8").split("---", 2)[-1]
+    # Текстовые чаты получают все справочники в едином документе без необходимости
+    # читать соседние файлы или исполнять программы.
+    header = header.replace(
+        "# Родословная",
+        "# Родословная\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+    )
+    import re
+
+    header = re.sub(r"\[([^]]+)\]\(references/[^)]+\)", r"\1", header)
+    parts = [header] + [
+        (SOURCE / f"references/{name}.md").read_text(encoding="utf8") for name in GUIDES
+    ]
+    parts.extend(
+        [
+            "# Учебные данные\n\n```json\n"
+            + (SOURCE / "assets/example.json").read_text(encoding="utf8")
+            + "\n```",
+            (ROOT / "LICENSE").read_text(encoding="utf8"),
+        ]
+    )
+    (out / (NAME + ".md")).write_text("\n\n---\n\n".join(parts), encoding="utf8")
+
+
+if __name__ == "__main__":
+    main()

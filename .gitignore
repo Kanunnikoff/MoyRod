@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+dist/
+family.json
+plan.csv
+requests.csv
+letters/
+originals/
+media/
+history/
+tmp/
+notes/
+book.htm
+book.pdf
