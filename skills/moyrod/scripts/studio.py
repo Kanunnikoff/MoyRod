@@ -13,6 +13,7 @@ from string import Template
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ROUTES = {
+    "international": "international",
     "proofdesk": "proofdesk",
     "budget": "budget",
     "matches": "matches",
@@ -71,6 +72,7 @@ python scripts/studio.py КОМАНДА [параметры]
   matches                   Генетическая генеалогия
   budget                    Расходы и проверка результата
   proofdesk                 Ручная проверка родственных связей
+  international             Языки исследования
   guide [раздел]            список тем или один справочник
 
 Исследование · import, team, watch, language, early, parish, research,

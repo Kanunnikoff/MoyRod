@@ -1,0 +1,42 @@
+{
+  "ru": [
+    "Кого ищем и какую связь проверяем первой?",
+    "Какие имена, фамилии до брака, даты и места известны?",
+    "Кто входил в семью и где учился, работал или служил?",
+    "Какие документы сохранились и в чём расходятся воспоминания?",
+    "Что уже проверено и от кого ждём ответ?",
+    "Используйте псевдонимы для живущих. Какие сведения оставить закрытыми?"
+  ],
+  "en": [
+    "Who are we looking for and which relationship comes first?",
+    "Which names, birth surnames, dates and places do you know?",
+    "Who was in the family? Where did they study, work or serve?",
+    "Which records survive and where do memories differ?",
+    "What have you checked and whose reply are you waiting for?",
+    "Use aliases for living people. What should remain private?"
+  ],
+  "uk": [
+    "Кого шукаємо і який родинний зв’язок перевіряємо спочатку?",
+    "Які імена, дошлюбні прізвища, дати та місця відомі?",
+    "Хто був у родині, де навчався, працював чи служив?",
+    "Які документи збереглися і в чому різняться спогади?",
+    "Що вже перевірено і від кого чекаємо відповіді?",
+    "Для живих людей використовуйте псевдоніми. Що має залишитися приватним?"
+  ],
+  "pl": [
+    "Kogo szukamy i jakie pokrewieństwo sprawdzamy najpierw?",
+    "Jakie imiona, nazwiska rodowe, daty i miejsca są znane?",
+    "Kto należał do rodziny? Gdzie się uczył, pracował lub służył?",
+    "Jakie dokumenty się zachowały i czym różnią się wspomnienia?",
+    "Co już sprawdzono i na czyją odpowiedź czekamy?",
+    "Użyj pseudonimów osób żyjących. Co ma pozostać prywatne?"
+  ],
+  "de": [
+    "Wen suchen wir und welche Verwandtschaft prüfen wir zuerst?",
+    "Welche Namen, Geburtsnamen, Daten und Orte sind bekannt?",
+    "Wer gehörte zur Familie? Wo gingen die Personen zur Schule, wo arbeiteten oder dienten sie?",
+    "Welche Dokumente gibt es und wo unterscheiden sich die Erinnerungen?",
+    "Was wurde schon geprüft und von wem steht eine Antwort aus?",
+    "Verwenden Sie für lebende Menschen Pseudonyme. Was soll vertraulich bleiben?"
+  ]
+}

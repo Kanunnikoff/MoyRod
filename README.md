@@ -1,5 +1,7 @@
 # Мой Род · Российская империя и СССР
 
+[English](README.en.md)
+
 Навык для ИИ, который помогает найти сведения о предках, проверить родственные связи и собрать семейную книгу. Начать можно с одного имени, названия деревни или подписи на обороте фотографии.
 
 **[Скачать навык ZIP](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/MoyRod.zip)** · [Инструкция для чата](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/MoyRod.md) · [Полистать книгу в PDF](demo/example.pdf) · [История выпусков](https://github.com/Kanunnikoff/MoyRod/releases)
@@ -56,6 +58,8 @@ HTM работает без сети. В PDF сохраняются перехо
 - [Расходы и проверка результата](skills/moyrod/references/budget.md) · `budget`. Сопоставление сметы с бюджетом, ожидаемыми ответами и вопросом о родстве.
 
 - [Ручная проверка родственных связей](skills/moyrod/references/proofdesk.md) · `proofdesk`. Интерактивная сверка каждой связи с источниками, пометками и переносом решений между сеансами.
+
+- [Языки исследования](skills/moyrod/references/international.md) · `international`. Английское руководство и вопросы для начала исследования на пяти языках.
 
 ## С чего продолжить поиск
 
