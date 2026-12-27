@@ -80,11 +80,62 @@ def install(root, dest):
     return len(files)
 
 
+def chapters():
+    text = (ROOT / "references/course.md").read_text(encoding="utf-8")
+    for part in text.split("\n## ")[1:]:
+        if "\n? " not in part:
+            continue
+        body, test = part.split("\n? ", 1)
+        lines = test.strip().splitlines()
+        options = [s[2:] for s in lines if s.startswith(("- ", "+ "))]
+        (correct,) = [i for i, s in enumerate(lines[1:], 1) if s.startswith("+ ")]
+        yield body.strip(), lines[0], options, correct, lines[-1][2:]
+
+
+def course(args):
+    from deskio import load, emit
+
+    tasks = list(chapters())
+    selected = list(range(1, len(tasks) + 1))
+    if args.lesson is not None:
+        selected = [args.lesson]
+    elif args.retry:
+        selected = load(args.retry)["repeat"]
+    if not isinstance(selected, list) or any(
+        type(i) != int or not 1 <= i <= len(tasks) for i in selected
+    ):
+        raise ValueError("Уточните номера уроков")
+    repeat = []
+    for n in selected:
+        body, q, options, correct, why = tasks[n - 1]
+        print(body, "\n\n", q)
+        for i, opt in enumerate(options, 1):
+            print(i, opt)
+        try:
+            value = input("Ответ · ").strip()
+        except EOFError:
+            repeat.extend(selected[selected.index(n) :])
+            break
+        if value != str(correct):
+            repeat.append(n)
+        print("Разбор ·", options[correct - 1], "\n", why, "\n")
+    emit(
+        dict(total=len(selected), passed=len(selected) - len(repeat), repeat=repeat),
+        args.out,
+    )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("check", "install", "lesson"))
+    p.add_argument("action", choices=("check", "install", "lesson", "course"))
     p.add_argument("destination", nargs="?")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--lesson", type=int)
+    g.add_argument("--retry")
+    p.add_argument("--out")
     a = p.parse_args()
+    if a.action == "course":
+        return course(a)
     try:
         if a.action == "install":
             if not a.destination:

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 NAME = "moyrod"
 SOURCE = ROOT / "skills" / NAME
 GUIDES = [
+    "course",
     "mission",
     "firststeps",
     "international",

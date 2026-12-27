@@ -179,3 +179,5 @@ python "$S/scripts/studio.py" build "$D"
 Команда `python -m unittest discover -s tests -v` запускает проверки. Команда `python package_skill.py` собирает навык, полную и краткую инструкции и отдельные справочники в `dist/`. Для расширенных проверок распознавания, архивных описей и семейных записей см. [работу со снимками](skills/moyrod/references/reading.md), [описями](skills/moyrod/references/inventories.md) и [медиаматериалами](skills/moyrod/references/memory.md).
 
 Историю изменений ведём в [описаниях выпусков на GitHub](https://github.com/Kanunnikoff/MoyRod/releases). В README поддерживаем актуальные инструкции, примеры и ссылки на руководства.
+
+[Учебник практической генеалогии](skills/moyrod/references/course.md) · `python scripts/studio.py firststeps course`. Двенадцать занятий с разбором и повторением трудных мест.
