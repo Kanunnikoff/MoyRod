@@ -70,18 +70,34 @@ class Profiles(unittest.TestCase):
             page.on("pageerror", lambda ex: errors.append(str(ex)))
             page.set_content(self.b.html())
             self.assertEqual(page.evaluate("audit()"), [])
-            node = page.locator(".card[data-pid=P4]").first
-            node.hover()
-            selected = page.locator(".tree .mr-line").evaluate_all(
-                "els=>els.map(x=>x.dataset.parent)"
-            )
-            self.assertEqual(set(selected), {"P4", "P2"})
+            def check_selection(edges):
+                # Проверяем каждый экземпляр связи на всех листах и обе её стороны.
+                active = page.locator(".tree .mr-line").evaluate_all(
+                    "els=>els.map(x=>x.dataset.parent+'-'+x.dataset.child)"
+                )
+                self.assertEqual(set(active), edges)
+                self.assertFalse(page.locator(".tree .dash.mr-line").count())
+                cards = page.locator(".tree .mr-ancestor").evaluate_all(
+                    "els=>els.map(x=>x.dataset.pid)"
+                )
+                self.assertEqual(set(cards), {e.split("-")[0] for e in edges})
+                for edge in edges:
+                    parent, child = edge.split("-")
+                    selector = f"[data-parent={parent}][data-child={child}]"
+                    self.assertEqual(page.locator(selector + ":not(.mr-line)").count(), 0)
+
+            root = page.locator(".card[data-pid=P1]").first
+            root.hover()
+            check_selection({"P2-P1", "P3-P1", "P4-P2", "P5-P2", "P6-P3", "P7-P3"})
             page.mouse.move(0, 0)
-            self.assertEqual(page.locator(".mr-line").count(), 0)
+            check_selection(set())
+            node = page.locator(".card[data-pid=P2]").first
             node.focus()
-            self.assertGreater(page.locator(".mr-line").count(), 0)
+            check_selection({"P4-P2", "P5-P2"})
             node.blur()
-            self.assertEqual(page.locator(".mr-line").count(), 0)
+            check_selection(set())
+            page.locator(".card[data-pid=P4]").first.hover()
+            check_selection(set())
             self.assertTrue(
                 page.locator("#person-P3 [data-preview] img").evaluate(
                     "e=>e.naturalWidth>0"

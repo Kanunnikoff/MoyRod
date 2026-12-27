@@ -18,7 +18,7 @@
 .mr-map b{margin-right:.5em}
 @media screen{
  .tree svg path.mr-line{stroke:#55fff0;stroke-width:8}
- .tree .card.mr-child{outline:4px solid #55fff0}
+ .tree .card.mr-ancestor{outline:4px solid #55fff0}
  .tree .card[data-pid]:focus-visible{outline:4px solid #fff}
  .chapter .bio{margin-block:34px;padding:clamp(16px,3vw,36px);border:1px solid #d8cbb5;border-top:4px solid #245545;border-radius:6px;background:#fffdf7}
 }
