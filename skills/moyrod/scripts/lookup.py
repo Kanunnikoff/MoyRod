@@ -125,22 +125,122 @@ def records(raw, ext, encoding):
     return text.splitlines()
 
 
-def scan(raw, ext, names, place="", unit="", encoding="utf-8-sig"):
+def forms(name):
+    """Только регулярные модели. Обратный вывод мужской формы неоднозначен."""
+    if " " in name:
+        return set()
+    if name.endswith(("ский", "цкий", "ская", "цкая")):
+        return {
+            name[:-2] + x
+            for x in (
+                "ий",
+                "ого",
+                "ому",
+                "им",
+                "ом",
+                "ая",
+                "ой",
+                "ую",
+                "ие",
+                "их",
+                "ими",
+            )
+        }
+    base = name[:-1] if name.endswith(("ова", "ева", "ина", "ына")) else name
+    if len(base) >= 4 and base.endswith(("ов", "ев", "ин", "ын")):
+        return {
+            base + x
+            for x in ("", "а", "у", "ым", "е", "ой", "ою", "ых", "ыми", "ы", "ым", "у")
+        }
+    return set()
+
+
+# Одно визуально близкое начертание. Не приравниваем похожие фамилии.
+LOOKALIKES = (
+    "ип",
+    "пн",
+    "ле",
+    "о0o",
+    "з3",
+    "в8b",
+    "аa",
+    "рp",
+    "хx",
+    "кk",
+    "уy",
+    "тt",
+    "нh",
+    "сc",
+    "еe",
+    "шщ",
+    "ьъ",
+)
+
+
+def similar(a, b):
+    if len(a) < 5 or len(a) != len(b):
+        return False
+    changes = [(x, y) for x, y in zip(a, b) if x != y]
+    return len(changes) == 1 and any(
+        all(c in group for c in changes[0]) for group in LOOKALIKES
+    )
+
+
+def scan(
+    raw, ext, names, place="", unit="", encoding="utf-8-sig", *, mode="forms", window=0
+):
     variants = list(filter(None, map(fold, names)))
     filters = list(filter(None, map(fold, [place, unit])))
     if not (variants or filters):
         raise ValueError("Задайте имя, часть или место")
+    if (
+        mode not in {"exact", "forms", "ocr"}
+        or window not in range(4)
+        or (window and ext != ".txt")
+    ):
+        raise ValueError("Соседние строки допустимы только для текста, от 0 до 3")
+    patterns = {n: n for n in variants}
+    if mode != "exact":
+        for v in variants:
+            for form in sorted(forms(v)):
+                patterns.setdefault(form, v)
     rows = records(raw, ext, encoding)
+    keys = [fold(row) for row in rows]
     hits = []
-    for i, line in enumerate(rows, 1):
-        key = fold(line)
-        if not all(f in key for f in filters):
+    for i, key in enumerate(keys):
+        lo = max(0, i - window)
+        hi = min(len(rows), i + 1 + window)
+        context = " " + " ".join(keys[lo:hi]) + " "
+        if not all(" " + f + " " in context for f in filters):
             continue
-        match = next((v for v in variants if v in key), None)
-        if variants and not match:
+        item = None
+        for form, v in patterns.items():
+            if " " + form + " " in " " + key + " ":
+                item = (v, "exact" if form == v else "form")
+                break
+        if not item and mode == "ocr":
+            item = next(
+                (
+                    (v, "ocr")
+                    for token in key.split()
+                    for f, v in patterns.items()
+                    if similar(f, token)
+                ),
+                None,
+            )
+        if variants and not item:
             continue
-        # Не возвращаем полный текст строки с возможными контактами третьих лиц.
-        hits.append({"row": i, "variant": match, "status": "candidate"})
+        v, reason = item or (None, "filter")
+        hits.append(
+            dict(
+                row=i + 1,
+                variant=v,
+                status="candidate",
+                match=reason,
+                span=[lo + 1, hi],
+                context_only=any(" " + f + " " not in " " + key + " " for f in filters),
+            )
+        )
     return {
         "state": "fragments" if rows else "unread",
         "sha256": hashlib.sha256(raw).hexdigest(),
@@ -181,6 +281,8 @@ def main():
     p.add_argument("--name", action="append", default=[])
     for f in ("place", "unit", "dgs", "url"):
         p.add_argument("--" + f, default="")
+    p.add_argument("--mode", choices=["exact", "forms", "ocr"], default="forms")
+    p.add_argument("--window", type=int, default=0)
     p.add_argument("--encoding")
     p.add_argument("--out", type=Path)
     g = p.add_mutually_exclusive_group()
@@ -204,7 +306,14 @@ def main():
                 enc = "cp1251"
         try:
             result["review"] = scan(
-                raw, ext, a.name, a.place, a.unit, a.encoding or enc
+                raw,
+                ext,
+                a.name,
+                a.place,
+                a.unit,
+                a.encoding or enc,
+                mode=a.mode,
+                window=a.window,
             )
         except (ValueError, LookupError) as e:
             p.error(f"Проверьте формат и кодировку (--encoding). {e}")
