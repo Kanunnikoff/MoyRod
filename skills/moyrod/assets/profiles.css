@@ -1,0 +1,39 @@
+.bio h4{font:normal 23px Georgia,serif;color:#814527;margin:22px 0 8px;break-after:avoid}
+.mr-event{display:grid;grid-template-columns:135px auto;gap:14px;padding:10px 0;border-top:1px solid #d9cdb9;break-inside:avoid}
+.mr-event b,.mr-map b{font:600 15px system-ui;color:#7b4124}
+.mr-event p{margin:.25em 0}
+.mr-photos{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.mr-facsimile{flex:1 1 230px;padding:12px;border:1px solid #d8c9b1;background:#fffcf5;margin:0;break-inside:avoid}
+.mr-facsimile img{max-height:195px;margin:8px auto;object-fit:contain}
+.mr-facsimile figcaption,.mr-map li{font:15px/1.5 system-ui}
+.mr-scroll{overflow:auto;border:1px solid #c9c6ae;margin:15px 0 6px;break-inside:avoid}
+.mr-map svg{width:100%;display:block;min-width:650px}
+.mr-map svg text{font:bold 15px Arial;fill:#244837;paint-order:stroke;stroke:#ffffee;stroke-width:3}
+.mr-map circle{stroke:white;stroke-width:2;fill:#184c40}
+.mr-map a:hover circle,.mr-map a:focus circle{fill:#bf5827}
+.mr-map a text{stroke:none;fill:white}
+.mr-map ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));list-style:none;gap:5px 16px;padding:0}
+.mr-map li{break-inside:avoid}
+.mr-map li:target{background:#f5dca4}
+.mr-map b{margin-right:.5em}
+@media screen{
+ .tree svg path.mr-line{stroke:#55fff0;stroke-width:8}
+ .tree .card.mr-child{outline:4px solid #55fff0}
+ .tree .card[data-pid]:focus-visible{outline:4px solid #fff}
+ .chapter .bio{margin-block:34px;padding:clamp(16px,3vw,36px);border:1px solid #d8cbb5;border-top:4px solid #245545;border-radius:6px;background:#fffdf7}
+}
+@media(max-width:650px){.mr-event{grid-template-columns:1fr;gap:3px}}
+@media print{
+ .chapter .bio{display:block;break-before:page;break-inside:auto!important}
+ .chapter h2+.bio{break-before:auto}
+ .mr-scroll{overflow:visible;break-after:avoid}
+ .mr-map svg{min-width:0}
+ .mr-photos{display:block}
+ .mr-facsimile{display:inline-block;width:45%;vertical-align:top;margin-right:2%}
+}
+
+.mr-geokey{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;break-inside:avoid}
+.mr-geokey small{flex:1 1 230px}
+.mr-geokey .mr-region{width:200px;min-width:0;border:1px solid #dcd5bf}
+.mr-map .mr-scroll svg{min-width:760px}
+@media print{.mr-map .mr-scroll svg{min-width:0}}

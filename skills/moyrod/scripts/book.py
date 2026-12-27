@@ -23,6 +23,7 @@ import memorial
 import office
 import parish_chapter
 import parish_data
+import profiles
 import remembrance
 import roads
 from chapters import Chapters
@@ -175,6 +176,7 @@ class Book:
         self.validate()
         self.audit = Evidence(data, self.people, self.sources)
         self.study = Research(self, text)
+        profiles.verify(self)
         self.fates = Fates(self)
         self.press = chronicle.validate(self, text)
         self.memories = remembrance.links(self)
@@ -211,6 +213,7 @@ class Book:
                         "category",
                         "verify",
                         "evidence",
+                        "profile",
                     }
                 ),
                 "Неизвестное поле человека",
@@ -304,26 +307,29 @@ class Book:
         def card(pid, x, y, style):
             label = identity(self.people[pid])
             nodes.append(
-                f'<a class="card {style}" href="#person-{pid}" style="left:{x - 133}px;top:{y - 62}px">{label}</a>'
+                f'<a class="card {style}" data-pid="{pid}" href="#person-{pid}" style="left:{x - 133}px;top:{y - 62}px">{label}</a>'
             )
 
-        def draw(x, y, end, top, dotted=False):
+        def draw(x, y, end, top, dotted=False, *, parent=None, child=None):
             if dotted:
                 start = x + (133 if end > x else -133)
                 stop = end + (133 if end < x else -133)
                 path = f"M{start},{y} H{stop}"
             else:
                 path = f"M{x},{y - 62} V{(top + y) // 2} H{end} V{top + 62}"
-            lines.append(f'<path class="{"dash" if dotted else "direct"}" d="{path}"/>')
+            edge = "" if dotted else f' data-parent="{parent}" data-child="{child}"'
+            lines.append(
+                f'<path{edge} class="{"dash" if dotted else "direct"}" d="{path}"/>'
+            )
 
         card(key, 600, 670, "root")
         for i, parent in enumerate(self.parents[key]):
             x = (306, 894)[i]
-            draw(600, 670, x, 426)
+            draw(600, 670, x, 426, parent=parent, child=key)
             card(parent, x, 426, "")
             for j, ancestor in enumerate(self.parents[parent]):
                 gx = x + (-147, 147)[j]
-                draw(x, 426, gx, 183)
+                draw(x, 426, gx, 183, parent=ancestor, child=parent)
                 card(ancestor, gx, 183, "")
         for i, sibling in enumerate(self.siblings[key][offset : offset + 2]):
             x = (198, 1002)[i]
@@ -358,6 +364,8 @@ class Book:
             f'<article id="person-{k}" class="bio"><small>{k}　 {self.refs(p)}</small>',
             f"<h3>{identity(p)}</h3>",
         ]
+        if not self.abridged:
+            bio.append(profiles.gallery(self, k))
         if p.get("category"):
             bio.append(self.badge(p) + self.verification(p))
         for key, item in p.get("evidence", {}).items():
@@ -396,6 +404,7 @@ class Book:
                 bio.append(f"<p>{role} · {self.person(other)}　{refs}</p>")
         for fact in p.get("facts", []):
             bio.append(self.fact(fact))
+        bio.append(profiles.details(self, k))
         for group in ("entries", "media"):
             for i, item in enumerate(self.d[group]):
                 if k in item.get("people", []):
@@ -563,6 +572,7 @@ class Book:
     def html(self):
         # Не повторяем ветвь из двух братьев на двух зеркальных листах.
         self.chapters.clear()
+        self.profile_rows = profiles.collect(self) if not self.abridged else None
         self.branches = [self.root]
         shown = {frozenset([p, self.root]) for p in self.siblings[self.root]}
         for k in self.order[1:]:
@@ -581,6 +591,7 @@ class Book:
             for offset in range(0, max(1, len(self.siblings[k])), 2)
         ]
         self.chapter("family", "Семья", [self.portrait(k) for k in self.order])
+        profiles.overview(self)
         themes = defaultdict(list)
         for i, item in enumerate(self.d["entries"]):
             themes[text(item["section"])].append(
@@ -640,6 +651,12 @@ class Book:
             .replace("@@READER_JS@@", (ASSETS / "reader.js").read_text(encoding="utf8"))
             .replace(
                 "@@READER_CSS@@", (ASSETS / "reader.css").read_text(encoding="utf8")
+            )
+            .replace(
+                "@@PROFILES_CSS@@", (ASSETS / "profiles.css").read_text(encoding="utf8")
+            )
+            .replace(
+                "@@PROFILES_JS@@", (ASSETS / "profiles.js").read_text(encoding="utf8")
             )
             .replace("@@ATLAS_JS@@", (ASSETS / "atlas.js").read_text(encoding="utf8"))
             .replace("@@ATLAS_CSS@@", (ASSETS / "atlas.css").read_text(encoding="utf8"))

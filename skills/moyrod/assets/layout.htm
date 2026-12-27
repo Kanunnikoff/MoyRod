@@ -146,6 +146,7 @@ tr:nth-child(even){background:#f2ead9}
 @@ECONOMY_CSS@@
 @@ROADS_CSS@@
 @@PARISH_CSS@@
+@@PROFILES_CSS@@
 </style>
 <body>
 <aside class="screen"><a href="#home">К корню</a><a href="#contents">Содержание</a>
@@ -156,6 +157,7 @@ tr:nth-child(even){background:#f2ead9}
 "use strict";
 const one = sel => document.querySelector(sel), all = sel => [...document.querySelectorAll(sel)];
 const root = one(".tree").id;
+@@PROFILES_JS@@
 for(const a of all(".trace-picture")){
   const original=document.getElementById(a.dataset.source)?.querySelector("img");
   if(original){
