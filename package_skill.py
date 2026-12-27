@@ -18,6 +18,8 @@ GUIDES = [
     "letters",
     "templates",
     "office",
+    "church",
+    "parish",
     "mobility",
     "migration",
     "estates",
@@ -62,6 +64,17 @@ FILES = [
     "assets/search.json",
     "assets/letters.json",
     "assets/interviews.json",
+    "assets/parish-sources.json",
+    "assets/parish-example.json",
+    "assets/menology.json",
+    "assets/parish.css",
+    "assets/parish.js",
+    "scripts/parish.py",
+    "scripts/parish_analysis.py",
+    "scripts/parish_data.py",
+    "scripts/parish_export.py",
+    "scripts/parish_chapter.py",
+    "scripts/menology.py",
     "assets/abroad.json",
     "assets/crossings.json",
     "assets/journey-example.json",
@@ -171,7 +184,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная · 1.11.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.12.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -207,6 +220,9 @@ def main():
     for filename, title in [
         ("interviews", "Банк вопросов для семейного разговора"),
         ("revisions", "Десять ревизий и пометы"),
+        ("parish-sources", "Церковная генеалогия · справочник источников"),
+        ("menology", "Имена, термины и латинские месяцы"),
+        ("parish-example", "Под сводами храмов · учебные выписки"),
         ("abroad", "Международный справочник"),
         ("crossings", "Поиск и обращения на тринадцати языках"),
         ("journey-example", "Дорогами предков · учебный пример"),

@@ -17,6 +17,7 @@ from register import request_summary
 
 REPORTS = ("dashboard.htm", "dashboard.pdf", "requests.xlsx")
 EDITABLE = (
+    "parish.json",
     "migration.json",
     "economy.json",
     "population.json",
@@ -135,6 +136,12 @@ def verify_base(folder, draft):
                     current.is_file() and current.read_bytes() == archive.read(key),
                     f"После начала работы изменился {key}. Сначала согласуйте версии.",
                 )
+                if key == "parish.json":
+                    from parish_data import preserve as preserve_parish
+
+                    preserve_parish(
+                        json.loads(archive.read(key)), json.loads(staged.read_bytes())
+                    )
                 if key == "migration.json":
                     from journeys import preserve as preserve_migration
 

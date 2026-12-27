@@ -1,0 +1,23 @@
+#parish h3{color:var(--brass);break-after:avoid}
+#parish h4{margin:6px 0;break-after:avoid;font-size:1.08em}
+#parish small{display:block;margin:.2em 0}
+#parish p{margin:.4em 0}
+#parish ul{margin:.35em 0}
+#parish .par-entry{padding:12px 16px;margin:8px 0;background:#f5efde;border-left:4px solid #966539;break-inside:avoid}
+#parish .p-tie{margin:6px 0;padding:10px 15px;background:#e3ebdf;border-radius:8px;break-inside:avoid}
+#parish .par-done a{color:#146147}
+#parish .par-lost a{color:#992d14}
+#parish .par-fragment a,#parish .par-partial a{color:#8b4e11}
+#parish .p-filter{padding:14px;background:#e7e2ca;font:16px/1.7 Arial,sans-serif}
+#parish .p-filter :is(input,select,button){max-width:100%;padding:5px;font:inherit;margin:4px}
+#parish .p-jump a{display:inline-block;margin-right:15px}
+@media screen{#parish .par-entry:target{outline:2px solid #a56522}#parish .p-match{background:#ffebb4}}
+@media print{#parish .back{float:right}#parish .par-entry.large{break-inside:auto}#parish td{padding:7px}}
+#parish [id^="par-"]:not(.par-entry),#parish .scroll{break-inside:avoid}
+@media print{
+  #parish small{break-after:auto}
+  #parish .par-part>p{break-inside:avoid}
+  #parish .par-part{padding:8px 0}
+  #parish .par-entry{display:block;padding:9px 14px;margin:6px 0}
+  #parish .par-part>h3{break-after:avoid-page}
+}

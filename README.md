@@ -8,11 +8,49 @@
 
 *Учебный пример. Дуб нарисован ИИ специально для книги. В самих HTM и PDF нажмите на имя, чтобы открыть биографию. На этой странице показан снимок обложки.*
 
+## 1.12.0 · Метрические книги, церковная генеалогия и восстановление утраченных записей
+
+**Когда родилась Нина и совпало ли её крещение с Пасхой?** В вымышленном примере девочка родилась 21 марта 1912 года по старому стилю. Пасха пришлась на 25 марта, день крещения. На двух листах у восприемницы разные отчества. Читатель может открыть обе выписки и увидеть расхождение. У родителей Нины утрачен приходской экземпляр записи о браке. Росписи задают границы поиска, а отдельная выпись уточняет год. Число и месяц остаются неизвестными.
+
+[Под сводами храмов · PDF с. 90–105](demo/example.pdf#page=90) · [Интерактивная книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.12.0/example.htm) · [Учебные таблицы и GEDCOM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.12.0/parish-example.zip)
+
+| № | Направление | Что проверяет исследователь |
+|---|---|---|
+| 1 | Графы метрик | Рождение и крещение, брак, смерть и погребение, поля старых форм |
+| 2 | Поимённый разбор | Все участники, их места, сословия и роли |
+| 3 | Восстановление сведений | Доводы за и против по каждому полю, семь оценок обоснованности |
+| 4 | Экземпляры | Приходские и консисторские книги, дубликаты, выписи и общие первоисточники |
+| 5 | Сохранность | Непроверенные части, пропуски нумерации, ограничения доступа и подтверждённые утраты |
+| 6 | История приходов | Границы на нужный год, селения, храмы и часовни |
+| 7 | Исповедные росписи | Смена состава двора, возраст, пометы об отсутствии, вдовство и новый брак |
+| 8 | Брачные обыски | Происхождение супругов, приложения, препятствия и разрешения |
+| 9 | Духовное родство | Взаимность приглашений, роли и частые свидетели прихода |
+| 10 | Девичьи фамилии | Написания, семьи детей, предыдущие браки и одноимённые женщины |
+| 11 | Разные конфессии | 12 традиций, смешанные браки и путь поиска при неизвестной общине |
+| 12 | Исторический именослов | Церковные, домашние и иноязычные варианты |
+| 13 | Датировка | Оба стиля, пасхалия, месяцеслов, начало года и латинские сокращения |
+| 14 | Семьи духовенства | Места служения, обучение, перемещения, вдовы и сироты |
+| 15 | Семейная книга | 12 разделов с поиском в HTM, переходами к выпискам, биографиям и источникам |
+
+**18 программных возможностей**
+
+| № | Возможности |
+|---|---|
+| 1–3 | Реестр книг по экземплярам, интерактивная карта сохранности, проверка листов, месяцев и нумерации |
+| 4–7 | Указатель участников, сравнение копий, подбор приходов по году и ранжирование соседних общин |
+| 8–11 | Сравнение росписей, связи восприемников, анализ поручителей по сторонам брака, подбор кандидаток при поиске девичьей фамилии |
+| 12–16 | Именослов, календарные расчёты, подбор заменяющих документов, пересечение временных интервалов и словарь терминов |
+| 17–18 | CSV, Excel, JSON, SQLite и выборочный GEDCOM, обновление полной книги HTM и PDF после проверки черновика |
+
+[Методика](skills/empire-ussr-genealogy/references/church.md) · [Команды и формат выписок](skills/empire-ussr-genealogy/references/parish.md) · [Справочник источников](skills/empire-ussr-genealogy/assets/parish-sources.json)
+
+Поиск работает по внесённым выпискам. Помощник показывает разночтения, сохраняет неизвестные поля и не создаёт вымышленный текст утраченного документа. Таблицы для исследователя включают закрытые строки. В сокращённые издания книги новая глава не входит. Справочник содержит 30 направлений, включая одно без подтверждённого адреса. Доступ к конкретным снимкам проверяется отдельно.
+
 ## 1.11.0 · Миграции, переселения, эмиграция и утраченные ветви семьи
 
 **Кто из семьи действительно доехал до места назначения?** В учебном примере мать и дочь прошли осмотр на выезде и по прибытии. Брат записан в состав семьи, но графа осмотра пуста. Помощник предложит проверить другие эшелоны и школьные списки. Судьба брата остаётся открытым вопросом.
 
-[Дорогами предков · PDF с. 80–88](demo/example.pdf#page=80) · [Интерактивная книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.11.0/example.htm) · [Учебные GeoJSON, KML и GPX](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.11.0/migration-example.zip)
+[Дорогами предков · PDF с. 81–89](demo/example.pdf#page=81) · [Интерактивная книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.11.0/example.htm) · [Учебные GeoJSON, KML и GPX](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.11.0/migration-example.zip)
 
 | № | Направление | Что проверяет исследователь |
 |---|---|---|
@@ -44,7 +82,7 @@
 
 В квитанции за 1912 год Павел Ветров назван арендатором мельницы на косе. В описи 1915 года на той же косе появляется паровая мукомольня. Сменили двигатель или построили вторую мельницу? Откройте обе карточки и сравните признаки. В этой же главе можно проследить передачу половины дома от матери к дочери и сравнить хозяйство семьи с соседними дворами.
 
-[Глава «Чем жили наши предки» в PDF, с. 72–79](demo/example.pdf#page=72) · [Книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.10.0/example.htm) · [Учебные таблицы, JSON и SQLite](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.10.0/economy-example.zip)
+[Глава «Чем жили наши предки» в PDF, с. 73–80](demo/example.pdf#page=73) · [Книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.10.0/example.htm) · [Учебные таблицы, JSON и SQLite](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.10.0/economy-example.zip)
 
 | № | Направление | Что можно проверить |
 |---|---|---|
@@ -74,7 +112,7 @@
 
 В 1834 году два брата записаны в одном дворе № 17. В 1850 году их семьи занимают дворы № 21 и № 39. В 1858 году оба встречаются под № 33. Что произошло с семьёй и что ещё нужно проверить? В учебной деревне есть и другой случай. В один год в разных дворах встречаются Ветров и Ветлов. Можно перейти к каждой записи и сравнить основания.
 
-[Открыть главу «Из поколения в поколение» в PDF на с. 58](demo/example.pdf#page=58) · [Интерактивная книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.9.0/example.htm) · [Учебные таблицы, SQLite, JSON и GEDCOM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.9.0/population-example.zip)
+[Открыть главу «Из поколения в поколение» в PDF на с. 59](demo/example.pdf#page=59) · [Интерактивная книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.9.0/example.htm) · [Учебные таблицы, SQLite, JSON и GEDCOM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.9.0/population-example.zip)
 
 | № | Возможность | Что можно проверить |
 |---|---|---|
@@ -323,6 +361,7 @@
 | Направление | Основные ресурсы |
 |---|---|
 | Каталоги и архивы | Росархив, Архивы России, Центральный фондовый каталог, ГИС УИАД, Справочно-информационный центр федеральных государственных архивов, ЗАГС, региональные и муниципальные архивы, электронные читальные залы |
+| Приходы и духовенство | Поколения Пермского края, Соборы.ру, Храмы России, Духовенство Русской Православной Церкви в ХХ веке, Азбука веры, епархиальные архивы, Matricula Online, Archion, Geneteka, JRI-Poland, LitvakSIG, Raduraksti, Saaga, ePaveldas, HisKi, SukuHaku |
 | Федеральные собрания | РГАДА, РГИА, ГАРФ, РГАЭ, РГАСПИ, РГАНИ, РГАЛИ, РГАНТД, архивы кино-, фото- и фонодокументов |
 | Оцифровки и генеалогические сообщества | Яндекс Поиск по архивам, FamilySearch, Всероссийское генеалогическое древо (ВГД), Наши Предки, НашиПредки, Родовод, Викиисточник, Wikimedia Commons, Flickr, Internet Archive |
 | Пользовательские деревья и указатели | MyHeritage, Ancestry, Geneanet, Geni, WikiTree, JewishGen, JRI-Poland, Geneteka. Чужие деревья используются как подсказки |
@@ -365,7 +404,11 @@ S=skills/empire-ussr-genealogy
 python -m pip install -r "$S/scripts/requirements.txt"
 python -m playwright install chromium
 D="$HOME/family-demo"
-python "$S/scripts/migration.py" "$D" demo
+python "$S/scripts/parish.py" "$D" demo
+python "$S/scripts/parish.py" "$D" search Рощина --role godparent
+python "$S/scripts/parish.py" "$D" compare BirthA BirthB
+python "$S/scripts/parish.py" "$D" easter 1912 julian
+python "$S/scripts/parish.py" "$D" export "$D-parish" --gedcom "$D/parish-selection.json"
 python "$S/scripts/migration.py" "$D" report
 python "$S/scripts/migration.py" "$D" groups Выезд Прибытие
 python "$S/scripts/migration.py" "$D" review T6 T8 T10
@@ -382,7 +425,7 @@ python "$S/scripts/book.py" "$D"
 )
 ```
 
-В папке появятся `book.htm`, `book.pdf`, `dashboard.htm`, `dashboard.pdf` и `requests.xlsx`. Шесть предупреждений в учебном примере показывают намеренные расхождения и пробелы. Для настоящего проекта используйте отдельную новую папку и `python scripts/project.py ПАПКА --root "Имя"` из каталога навыка. Для Windows и настройки данных см. [руководство по сборке](skills/empire-ussr-genealogy/references/book.md).
+В папке появятся `book.htm`, `book.pdf`, `dashboard.htm`, `dashboard.pdf` и `requests.xlsx`. Восемь предупреждений в учебном примере показывают намеренные расхождения и пробелы. Для настоящего проекта используйте отдельную новую папку и `python scripts/project.py ПАПКА --root "Имя"` из каталога навыка. Для Windows и настройки данных см. [руководство по сборке](skills/empire-ussr-genealogy/references/book.md).
 
 ## Ограничения и безопасность
 
@@ -394,7 +437,7 @@ python "$S/scripts/book.py" "$D"
 
 ## Для разработчиков
 
-[Точка входа](skills/empire-ussr-genealogy/SKILL.md) · [Справочники](skills/empire-ussr-genealogy/references/) · [Проверки книги](tests/test_book.py) · [Проверки документов](tests/test_scans.py) · [Проверки географии и описей](tests/test_geography.py) · [Проверки судеб](tests/test_fates.py) · [Проверки переписки](tests/test_office.py) · [Проверки прессы](tests/test_press.py) · [Проверки реконструкции семей](tests/test_population.py) · [Проверки хозяйственной истории](tests/test_economy.py) · [Проверки перемещений](tests/test_migration.py) · [Лицензия MIT](LICENSE)
+[Точка входа](skills/empire-ussr-genealogy/SKILL.md) · [Справочники](skills/empire-ussr-genealogy/references/) · [Проверки книги](tests/test_book.py) · [Проверки документов](tests/test_scans.py) · [Проверки географии и описей](tests/test_geography.py) · [Проверки судеб](tests/test_fates.py) · [Проверки переписки](tests/test_office.py) · [Проверки прессы](tests/test_press.py) · [Проверки реконструкции семей](tests/test_population.py) · [Проверки хозяйственной истории](tests/test_economy.py) · [Проверки перемещений](tests/test_migration.py) · [Проверки метрик](tests/test_parish.py) · [Лицензия MIT](LICENSE)
 
 Команда `python -m unittest discover -s tests -v` проверяет сборку на учебных данных. Команда `python package_skill.py` создаёт ZIP и единый Markdown в `dist/` только из перечисленных файлов. Права на семейные документы и сторонние архивные материалы сохраняются у их правообладателей.
 

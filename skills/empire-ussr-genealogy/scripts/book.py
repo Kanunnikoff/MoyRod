@@ -21,6 +21,8 @@ import generations
 import journeys
 import memorial
 import office
+import parish_chapter
+import parish_data
 import remembrance
 import roads
 from chapters import Chapters
@@ -151,6 +153,8 @@ def identity(person):
 class Book:
     def __init__(self, directory, data, registry=(), *, abridged=False, journal=None):
         self.abridged = abridged
+        self.parish = None
+        self.parish_mentions = defaultdict(list)
         self.journal = journal
         self.economy = None
         self.assets_by_person = defaultdict(list)
@@ -369,6 +373,9 @@ class Book:
             bio.append(tag("asset-" + key, text(label) + " ↗") + "　")
         for key in dict.fromkeys(self.mentions.get(k, [])):
             bio.append(tag("vrow-" + key, "Запись " + key + " ↗") + "　")
+        if self.parish and not self.abridged:
+            for key in self.parish_mentions.get(k, []):
+                bio.append(tag("par-" + key, "Выписка " + key + " ↗") + "　")
         for i, key in enumerate(self.memories.get(k, []), 1):
             bio.append(tag("memory-" + key, f"Память {i} ↗") + "　")
         for i, key in enumerate(self.press.get(k, []), 1):
@@ -599,6 +606,7 @@ class Book:
         generations.add(self)
         estate_chapter.add(self)
         roads.add(self, image)
+        parish_chapter.add(self)
         self.chapter("decisions", "История гипотез", self.decisions())
         self.chapter("coverage", "Проверка кадров", self.coverage())
         self.chapter(
@@ -664,6 +672,10 @@ class Book:
             )
             .replace("@@ROADS_CSS@@", (ASSETS / "roads.css").read_text(encoding="utf8"))
             .replace("@@ROADS_JS@@", (ASSETS / "roads.js").read_text(encoding="utf8"))
+            .replace(
+                "@@PARISH_CSS@@", (ASSETS / "parish.css").read_text(encoding="utf8")
+            )
+            .replace("@@PARISH_JS@@", (ASSETS / "parish.js").read_text(encoding="utf8"))
             .replace("@@OAK@@", self.background())
             .replace("@@TITLE@@", text(self.d["title"]))
             .replace(
@@ -712,6 +724,17 @@ def read_project(folder, use_draft=False):
         estate_chapter.prepare(book, economy, text)
     if journal.exists():
         journeys.validate(book.journal, book, text)
+    parish = safe(source, parish_data.FILE)
+    if parish.exists():
+        book.parish = json.loads(parish.read_text(encoding="utf8"))
+        parish_data.validate(book.parish, book, text)
+        for entry in parish_data.visible(book.parish)["entries"]:
+            for person in dict.fromkeys(
+                m["person"] for m in entry["members"] if "person" in m
+            ):
+                book.parish_mentions[person].append(entry["id"])
+        for issue in parish_data.chronology_issues(book.parish, book):
+            book.audit.warnings.append(issue["entry"] + " · " + issue["issue"])
     notes = resume(source, data, book.audit.warnings)
     if book.study.tasks:
         notes += "\n## Очередь проверок\n" + "".join(

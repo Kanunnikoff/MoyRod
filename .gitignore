@@ -48,3 +48,7 @@ migration.json
 *.geojson
 *.kml
 *.gpx
+
+parish.json
+parish-selection.json
+parish.xlsx
