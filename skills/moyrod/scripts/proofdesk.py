@@ -116,9 +116,24 @@ def packet(book, previous=None, annotations=()):
     }
 
 
-def render(data):
+def render(data, lang="ru"):
+    from international import translate, terms
+
+    template = TEMPLATE.read_text()
+    if lang != "ru":
+        # Переводим только статические подписи до вставки пользовательских данных.
+        template = translate(template, lang)
+        data = json.loads(json.dumps(data))
+        words = terms(lang)
+        for card in data["cards"]:
+            for key in ("relation", "method"):
+                card[key] = words.get(card[key], card[key])
+            for item in card.get("materials", []):
+                if "image" not in item:
+                    item["title"] = words.get(item["title"], item["title"])
+
     literal = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
-    return TEMPLATE.read_text().replace("PLACEHOLDER_DATA", literal)
+    return template.replace("PLACEHOLDER_DATA", literal)
 
 
 def main():
@@ -127,6 +142,7 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--resume")
     p.add_argument("--quotes")
+    p.add_argument("--lang", default="ru", choices=["ru", "en", "uk", "pl", "de"])
     a = p.parse_args()
     book, _ = read_project(a.folder)
     save(
@@ -136,7 +152,8 @@ def main():
                 book,
                 load(a.resume) if a.resume else None,
                 load(a.quotes) if a.quotes else [],
-            )
+            ),
+            lang=a.lang,
         ),
     )
 

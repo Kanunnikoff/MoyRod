@@ -63,6 +63,7 @@ GUIDES = [
     "inventories",
 ]
 FILES = [
+    "assets/local.json",
     "scripts/mission.py",
     "scripts/firststeps.py",
     "assets/welcome.json",

@@ -27,3 +27,7 @@ Keep your project outside the installation directory and version control. Never 
 Run `python scripts/studio.py mission D --place Vilnius --year 1890 --out D/plan.json`. Review the routes, then resume with `mission D --resume D/plan.json --file notes.csv --out D/results.json`. The Materials section in index.htm searches the private project and reads the results locally. Repeated files are detected by content. No record is promoted to a relative automatically.
 
 Use `proofdesk D --out D/review.htm` to review links and export decisions. Use `international en --parallel ru` for a bilingual introduction. The full guides cover regional search, data exchange, evidence assessment, budget and privacy. [First steps](skills/moyrod/references/firststeps.md) explains installation checks and the offline exercise.
+
+## Languages
+
+Run `python scripts/studio.py international en --manual` for the command guide. Replace en with ru, uk, pl or de. Use `--desk D --out D/search.htm` for local search and `proofdesk D --lang en --out D/review.htm` for evidence review. Keep both private. Detailed reference texts are mostly in Russian.

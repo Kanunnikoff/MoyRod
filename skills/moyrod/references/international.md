@@ -46,3 +46,15 @@ Update the log and both editions after each source and tell the user what change
 ### Correspondence and costs
 
 When remote options run out, rank institutions by the precise document they could supply. Check earlier requests, show complete drafts with recipients and attachments, and keep the same thread. Record replies as sources. Offer a visit or expense only after substantive free evidence narrows the question and relevant replies have arrived. Explain the alternatives, the deciding field, total expense, uncertainty and what to verify on receipt. Wait when the evidence is insufficient. Do not promise unattended monitoring without a configured service.
+
+## Автономная рабочая страница
+
+Выполни из каталога навыка, заменив en на ru, uk, pl или de. Для ссылок на книгу размести страницу рядом с book.htm.
+
+~~~sh
+python scripts/studio.py international en --manual
+python scripts/studio.py international en --desk D --out D/search-en.htm
+python scripts/studio.py proofdesk D --lang en --out D/proof-en.htm
+~~~
+
+Рабочая страница содержит поиск по пяти разделам, интервью и краткое руководство по всем командам. Исходные материалы, имена, поля проекта и шифры сохраняй без перевода. Подробные русские инструкции из guide переводи целиком на язык пользователя по мере обращения к соответствующему разделу. Сохраняй команды, ограничения, предупреждения и библиографию. Сравни с исходником перед передачей. Поясняй сообщения программы на языке пользователя.
