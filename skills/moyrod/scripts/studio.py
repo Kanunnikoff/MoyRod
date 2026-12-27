@@ -13,6 +13,7 @@ from string import Template
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ROUTES = {
+    "gazetteer": "gazetteer",
     "lookup": "lookup",
     "start": "project",
     "build": "book",
@@ -59,6 +60,7 @@ python scripts/studio.py КОМАНДА [параметры]
   build D [--browser ПУТЬ]  книга HTM, PDF и главная страница index.htm
   plan D --minutes 45       очередь проверок
   lookup                    Поиск по генеалогическим базам
+  gazetteer                 Региональный указатель архивов
   guide [раздел]            список тем или один справочник
 
 Исследование · import, team, watch, language, early, parish, research,
