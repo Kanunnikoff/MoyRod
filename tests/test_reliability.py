@@ -97,7 +97,9 @@ class Reliability(unittest.TestCase):
 
     def test_alias_of_same_record(self):
         src = self.data["sources"][0]
-        duplicate = dict(src, id="S6", origin="G6", title=" " + src["title"].upper())
+        duplicate = dict(
+            src, id="Sduplicate", origin="Gduplicate", title=" " + src["title"].upper()
+        )
         self.data["sources"].append(duplicate)
         with self.assertRaisesRegex(ValueError, "повтор"):
             self.book()
@@ -308,7 +310,7 @@ class Reliability(unittest.TestCase):
             read_project(self.folder)
 
     def test_legacy_stays_unclassified(self):
-        for k in ["schema", "coverage", "hypotheses"]:
+        for k in ["schema", "coverage", "hypotheses", "research"]:
             self.data.pop(k)
         for item in [
             *self.data["people"],

@@ -7,7 +7,7 @@ from datetime import date
 
 from chronology import UNKNOWN, Limits, check_lifetime, check_parent, parse_estimate
 
-SCHEMA = "1.1"
+SCHEMA = "1.2"
 CATEGORIES = {
     "record": "Документ",
     "family": "Семейное свидетельство",
@@ -147,7 +147,7 @@ class Evidence:
             or any("method" in edge for edge in data["links"])
         )
         require(
-            not self.strict or data.get("schema") == SCHEMA,
+            not self.strict or data.get("schema") in {"1.1", SCHEMA},
             "Неизвестная версия формата",
         )
         self.warnings = []

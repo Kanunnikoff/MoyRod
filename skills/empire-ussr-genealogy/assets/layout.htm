@@ -58,6 +58,37 @@ button{cursor:pointer;padding:5px 12px;border:1px solid #f1e2c1;color:inherit;ba
 dialog{padding:10px;max-width:95vw;background:#fffbed;border:0}
 dialog::backdrop{background:#182d28eb}
 dialog img{max-width:100%;max-height:88vh;cursor:zoom-out}
+.filter select{color:var(--forest);padding:.45em;margin:.35em;font:inherit;background:var(--paper);border:1px solid var(--brass);max-width:96%}
+@media screen{#geography .muted{opacity:.28}}
+table{width:100%;border-collapse:collapse;text-align:left;font:16px/1.5 Arial,sans-serif;margin:12px 0}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#fef9ec;background:var(--forest);font-weight:normal}
+td:first-child{color:var(--forest);font-weight:bold}
+tr{break-inside:avoid}
+tr:nth-child(even){background:#f2ead9}
+.scroll{overflow:auto}
+.observation{border-left:2px solid #bc8648;padding:6px 20px;position:relative;break-inside:avoid}
+.observation:before{content:"";position:absolute;width:12px;height:12px;background:var(--forest);border:3px solid var(--paper);border-radius:50%;left:-10px;top:8px}
+.observation p{margin:.2em 0}
+.caution{color:#8f3e14}
+.diagram svg{width:100%;background:#e8e9d8;border-radius:10px;margin:12px auto;display:block}
+.diagram text{text-anchor:middle;font:17px Georgia,serif;fill:var(--forest)}
+.diagram path{stroke:#9b7249;fill:none;stroke-width:2}
+.diagram .grid path{stroke:#bcc5ac;stroke-dasharray:3 5;stroke-width:1}
+.diagram .grid text{font:13px Arial,sans-serif;fill:#46665b}
+.diagram circle{fill:var(--forest)}
+.diagram circle+text{fill:white}
+.diagram rect{fill:var(--paper);stroke:#a3ab89}
+.diagram a:hover circle,.diagram a:focus circle{fill:#9a4d1c}
+.diagram a:hover rect,.diagram a:focus rect{fill:#ffdfab}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cell{display:inline-block;border-radius:5px;padding:4px 9px;background:#ebe3d3;color:#454138}
+.read{background:#d3e5d8;color:#194730}
+.partial{background:#ffe4ac;color:#724800}
+.lost{background:#f4cdc2;color:#753421}
+.blocked{background:#d5e2eb;color:#253e59}
+.task p{margin:0}
+@media screen and (max-width:730px){table{min-width:560px}.diagram{overflow:auto}.diagram svg{min-width:660px}.keys{display:block}.keys a{display:block}}
 @media screen{
   :target{scroll-margin-top:90px}
   .tree{transform-origin:top left}
@@ -70,6 +101,20 @@ dialog img{max-width:100%;max-height:88vh;cursor:zoom-out}
 @page tree{size:1200px 840px;margin:0;@bottom-center{content:none}}
 @media print{
   html,body,main{margin:0;width:auto;background:var(--paper);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .scroll{overflow:visible}
+  table{table-layout:fixed}
+  #matches th:first-child{width:23%}
+  #survey th:first-child{width:9%}
+  #survey th,#survey td{padding:6px}
+  .diagram svg{max-height:355px}
+  .chapter article:not(.long){break-inside:avoid}
+  .chapter article.long{break-inside:auto}
+  #timeline h3,#geography h3,#households h3,#ages h3{margin:.2em 0}
+  #timeline .brief{margin:.18em 0}
+  #timeline article,#geography article,#households article,#ages article{padding:8px 0}
+  #timeline .back,#geography .back,#households .back,#ages .back{float:right;margin-left:1em}
+  #households th,#households td,#ages th,#ages td{padding:6px 10px}
+  .task .back,.diagram .back,.survey .back,.observation .back{float:right}
   .screen,dialog{display:none!important}
   section{margin:0;box-shadow:none}
   .tree{page:tree;break-after:page;transform:none!important}
@@ -143,10 +188,17 @@ for(const img of all("article img")){
   img.onkeydown=e=>{if(e.key==="Enter")img.click()};
 }
 dlg.onclick=()=>dlg.close();
+const places=one("#places-filter");
+if(places)places.onchange=()=>{
+  const ids=(places.selectedOptions[0].dataset.sites||"").split(" ");
+  for(const pin of all("#geography .diagram a[href^='#place-']")){
+    pin.classList.toggle("muted",!!places.value&&!ids.includes(pin.getAttribute("href").slice(7)));
+  }
+};
 function audit(){
   for(const item of all("article")) if(item.offsetHeight>680){item.classList.add("long");item.querySelector(".media")?.classList.add("long")}
   const bad=[];
-  for (const a of all('a[href^="#"]')) if(!document.getElementById(a.hash.slice(1)))bad.push(a.hash);
+  for (const a of all('a[href^="#"]')) if(!document.getElementById(a.getAttribute("href").slice(1)))bad.push(a.hash);
   for (const img of all("article img")) if(!img.naturalWidth)bad.push(img.alt);
   for (const t of all(".tree")){
     const cards=[...t.querySelectorAll(".card,header,footer")];

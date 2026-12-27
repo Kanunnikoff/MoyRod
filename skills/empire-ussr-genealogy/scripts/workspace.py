@@ -149,7 +149,8 @@ def verify_base(folder, draft):
 def preserve(previous, data):
     if "schema" in previous:
         require(
-            previous["schema"] == data.get("schema"),
+            previous["schema"] == data.get("schema")
+            or (previous["schema"] == "1.1" and data.get("schema") == "1.2"),
             "Нельзя отключить проверку формата",
         )
     for key in ("hypotheses", "log"):

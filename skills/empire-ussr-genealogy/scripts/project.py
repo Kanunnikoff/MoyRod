@@ -23,6 +23,7 @@ def start(folder, root_name):
         (folder / name).mkdir(mode=0o700)
     data = {
         "schema": SCHEMA,
+        "research": {},
         "coverage": [],
         "hypotheses": [],
         "title": "Семейная книга",

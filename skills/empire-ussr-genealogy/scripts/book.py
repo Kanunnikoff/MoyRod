@@ -14,10 +14,12 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zipfile import BadZipFile
 
+from chapters import Chapters
 from evidence import CATEGORIES, DECISIONS, STATES, Evidence
 from PIL import Image, ImageOps
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
+from research import Research
 from workspace import (
     DRAFT,
     EDITABLE,
@@ -141,6 +143,9 @@ class Book:
         self.chapters = []
         self.validate()
         self.audit = Evidence(data, self.people, self.sources)
+        self.study = Research(self, text)
+        for pid, notes in self.study.notes.items():
+            self.audit.warnings.extend(f"{pid} · {n}" for n in notes)
         for message in self.audit.warnings:
             text(message)
 
@@ -331,6 +336,8 @@ class Book:
             bio.append(
                 f"<p>{label} · {self.badge(item)} {self.refs(item)}</p>{self.verification(item)}"
             )
+        if k in self.study.life:
+            bio.append(tag("life-" + k, "Хронология ↗"))
         if p["status"] == "candidate":
             bio.append(
                 f'<p class="maybe">Родство не установлено (?)　{text(p["question"])}</p>'
@@ -537,6 +544,8 @@ class Book:
             "Проверяемые версии",
             [self.portrait(k) for k in self.people if k not in self.order],
         )
+        if self.study.names:
+            Chapters(self).add()
         self.chapter("decisions", "История гипотез", self.decisions())
         self.chapter("coverage", "Проверка кадров", self.coverage())
         self.chapter(
@@ -593,7 +602,13 @@ def read_project(folder, use_draft=False):
     if previous:
         preserve(previous, data)
     book = Book(folder, data)
-    return book, resume(source, data, book.audit.warnings)
+    notes = resume(source, data, book.audit.warnings)
+    if book.study.tasks:
+        notes += "\n## Очередь проверок\n" + "".join(
+            f"- {r['priority']} · {r['person']} · {r['text']} · {r['step']}\n"
+            for r in book.study.tasks
+        )
+    return book, notes
 
 
 def continuation(folder):
