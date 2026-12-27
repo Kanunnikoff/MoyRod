@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zipfile import BadZipFile
 
+import chronicle
 import dashboard
 import memorial
 import office
@@ -159,6 +160,7 @@ class Book:
         self.audit = Evidence(data, self.people, self.sources)
         self.study = Research(self, text)
         self.fates = Fates(self)
+        self.press = chronicle.validate(self, text)
         for pid, notes in self.study.notes.items():
             self.audit.warnings.extend(f"{pid} · {n}" for n in notes)
         for message in self.audit.warnings:
@@ -351,6 +353,8 @@ class Book:
             bio.append(
                 f"<p>{label} · {self.badge(item)} {self.refs(item)}</p>{self.verification(item)}"
             )
+        for i, key in enumerate(self.press.get(k, []), 1):
+            bio.append(tag("press-" + key, f"Публикация {i} ↗") + "　")
         if k in self.fates.people:
             bio.append(tag("dossier-" + k, "Судьбы поколений ↗") + "　")
         if k in self.study.life:
@@ -571,6 +575,7 @@ class Book:
         if self.study.names:
             Chapters(self).add()
         memorial.add(self)
+        chronicle.add(self, text, image)
         self.chapter("decisions", "История гипотез", self.decisions())
         self.chapter("coverage", "Проверка кадров", self.coverage())
         self.chapter(
@@ -611,6 +616,12 @@ class Book:
             )
             .replace(
                 "@@MEMORIAL_CSS@@", (ASSETS / "memorial.css").read_text(encoding="utf8")
+            )
+            .replace(
+                "@@PRESS_JS@@", (ASSETS / "chronicle.js").read_text(encoding="utf8")
+            )
+            .replace(
+                "@@PRESS_CSS@@", (ASSETS / "chronicle.css").read_text(encoding="utf8")
             )
             .replace("@@OAK@@", self.background())
             .replace("@@TITLE@@", text(self.d["title"]))

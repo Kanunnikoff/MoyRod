@@ -18,6 +18,8 @@ GUIDES = [
     "letters",
     "templates",
     "office",
+    "press",
+    "livelihood",
     "book",
     "reliability",
     "analysis",
@@ -50,6 +52,20 @@ FILES = [
     "assets/atlas.css",
     "assets/search.json",
     "assets/letters.json",
+    "assets/chronicle.css",
+    "assets/chronicle.js",
+    "assets/press-example.json",
+    "assets/press-note.png",
+    "assets/press-catalog.json",
+    "assets/press-titles.json",
+    "assets/editions.json",
+    "assets/professions.json",
+    "assets/handbooks.json",
+    "scripts/press.py",
+    "scripts/press_pages.py",
+    "scripts/press_research.py",
+    "scripts/press_library.py",
+    "scripts/chronicle.py",
     "assets/dashboard.htm",
     "assets/desk.json",
     "assets/desk.csv",
@@ -107,7 +123,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная · 1.6.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.7.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -140,6 +156,19 @@ def main():
         + (SOURCE / "assets/letters.json").read_text(encoding="utf8")
         + "\n```"
     )
+    for filename, title in [
+        ("press-catalog", "Библиотеки и условия проверки"),
+        ("press-titles", "История заглавий газет"),
+        ("professions", "Профессии и вопросы"),
+        ("handbooks", "Справочные издания"),
+        ("editions", "Учебные названия газет"),
+        ("press-example", "Учебные публикации и имущество"),
+    ]:
+        parts.append(
+            f"# {title}\n\n```json\n"
+            + (SOURCE / f"assets/{filename}.json").read_text(encoding="utf8")
+            + "\n```"
+        )
     parts.extend(
         [
             "# Учебные данные\n\n```json\n"

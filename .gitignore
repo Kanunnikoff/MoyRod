@@ -28,3 +28,7 @@ dashboard.htm
 !demo/requests.xlsx
 *.eml
 *.mbox
+
+press/
+*.sqlite3
+*.sqlite3-*
