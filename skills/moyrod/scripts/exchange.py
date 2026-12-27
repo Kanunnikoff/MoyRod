@@ -110,6 +110,8 @@ def date_value(value):
 
 def decode(raw, encoding="utf-8-sig"):
     records = parse(raw, encoding)
+    # Сохраняем контекст события в отчёте до отбора подтверждённых полей.
+    titles = {n["key"]: first(n, "TITL") for n in records if n["tag"] == "SOUR"}
     people = {}
     pairs = []
     warnings = []
@@ -142,6 +144,30 @@ def decode(raw, encoding="utf-8-sig"):
                 warnings.append(
                     f"{k} · {event} · неопределённая или повторная дата сохранена в оригинале"
                 )
+        for event in n["children"]:
+            context = [
+                {
+                    "title": titles.get(c["value"].strip("@"), c["value"]),
+                    "page": first(c, "PAGE"),
+                }
+                for c in children(event, "SOUR")
+            ]
+            if first(event, "PLAC") or context:
+                row.setdefault("context", []).append(
+                    {
+                        "event": event["tag"],
+                        "line": event["line"],
+                        "place": first(event, "PLAC"),
+                        "sources": context,
+                    }
+                )
+        if row.get("context") or any(
+            e["tag"] not in {"NAME", "SEX", "BIRT", "DEAT", "FAMS", "FAMC"}
+            for e in n["children"]
+        ):
+            warnings.append(
+                f"{k} · дополнительные поля требуют сверки через transfer --inspect"
+            )
         people[k] = row
     require(people, "В файле нет людей")
     for fam in records:
