@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent
 NAME = "moyrod"
 SOURCE = ROOT / "skills" / NAME
 GUIDES = [
+    "pressbook",
     "collaborate",
     "languages",
     "ancestry",
@@ -46,6 +47,7 @@ GUIDES = [
     "inventories",
 ]
 FILES = [
+    "scripts/pressbook.py",
     "scripts/collaborate.py",
     "scripts/languages.py",
     "assets/parallel.json",
@@ -197,7 +199,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Мой Род",
-        "# Мой Род · 1.18.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Мой Род · 1.19.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 

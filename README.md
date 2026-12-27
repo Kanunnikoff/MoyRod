@@ -33,6 +33,7 @@
 | Для исследователя | Дерево, биографии, документы, расшифровки, источники, гипотезы и ход поиска | [HTM](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/example.htm) · [PDF](demo/example.pdf) |
 | Для близких | Выбранная ветвь и разрешённые семейные воспоминания | [HTM](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/example-family.htm) · [PDF](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/example-family.pdf) |
 | Для публикации | Пронумерованное дерево и подготовленные обезличенные выдержки без исходных вложений | [HTM](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/example-public.htm) · [PDF](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/example-public.pdf) |
+| Для печати | Книжный блок с полями под переплёт, разворот обложки и результаты проверки | [Учебный макет](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/print-example.zip) · [Подготовка к печати](skills/moyrod/references/pressbook.md) |
 
 HTM работает без сети. В PDF сохраняются переходы между страницами. Для извлечения вложенных аудио и видео нужен совместимый просмотрщик. Перед публикацией проверьте подписи, метаданные и косвенные признаки, по которым можно узнать человека.
 
