@@ -1,0 +1,42 @@
+name: Проверка навыка
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.14']
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Установка средств проверки
+        run: |
+          python -m pip install -r skills/moyrod/scripts/requirements.txt
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import os
+          with sync_playwright() as p, open(os.environ["GITHUB_ENV"],"a") as env:
+              print("BROWSER_PATH="+p.chromium.executable_path,file=env)
+          PY
+      - name: Сборка и проверка установки
+        run: |
+          python package_skill.py
+          python tests/check_delivery.py
+      - name: Испытания на вымышленных данных
+        run: python -m unittest discover -s tests -v
