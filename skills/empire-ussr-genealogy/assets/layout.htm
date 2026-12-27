@@ -40,6 +40,10 @@ article{border-top:1px solid var(--line);padding:18px 0;break-inside:avoid}
 article:first-of-type{border:0}
 small,article a,.back{font:15px/1.35 Arial,sans-serif}
 small{color:var(--brass);break-after:avoid;display:block}
+.badge{display:inline-block;padding:3px 9px;border:1px solid #7a9889;border-radius:4px;background:#e3ede4;color:#164539;font:600 14px/1.45 Arial,sans-serif}
+.badge.family,.badge.context{background:#e8edf2;color:#304b63;border-color:#94a5b5}
+.badge.lead,.badge.conflict{background:#f6e4cd;color:#7c371d;border-color:#ca9865}
+.scan small{font-size:16px}
 .maybe{padding:.7em 1em;border-left:3px solid #af6b31;background:#f2e5ca}
 img,video,audio{max-width:100%;max-height:530px;display:block;margin:auto}
 img{cursor:zoom-in}
@@ -74,7 +78,13 @@ dialog img{max-width:100%;max-height:88vh;cursor:zoom-out}
   .back{float:none;display:block;text-align:right;margin:0;break-after:avoid}
   h3{margin-top:4px}
   article{padding:12px 0}
+  .bio:not(.long){display:inline-block;vertical-align:top;width:100%}
   .bio p{margin:.3em 0}
+  article>small:last-child{break-after:auto}
+  #coverage article,#sources article{padding:9px 0}
+  #coverage .back,#sources .back,.bio .back{float:right;margin-left:1em}
+  #coverage p,#sources p{margin:.25em 0}
+  #sources h3{margin:.12em 0}
   :target:not(section){padding-left:0;box-shadow:none}
   .media{break-inside:avoid}
   .media.long,article.long{break-inside:auto}

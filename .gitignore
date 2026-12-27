@@ -15,3 +15,5 @@ tmp/
 notes/
 book.htm
 book.pdf
+draft/
+.book.lock

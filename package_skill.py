@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parent
 NAME = "empire-ussr-genealogy"
 SOURCE = ROOT / "skills" / NAME
-GUIDES = ["intake", "evidence", "sources", "regions", "letters", "book"]
+GUIDES = ["intake", "evidence", "sources", "regions", "letters", "book", "reliability"]
 FILES = [
     "SKILL.md",
     "agents/openai.yaml",
@@ -16,6 +16,9 @@ FILES = [
     "assets/note.png",
     "assets/example.json",
     "scripts/project.py",
+    "scripts/evidence.py",
+    "scripts/chronology.py",
+    "scripts/workspace.py",
     "scripts/book.py",
     "scripts/requirements.txt",
 ] + [f"references/{name}.md" for name in GUIDES]
@@ -36,7 +39,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.1.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 

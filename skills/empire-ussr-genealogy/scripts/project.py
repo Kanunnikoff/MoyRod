@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 
+from evidence import SCHEMA
+
 FOLDERS = ("art", "originals", "media", "notes", "letters", "tmp", "history")
 REGISTRY = (
     "request_id,event_id,date,institution,priority,question,expected,channel,"
@@ -23,12 +25,25 @@ def start(folder, root_name):
     for name in FOLDERS:
         (folder / name).mkdir(mode=0o700)
     data = {
+        "schema": SCHEMA,
+        "coverage": [],
+        "hypotheses": [],
         "title": "Семейная книга",
         "root": "P1",
-        "people": [{"id": "P1", "name": root_name, "status": "family", "refs": ["S1"]}],
+        "people": [
+            {
+                "id": "P1",
+                "name": root_name,
+                "status": "family",
+                "category": "family",
+                "refs": ["S1"],
+            }
+        ],
         "sources": [
             {
                 "id": "S1",
+                "origin": "G1",
+                "kind": "family",
                 "title": "Исходное сообщение",
                 "locator": "Имя в корне, со слов составителя",
             }

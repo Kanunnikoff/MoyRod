@@ -67,7 +67,15 @@ class Tests(unittest.TestCase):
 
     def test_cycle(self):
         self.data["links"].append(
-            {"a": "P1", "b": "P4", "kind": "parent", "verified": True, "refs": ["S1"]}
+            {
+                "a": "P1",
+                "b": "P4",
+                "kind": "parent",
+                "verified": True,
+                "method": "direct",
+                "reason": "Учебная запись",
+                "refs": ["S1"],
+            }
         )
         self.failure()
 
@@ -111,7 +119,13 @@ class Tests(unittest.TestCase):
         for i in range(10):
             k = f"N{i}"
             self.data["people"].append(
-                {"id": k, "name": f"Ветвь {i}", "status": "family", "refs": ["S1"]}
+                {
+                    "id": k,
+                    "name": f"Ветвь {i}",
+                    "status": "family",
+                    "category": "record",
+                    "refs": ["S1"],
+                }
             )
             self.data["links"].append(
                 {
@@ -119,14 +133,30 @@ class Tests(unittest.TestCase):
                     "b": "P4" if not i else f"N{i - 1}",
                     "kind": "parent",
                     "verified": True,
+                    "method": "direct",
+                    "reason": "Учебная запись",
                     "refs": ["S1"],
                 }
             )
         self.data["people"].append(
-            {"id": "T1", "name": "Сестра", "status": "family", "refs": ["S1"]}
+            {
+                "id": "T1",
+                "name": "Сестра",
+                "status": "family",
+                "category": "record",
+                "refs": ["S1"],
+            }
         )
         self.data["links"].append(
-            {"a": "P1", "b": "T1", "kind": "sibling", "verified": True, "refs": ["S1"]}
+            {
+                "a": "P1",
+                "b": "T1",
+                "kind": "sibling",
+                "verified": True,
+                "method": "direct",
+                "reason": "Учебная запись",
+                "refs": ["S1"],
+            }
         )
         self.save()
         build(self.folder, browser_path)

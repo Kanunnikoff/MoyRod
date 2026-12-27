@@ -2,23 +2,38 @@
 
 import argparse
 import base64
+import csv
 import io
 import json
 import os
 import re
-import shutil
 import tempfile
 from collections import defaultdict
-from datetime import datetime
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
-from zipfile import ZipFile
+from zipfile import BadZipFile
 
+from evidence import CATEGORIES, DECISIONS, STATES, Evidence
 from PIL import Image, ImageOps
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
+from workspace import (
+    DRAFT,
+    EDITABLE,
+    HANDOFF,
+    OUTPUTS,
+    editable_state,
+    latest,
+    locked,
+    preserve,
+    publish,
+    resume,
+    safe,
+    verify_base,
+)
 
+DATA_ERRORS = (ValueError, OSError, KeyError, TypeError, BadZipFile, csv.Error)
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 TYPES = {
     "parent": ("Родитель", "Ребёнок"),
@@ -35,7 +50,7 @@ FILES = {
     ".pdf": "application/pdf",
 }
 PICTURES = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
-OUTPUTS = ("book.htm", "book.pdf")
+
 # Вторая линия защиты. Никакой шаблон не заменяет просмотр человеком.
 PRIVATE = re.compile(
     r"[\w.+-]+@[\w.-]+\.\w+|(?:\+?\d[\s()\-]*){10,15}(?!\d)|"
@@ -125,6 +140,9 @@ class Book:
         )
         self.chapters = []
         self.validate()
+        self.audit = Evidence(data, self.people, self.sources)
+        for message in self.audit.warnings:
+            text(message)
 
     def refs(self, item):
         keys = item["refs"]
@@ -151,6 +169,9 @@ class Book:
                         "uncertain",
                         "question",
                         "married",
+                        "category",
+                        "verify",
+                        "evidence",
                     }
                 ),
                 "Неизвестное поле человека",
@@ -184,6 +205,11 @@ class Book:
             check(key not in seen, "Связь повторена")
             seen.add(key)
             refs = self.refs(link)
+            if link.get("method"):
+                method = (
+                    "Прямая запись" if link["method"] == "direct" else "Косвенный вывод"
+                )
+                refs += f"<br><small>{method} · {text(link['reason'])}</small>"
             self.kin[b].append((a, TYPES[kind][0], refs))
             self.kin[a].append((b, TYPES[kind][1], refs))
             if kind == "parent":
@@ -293,6 +319,18 @@ class Book:
             f'<article id="person-{k}" class="bio"><small>{k}　 {self.refs(p)}</small>',
             f"<h3>{identity(p)}</h3>",
         ]
+        if p.get("category"):
+            bio.append(self.badge(p) + self.verification(p))
+        for key, item in p.get("evidence", {}).items():
+            label = {
+                "born": "Рождение",
+                "name": "Имя",
+                "died": "Смерть",
+                "married": "Фамилии в браке",
+            }[key]
+            bio.append(
+                f"<p>{label} · {self.badge(item)} {self.refs(item)}</p>{self.verification(item)}"
+            )
         if p["status"] == "candidate":
             bio.append(
                 f'<p class="maybe">Родство не установлено (?)　{text(p["question"])}</p>'
@@ -312,9 +350,28 @@ class Book:
                     )
         return "".join(bio) + "</article>"
 
+    def badge(self, item):
+        category = item.get("category")
+        if not category:
+            return ""
+
+        return f'<span class="badge {category}">{CATEGORIES[category]}</span> '
+
+    @staticmethod
+    def verification(item):
+        return (
+            f"<small>Проверка · {text(item['verify'])}</small>"
+            if item.get("verify")
+            else ""
+        )
+
     def fact(self, item):
-        mark = " (?)" if item.get("uncertain") else ""
-        return f"<p>{text(item['text'])}{mark}　{self.refs(item)}</p>"
+        mark = (
+            " (?)"
+            if item.get("uncertain") or item.get("category") in {"lead", "conflict"}
+            else ""
+        )
+        return f"<p>{self.badge(item)}{text(item['text'])}{mark}　{self.refs(item)}</p>{self.verification(item)}"
 
     def related(self, item):
         return " · ".join(self.person(k) for k in item.get("people", []))
@@ -378,10 +435,52 @@ class Book:
                 "Только открытые адреса источников",
             )
             link = f'<p><a rel="noreferrer" href="{escape(url)}">{escape(url)}</a></p>'
+        group = " · Происхождение " + text(src["origin"]) if src.get("origin") else ""
         return (
-            f'<article id="src-{key}"><small>{key}</small><h3>{text(src["title"])}</h3>'
+            f'<article id="src-{key}"><small>{key}{group}</small><h3>{text(src["title"])}</h3>'
             f"<p>{text(src['locator'])}</p>{link}</article>"
         )
+
+    def decisions(self):
+        blocks = []
+        for h in self.d.get("hypotheses", []):
+            prev = h.get("supersedes")
+            back = (
+                tag("decision-" + prev, "Пересмотр " + prev)
+                if prev
+                else "Первая запись"
+            )
+            active = self.audit.latest[h["topic"]]["id"] == h["id"]
+            label = DECISIONS[h["status"]] + (
+                " · текущее решение" if active else " · пересмотрено"
+            )
+            blocks.append(
+                f'<article id="decision-{h["id"]}"><small>{h["id"]} · {text(h["date"])} · {back}</small>'
+                f"<h3>{label}</h3>{self.related(h)}<p>{text(h['text'])}{' (?)' if h['status'] == 'open' else ''} {self.refs(h)}</p>"
+                f"<p>Основание · {text(h['reason'])}</p><p>Далее · {text(h['next'])}</p></article>"
+            )
+        return blocks
+
+    def coverage(self):
+        blocks = []
+        for key, series in self.audit.series.items():
+            roles = " · ".join(
+                f"{text(role)} — {count}" for role, count in series.roles.items()
+            )
+            blocks.append(
+                f"<article><small>{self.refs({'refs': [key]})}</small><h3>{text(self.sources[key]['title'])}</h3>"
+                f"<p>{escape(series.summary())}</p><p>{roles}</p></article>"
+            )
+            for n, f in sorted(series.frames.items()):
+                scope = "".join(
+                    " · " + text(f[k]) for k in ("leaf", "section") if f.get(k)
+                )
+                read = ", ".join(text(r) for r in f.get("roles", []))
+                blocks.append(
+                    f'<article class="scan"><small>Кадр {n} · {STATES[f["status"]]}{scope}</small>'
+                    f"<p>{text(f['result'])}</p><small>{read}</small></article>"
+                )
+        return blocks
 
     def background(self):
         # Для каждого проекта ИИ рисует чистый фон. Карточки и линии остаются
@@ -438,6 +537,8 @@ class Book:
             "Проверяемые версии",
             [self.portrait(k) for k in self.people if k not in self.order],
         )
+        self.chapter("decisions", "История гипотез", self.decisions())
+        self.chapter("coverage", "Проверка кадров", self.coverage())
         self.chapter(
             "journal",
             "Ход поиска",
@@ -478,11 +579,54 @@ class Book:
         )
 
 
-def build(folder, browser_path=None):
+def read_project(folder, use_draft=False):
+    draft = safe(folder, DRAFT)
+    if use_draft:
+        verify_base(folder, draft)
+    source = draft if use_draft else folder
+    data = json.loads(safe(source, "family.json").read_text(encoding="utf8"))
+    if use_draft:
+        preserve(
+            json.loads(safe(folder, "family.json").read_text(encoding="utf8")), data
+        )
+    previous = latest(folder)
+    if previous:
+        preserve(previous, data)
+    book = Book(folder, data)
+    return book, resume(source, data, book.audit.warnings)
+
+
+def continuation(folder):
+    """Даже при оборванной записи черновика можно увидеть последнее рабочее состояние."""
+    if not safe(folder, DRAFT).exists():
+        return read_project(folder)[1]
+    try:
+        notes = read_project(folder, True)[1]
+    except DATA_ERRORS as exc:
+        return (
+            f"Проверка черновика не пройдена ({exc}). Сохраните и исправьте его. "
+            "Ниже только основная версия.\n" + read_project(folder)[1]
+        )
+    return "Незавершённый черновик. Изменения ещё не применены.\n" + notes
+
+
+def build(folder, browser_path=None, apply=False):
     folder = folder.expanduser().resolve()
-    data_path = folder / "family.json"
-    # Формируем обе версии отдельно от прежнего издания и проверяем до замены.
-    book = Book(folder, json.loads(data_path.read_text(encoding="utf8")))
+    with locked(folder):
+        draft = safe(folder, DRAFT)
+        check(
+            apply or not draft.exists(),
+            "Есть черновик. Сначала проверьте его, затем используйте --apply",
+        )
+        state = editable_state(draft if apply else folder)
+        book, notes = read_project(folder, apply)
+        for warning in book.audit.warnings:
+            print("Сверить ·", warning)
+        render(folder, book, notes, browser_path, draft if apply else None, state)
+
+
+def render(folder, book, notes, browser_path, draft, state):
+    # Оба издания и личную памятку публикуем вместе после полной проверки.
     with tempfile.TemporaryDirectory(dir=folder) as work:
         temp = Path(work)
         htm, pdf = [temp / file for file in OUTPUTS]
@@ -520,41 +664,22 @@ def build(folder, browser_path=None):
             and set(final.attachments) == set(book.attachments),
             "Потеряны листы или вложения",
         )
-        history = folder / "history"
-        history.mkdir(exist_ok=True)
-        check(not history.is_symlink(), "history не должна быть ссылкой")
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-        # Сохраняем снимок входных данных и результатов даже при первом выпуске.
-        with ZipFile(history / (stamp + ".zip"), "x") as z:
-            for path in (data_path, htm, pdf):
-                z.write(path, path.name)
-            for name in ("requests.csv", "plan.csv"):
-                if (folder / name).is_file():
-                    z.write(folder / name, name)
-        if any((folder / n).exists() for n in OUTPUTS):
-            with ZipFile(history / (stamp + "-previous.zip"), "x") as old:
-                for n in OUTPUTS:
-                    dest = folder / n
-                    check(not dest.is_symlink(), "Нельзя заменять ссылку")
-                    if dest.exists():
-                        old.write(dest, n)
-        replaced = []
-        try:
-            for name in OUTPUTS:
-                dest = folder / name
-                check(not dest.is_symlink(), "Выходной файл не должен быть ссылкой")
-                if dest.exists():
-                    shutil.copyfile(dest, temp / ("old-" + name))
-                os.replace(temp / name, dest)
-                replaced.append(name)
-        except Exception:
-            for name in replaced:
-                old = temp / ("old-" + name)
-                if old.exists():
-                    os.replace(old, folder / name)
-                else:
-                    (folder / name).unlink()
-            raise
+        handoff = temp / "resume.md"
+        handoff.write_text(notes, encoding="utf8")
+        changes = {OUTPUTS[0]: htm, OUTPUTS[1]: pdf, HANDOFF: handoff}
+        if draft:
+            changes.update(
+                {
+                    key: safe(draft, key)
+                    for key in EDITABLE
+                    if safe(draft, key).is_file()
+                }
+            )
+        check(
+            editable_state(draft or folder) == state,
+            "Данные изменились во время сборки. Повторите проверку.",
+        )
+        publish(folder, temp, changes, draft)
         print(
             "Готово",
             folder,
@@ -570,5 +695,33 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("folder", type=Path)
     cli.add_argument("--browser", help="Путь к установленному Chromium или Chrome")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--check", action="store_true", help="Проверить данные и материалы без выпуска"
+    )
+    mode.add_argument(
+        "--resume",
+        action="store_true",
+        help="Показать актуальную памятку для продолжения",
+    )
+    mode.add_argument(
+        "--apply", action="store_true", help="Собрать и применить черновик"
+    )
     args = cli.parse_args()
-    build(args.folder, args.browser)
+    try:
+        folder = args.folder.expanduser().resolve()
+        if args.resume:
+            print(continuation(folder))
+        elif args.check:
+            staged = safe(folder, DRAFT).exists()
+            if staged:
+                print("Проверяется незавершённый черновик.")
+            book, _ = read_project(folder, staged)
+            book.html()
+            print("Проверка завершена. Замечаний —", len(book.audit.warnings))
+            for warning in book.audit.warnings:
+                print(warning)
+        else:
+            build(args.folder, args.browser, args.apply)
+    except DATA_ERRORS as exc:
+        cli.error(str(exc))
