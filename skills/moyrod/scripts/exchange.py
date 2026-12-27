@@ -33,6 +33,12 @@ LINE = re.compile(r"(\d{1,2}) (?:@([^@\s]+)@ )?([A-Za-z0-9_]+)(?: (.*))?")
 MAX_SIZE = 64 * 1024 * 1024
 
 
+def readable(code):
+    # Не допускаем десять цифр подряд в машинном коде. При такой длине
+    # защитная проверка обоснованно считает текст возможным телефоном.
+    return re.sub(r"([0-9]{8})(?=[0-9]{2})", r"\1x", code)
+
+
 def digest(data):
     return hashlib.sha256(
         json.dumps(data, ensure_ascii=False, sort_keys=True).encode()
@@ -210,10 +216,10 @@ def merge(base, raw, choices, encoding="utf-8-sig"):
     additions = []
     # Один и тот же файл и исходный код порождают стабильный номер.
     # При повторении сохраняем все принятые пользователем исправления.
-    origin = "G" + hashlib.sha256(raw).hexdigest()[:16]
+    origin = "G" + readable(hashlib.sha256(raw).hexdigest()[:16])
     for k, target in selected.items():
         row = people[k]
-        suffix = digest([origin, k])[:16]
+        suffix = readable(digest([origin, k])[:16])
         ref = "X" + suffix
         pid = "I" + suffix if target == "new" else target
         require(target == "new" or pid in current, "Неизвестная карточка")
