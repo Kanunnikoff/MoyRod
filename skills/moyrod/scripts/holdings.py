@@ -26,7 +26,7 @@ IMAGES = {
     "unknown": "Оцифровка не выяснена",
 }
 PRIORITY = {"high": "Высокий", "medium": "Средний", "low": "Низкий"}
-OPEN = {"free", "account"}
+OPEN = ("free", "account")
 
 
 def guide(when, kind, estate=""):
@@ -59,11 +59,19 @@ def copies(row):
     return [row, *row.get("copies", [])]
 
 
-def available(row):
-    return any(
-        r["images"] == "yes" and r["access"] in OPEN and r.get("opened") is True
+def remote_access(row):
+    # У копии могут быть другие условия, чем у основного экземпляра.
+    # Учитываем лишь действительно открытые снимки, предпочитая доступ без входа.
+    access = {
+        r["access"]
         for r in copies(row)
-    )
+        if r["images"] == "yes" and r.get("opened") is True
+    }
+    return next((kind for kind in OPEN if kind in access), None)
+
+
+def available(row):
+    return remote_access(row) is not None
 
 
 def archives(study, key, when, kind, faith=""):

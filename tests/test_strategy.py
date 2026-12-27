@@ -55,10 +55,47 @@ class Queue(unittest.TestCase):
             "B", [x["id"] for x in strategy.evaluate(self.book, t)["session"]]
         )
 
-    def test_paid(self):
-        self.q["options"][0]["access"] = "paid"
-        r = strategy.evaluate(self.book, {"A": self.q})
-        self.assertNotIn("A", [x["id"] for x in r["queue"]])
+    def test_room_and_paid_are_deferred_even_with_time_to_spare(self):
+        for access in ("room", "paid"):
+            with self.subTest(access=access):
+                self.q["options"][0]["access"] = access
+                r = strategy.evaluate(self.book, {"A": self.q}, 600)
+                for key in ("queue", "session"):
+                    self.assertNotIn("A", [x["id"] for x in r[key]])
+                deferred = [x for x in r["deferred"] if x["id"] == "A"]
+                self.assertEqual([x["access"] for x in deferred], [access])
+
+    def test_only_verified_remote_copy_reopens_case(self):
+        case = next(
+            h
+            for h in self.book.study.raw["holdings"]
+            if "Браки" in h["kinds"] and 1911 in h["years"]
+        )
+        copy = {"images": "yes", "access": "free", "opened": False}
+        case.update(access="room", copies=[copy])
+
+        def choices():
+            return [
+                option["access"]
+                for q in strategy.template(self.book).values()
+                for option in q["options"]
+                if option["expected"] == case["title"]
+            ]
+
+        self.assertEqual(choices(), ["room"])
+        copy["opened"] = True
+        self.assertEqual(choices(), ["free"])
+        copy["access"] = "account"
+        self.assertEqual(choices(), ["account"])
+        case.update(access="free", images="yes", opened=True)
+        self.assertEqual(choices(), ["free"])
+
+    def test_waiting_for_reply_keeps_other_free_questions_open(self):
+        pending = dict(self.q, status="waiting", result="Ждём ответ архива")
+        r = strategy.evaluate(self.book, {"A": pending, "B": self.q})
+        queue = {x["id"] for x in r["queue"]}
+        self.assertNotIn("A", queue)
+        self.assertIn("B", queue)
 
     def test_template(self):
         r = strategy.evaluate(self.book, strategy.template(self.book))

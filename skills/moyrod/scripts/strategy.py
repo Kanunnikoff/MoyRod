@@ -13,7 +13,12 @@ from plates import read
 from workspace import locked
 
 STATES = {"open", "done", "negative", "paused", "waiting", "blocked"}
-ACCESS = {"free", "account", "letter", "paid", "unknown"}
+DEFERRED_ACCESS = {"fee": "paid", "room": "room"}
+ACCESS = {"free", "account", "letter", "unknown", *DEFERRED_ACCESS.values()}
+REVIEW_REASON = (
+    "Сначала оценить находки в открытых бесплатных источниках "
+    "и проверить, ожидается ли ответ по этому вопросу."
+)
 WEIGHTS = {"direct": 4, "context": 1, "index": 2}
 
 
@@ -30,7 +35,7 @@ def template(book):
         }
     # Уточняем существующие вопросы по описям. Завершённые и отложенные
     # цели не открываем повторно из-за совпадения места и года.
-    from holdings import available, signature
+    from holdings import remote_access, signature
     from planner import investigate
 
     for g in book.study.raw.get("targets", []):
@@ -42,16 +47,10 @@ def template(book):
             if (q["person"], q["question"]) != (g["person"], label):
                 continue
             for h in result["cases"]:
-                visible = available(h)
-                access = (
-                    "free"
-                    if visible and h["access"] == "free"
-                    else "account"
-                    if visible
-                    else "paid"
-                    if h["access"] == "fee"
-                    else "unknown"
-                )
+                # Даже бесплатный читальный зал требует личного визита.
+                # В очередь из дома попадает только проверенная удалённая копия.
+                remote = remote_access(h)
+                access = remote or DEFERRED_ACCESS.get(h["access"], "unknown")
                 q["options"].append(
                     {
                         "source": book.study.repositories[h["repository"]]["name"]
@@ -59,9 +58,9 @@ def template(book):
                         + signature(h),
                         "expected": h["title"],
                         "step": "Сверить разворот и соседние записи."
-                        if visible
+                        if remote
                         else "Проверить условия и бесплатные копии.",
-                        "type": "direct" if visible else "index",
+                        "type": "direct" if remote else "index",
                         "minutes": 25,
                         "access": access,
                     }
@@ -202,6 +201,8 @@ def evaluate(book, inputs=None, minutes=60):
                     or (
                         "Сначала зависимые вопросы"
                         if waiting
+                        else REVIEW_REASON
+                        if access in DEFERRED_ACCESS.values()
                         else "Уточнить доступ или согласовать действие"
                     )
                 )
