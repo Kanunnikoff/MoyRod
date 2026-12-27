@@ -16,6 +16,7 @@ from zipfile import BadZipFile
 
 import chronicle
 import dashboard
+import estate_chapter
 import generations
 import memorial
 import office
@@ -148,6 +149,8 @@ def identity(person):
 class Book:
     def __init__(self, directory, data, registry=(), *, abridged=False):
         self.abridged = abridged
+        self.economy = None
+        self.assets_by_person = defaultdict(list)
         self.population = None
         self.mentions = defaultdict(list)
         self.registry = registry
@@ -359,6 +362,8 @@ class Book:
             bio.append(
                 f"<p>{label} · {self.badge(item)} {self.refs(item)}</p>{self.verification(item)}"
             )
+        for key, label in dict.fromkeys(self.assets_by_person.get(k, [])):
+            bio.append(tag("asset-" + key, text(label) + " ↗") + "　")
         for key in dict.fromkeys(self.mentions.get(k, [])):
             bio.append(tag("vrow-" + key, "Запись " + key + " ↗") + "　")
         for i, key in enumerate(self.memories.get(k, []), 1):
@@ -589,6 +594,7 @@ class Book:
         chronicle.add(self, text, image)
         remembrance.add(self, text, image, encode)
         generations.add(self)
+        estate_chapter.add(self)
         self.chapter("decisions", "История гипотез", self.decisions())
         self.chapter("coverage", "Проверка кадров", self.coverage())
         self.chapter(
@@ -646,6 +652,12 @@ class Book:
             .replace(
                 "@@VILLAGE_CSS@@", (ASSETS / "village.css").read_text(encoding="utf8")
             )
+            .replace(
+                "@@ECONOMY_CSS@@", (ASSETS / "economy.css").read_text(encoding="utf8")
+            )
+            .replace(
+                "@@ECONOMY_JS@@", (ASSETS / "economy.js").read_text(encoding="utf8")
+            )
             .replace("@@OAK@@", self.background())
             .replace("@@TITLE@@", text(self.d["title"]))
             .replace(
@@ -681,6 +693,9 @@ def read_project(folder, use_draft=False):
     population = safe(source, "population.json")
     if population.exists():
         generations.prepare(book, population, text)
+    economy = safe(source, "economy.json")
+    if economy.exists():
+        estate_chapter.prepare(book, economy, text)
     notes = resume(source, data, book.audit.warnings)
     if book.study.tasks:
         notes += "\n## Очередь проверок\n" + "".join(

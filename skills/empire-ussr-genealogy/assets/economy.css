@@ -1,0 +1,23 @@
+#economy h3{color:var(--brass)}
+#economy h4{font-size:1.18em;margin:8px 0}
+#economy h3,#economy h4{break-after:avoid}
+#economy .property,#economy .ratio{border-left:4px solid #996331;background:#f4ecda;margin:12px 0;padding:12px 18px}
+#economy .deed{margin-top:12px;padding:12px 0 0;border-top:1px solid #c7b78e;break-inside:avoid}
+#economy .passage{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;text-align:center;gap:14px;padding:15px 0;break-inside:avoid}
+#economy .passage div:nth-child(odd){background:#e4eddf;border-radius:8px;padding:14px}
+#economy select{max-width:100%;background:#fff9eb;color:var(--forest);padding:8px;font:inherit}
+#economy tr{break-inside:avoid}
+#economy td{overflow-wrap:anywhere}
+@media screen{#economy .selected{outline:3px solid #237254}#economy .dimmed{opacity:.48}}
+@media screen and (max-width:640px){#economy .passage{display:flex;flex-direction:column}}
+@media print{#economy td{padding:7px}#economy .property{break-inside:avoid}#economy .estate-part[data-part="10"]{break-before:page}}
+#economy small{break-after:auto;display:inline}
+#economy .caution{display:block}
+@media print{
+ #economy .estate-part{break-inside:avoid;padding:8px 0}
+ #economy .estate-part p{break-inside:avoid;margin:.45em 0}
+ #economy .estate-part h3{margin:.15em 0 .4em}
+ #economy .property{margin:8px 0}
+ #economy .back{float:right;margin-left:1em}
+ #economy .estate-part[data-part="3"],#economy .estate-part[data-part="5"],#economy .estate-part[data-part="7"],#economy .estate-part[data-part="9"]{break-before:page}
+}

@@ -129,13 +129,17 @@ def cell(value):
 
 
 def tabular(dest, data, report):
+    write_tables(dest, {**tables(data), **report}, "population.xlsx")
+
+
+def write_tables(dest, rows_by_name, filename):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
 
     book = Workbook()
     book.remove(book.active)
-    for name, rows in {**tables(data), **report}.items():
+    for name, rows in rows_by_name.items():
         if not rows:
             continue
         sheet = book.create_sheet(name)
@@ -169,7 +173,7 @@ def tabular(dest, data, report):
                 c.alignment = Alignment(vertical="top", wrap_text=True)
     if not book.sheetnames:
         book.create_sheet("Пустая база")
-    book.save(dest / "population.xlsx")
+    book.save(dest / filename)
 
 
 def gedcom(book, allowed):

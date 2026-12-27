@@ -1,0 +1,498 @@
+{
+  "format": 1,
+  "sources": [
+    {
+      "id": "W1",
+      "origin": "WE1",
+      "kind": "record",
+      "title": "Семейные списки и податные отметки · вымышленный источник",
+      "locator": "Учебное дело № 1"
+    },
+    {
+      "id": "W2",
+      "origin": "WE2",
+      "kind": "record",
+      "title": "План и ведомость земельных участков · вымышленный источник",
+      "locator": "Учебное дело № 2"
+    },
+    {
+      "id": "W3",
+      "origin": "WE3",
+      "kind": "record",
+      "title": "Страховая опись и акт передачи дома · вымышленный источник",
+      "locator": "Учебное дело № 3"
+    },
+    {
+      "id": "W4",
+      "origin": "WE4",
+      "kind": "record",
+      "title": "Промысловые свидетельства и акты осмотра · вымышленный источник",
+      "locator": "Учебное дело № 4"
+    },
+    {
+      "id": "W5",
+      "origin": "WE5",
+      "kind": "record",
+      "title": "Протоколы и ведомости артели «Ясень» · вымышленный источник",
+      "locator": "Учебное дело № 5"
+    },
+    {
+      "id": "W6",
+      "origin": "WE6",
+      "kind": "record",
+      "title": "Ведомость местных цен и заработков · вымышленный источник",
+      "locator": "Учебное дело № 6"
+    }
+  ],
+  "ranks": [
+    {
+      "id": "R1",
+      "refs": [
+        "W1"
+      ],
+      "locator": "Л. 4",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "person": "P6",
+      "year": 1902,
+      "topic": "state",
+      "literal": "Крестьянин из бывших государственных",
+      "text": "Сохраняем формулировку податной отметки.",
+      "explicit": true
+    },
+    {
+      "id": "R2",
+      "refs": [
+        "W1"
+      ],
+      "locator": "Л. 16",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "person": "P6",
+      "year": 1913,
+      "topic": "merchant",
+      "literal": "Торгующий крестьянин",
+      "text": "Торговля не подтверждает записи в купеческую гильдию.",
+      "explicit": true
+    }
+  ],
+  "objects": [
+    {
+      "id": "Land",
+      "refs": [
+        "W2"
+      ],
+      "locator": "Л. 2",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "title": "Надел у ручья",
+      "kind": "land",
+      "parcel": "Участок Б"
+    },
+    {
+      "id": "House",
+      "refs": [
+        "W3"
+      ],
+      "locator": "Л. 3",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "title": "Дом под липами",
+      "kind": "home",
+      "material": "Дерево"
+    },
+    {
+      "id": "Mill",
+      "refs": [
+        "N6"
+      ],
+      "locator": "Л. 2",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "title": "Мельница на косе",
+      "kind": "mill",
+      "address": "Нижняя коса",
+      "engine": "Ветер",
+      "press": "R6"
+    },
+    {
+      "id": "MillB",
+      "refs": [
+        "W4"
+      ],
+      "locator": "Л. 6",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "title": "Мукомольня на берегу",
+      "kind": "mill",
+      "address": "Нижняя коса",
+      "engine": "Пар"
+    },
+    {
+      "id": "Shop",
+      "refs": [
+        "W4"
+      ],
+      "locator": "Л. 7",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "title": "Лавка у переправы",
+      "kind": "shop"
+    },
+    {
+      "id": "Yard",
+      "refs": [
+        "S7"
+      ],
+      "locator": "Л. 7",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "title": "Двор № 14",
+      "kind": "farm"
+    },
+    {
+      "id": "Union",
+      "refs": [
+        "W5"
+      ],
+      "locator": "Л. 1",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "title": "Артель «Ясень»",
+      "kind": "collective"
+    },
+    {
+      "id": "Keys",
+      "refs": [
+        "W5"
+      ],
+      "locator": "Л. 32",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "title": "Хозяйство «Ключи»",
+      "kind": "collective"
+    }
+  ],
+  "events": [
+    {
+      "id": "A1",
+      "refs": [
+        "W2"
+      ],
+      "locator": "Л. 2",
+      "include": true,
+      "category": "record",
+      "object": "Land",
+      "year": 1910,
+      "action": "учёт",
+      "text": "Ведомость указывает пользование землёй.",
+      "stage": "упоминание",
+      "quantity": {
+        "amount": 12,
+        "unit": "десятина"
+      },
+      "person": "P6",
+      "role": "упоминание"
+    },
+    {
+      "id": "A2",
+      "refs": [
+        "W3"
+      ],
+      "locator": "Л. 3",
+      "include": true,
+      "category": "record",
+      "object": "House",
+      "year": 1911,
+      "action": "владение",
+      "text": "Дом описан под одной тесовой кровлей.",
+      "stage": "упоминание",
+      "explicit": true,
+      "basis": "Анна названа собственницей",
+      "person": "P7",
+      "role": "владелец"
+    },
+    {
+      "id": "A3",
+      "refs": [
+        "W3"
+      ],
+      "locator": "Л. 9",
+      "include": true,
+      "category": "record",
+      "object": "House",
+      "year": 1935,
+      "action": "дарение",
+      "text": "Дочь Нина приняла половину дома от Анны.",
+      "stage": "исполнение",
+      "recipient": "P3",
+      "explicit": true,
+      "basis": "Акт передачи подписан обеими сторонами",
+      "share": "½ дома",
+      "person": "P7",
+      "role": "совладелец"
+    },
+    {
+      "id": "A4",
+      "refs": [
+        "N6"
+      ],
+      "locator": "Л. 2",
+      "include": true,
+      "category": "record",
+      "object": "Mill",
+      "year": 1912,
+      "action": "аренда",
+      "text": "Квитанция об арендной плате. Собственник не назван.",
+      "stage": "упоминание",
+      "press": "R6",
+      "person": "P6",
+      "role": "арендатор"
+    },
+    {
+      "id": "A5",
+      "refs": [
+        "W4"
+      ],
+      "locator": "Л. 6",
+      "include": true,
+      "category": "record",
+      "object": "MillB",
+      "year": 1915,
+      "action": "учёт",
+      "text": "Указан паровой двигатель. Требуется проверить замену оборудования и границы участка.",
+      "stage": "упоминание"
+    },
+    {
+      "id": "A6",
+      "refs": [
+        "W4"
+      ],
+      "locator": "Л. 7",
+      "include": true,
+      "category": "record",
+      "object": "Shop",
+      "year": 1913,
+      "action": "работа",
+      "text": "Павел торговал сукном. Права на помещение неизвестны.",
+      "stage": "упоминание",
+      "person": "P6",
+      "role": "продавец"
+    },
+    {
+      "id": "A7",
+      "refs": [
+        "W4"
+      ],
+      "locator": "Л. 8",
+      "include": true,
+      "category": "record",
+      "object": "Shop",
+      "year": 1920,
+      "action": "муниципализация",
+      "text": "Принято решение о передаче здания. Акт исполнения не найден.",
+      "stage": "решение"
+    },
+    {
+      "id": "A8",
+      "refs": [
+        "S7"
+      ],
+      "locator": "Л. 7",
+      "include": true,
+      "category": "record",
+      "object": "Yard",
+      "year": 1916,
+      "action": "учёт",
+      "text": "Павел указан главой двора.",
+      "stage": "упоминание",
+      "person": "P6",
+      "role": "упоминание"
+    },
+    {
+      "id": "A9",
+      "refs": [
+        "W5"
+      ],
+      "locator": "Л. 1",
+      "include": true,
+      "category": "record",
+      "object": "Union",
+      "year": 1931,
+      "action": "основание",
+      "text": "На собрании принят устав артели.",
+      "stage": "решение"
+    },
+    {
+      "id": "A10",
+      "refs": [
+        "W5"
+      ],
+      "locator": "Л. 18",
+      "include": true,
+      "category": "record",
+      "object": "Union",
+      "year": 1933,
+      "action": "помощь",
+      "text": "Учтены выдачи зерна. Получателей нужно сверить с ведомостью.",
+      "stage": "исполнение"
+    },
+    {
+      "id": "A11",
+      "refs": [
+        "W5"
+      ],
+      "locator": "Л. 32",
+      "include": true,
+      "category": "record",
+      "object": "Union",
+      "year": 1952,
+      "action": "реорганизация",
+      "text": "Проверить передачу личных счетов.",
+      "stage": "исполнение",
+      "successor": "Keys"
+    },
+    {
+      "id": "A12",
+      "refs": [
+        "W1"
+      ],
+      "locator": "Л. 16",
+      "include": true,
+      "category": "lead",
+      "object": "Shop",
+      "year": 1913,
+      "action": "владение",
+      "text": "Возможно, торговец владел и зданием.",
+      "stage": "упоминание",
+      "basis": "Упоминание торговли",
+      "verify": "Проверить страховую опись строений у переправы.",
+      "person": "P6",
+      "role": "владелец"
+    }
+  ],
+  "surveys": [
+    {
+      "id": "List",
+      "refs": [
+        "S7"
+      ],
+      "locator": "Л. 7",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "object": "Yard",
+      "person": "P6",
+      "year": 1916,
+      "text": "Пять выписанных дворов. В строке № 16 не заполнена графа о коровах.",
+      "scope": "Часть листа, известны номера шести дворов",
+      "target": "D14",
+      "total": 6,
+      "units": {
+        "Земля": "десятина",
+        "Лошади": "шт",
+        "Коровы": "шт",
+        "Постройки": "шт"
+      },
+      "rows": [
+        {
+          "id": "D12",
+          "locator": "Строка 12",
+          "values": {
+            "Земля": 3,
+            "Лошади": 0,
+            "Коровы": 1,
+            "Постройки": 2
+          }
+        },
+        {
+          "id": "D13",
+          "locator": "Строка 13",
+          "values": {
+            "Земля": 6,
+            "Лошади": 1,
+            "Коровы": 2,
+            "Постройки": 3
+          }
+        },
+        {
+          "id": "D14",
+          "locator": "Строка 14",
+          "values": {
+            "Земля": 12,
+            "Лошади": 3,
+            "Коровы": 4,
+            "Постройки": 7
+          }
+        },
+        {
+          "id": "D15",
+          "locator": "Строка 15",
+          "values": {
+            "Земля": 5,
+            "Лошади": 1,
+            "Коровы": 2,
+            "Постройки": 3
+          }
+        },
+        {
+          "id": "D16",
+          "locator": "Строка 16",
+          "values": {
+            "Земля": 10,
+            "Лошади": 2,
+            "Коровы": null,
+            "Постройки": 4
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "id": "Cow",
+      "refs": [
+        "W6"
+      ],
+      "locator": "Л. 3",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "year": 1912,
+      "text": "Цена на торгу.",
+      "label": "Корова",
+      "scale": "Летний торг",
+      "unit": "рубль",
+      "amount": 48,
+      "system": "имперский рубль",
+      "compare": "Pay"
+    },
+    {
+      "id": "Pay",
+      "refs": [
+        "W6"
+      ],
+      "locator": "Л. 4",
+      "include": true,
+      "category": "record",
+      "place": "L1",
+      "year": 1912,
+      "text": "Фактическая выплата за июнь.",
+      "label": "Жалованье учителя за месяц",
+      "scale": "Летний торг",
+      "unit": "рубль",
+      "amount": 24,
+      "system": "имперский рубль"
+    }
+  ]
+}

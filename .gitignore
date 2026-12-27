@@ -39,3 +39,7 @@ vault/
 
 population.json
 *.ged
+
+economy.json
+economy.xlsx
+*.sqlite3

@@ -17,6 +17,7 @@ from register import request_summary
 
 REPORTS = ("dashboard.htm", "dashboard.pdf", "requests.xlsx")
 EDITABLE = (
+    "economy.json",
     "population.json",
     "office.json",
     "family.json",
@@ -133,6 +134,12 @@ def verify_base(folder, draft):
                     current.is_file() and current.read_bytes() == archive.read(key),
                     f"После начала работы изменился {key}. Сначала согласуйте версии.",
                 )
+                if key == "economy.json":
+                    from property_history import preserve as preserve_economy
+
+                    preserve_economy(
+                        json.loads(archive.read(key)), json.loads(staged.read_bytes())
+                    )
                 if key == "population.json":
                     from settlement import keyed
 
