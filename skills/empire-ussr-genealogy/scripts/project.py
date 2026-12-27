@@ -6,12 +6,9 @@ import os
 from pathlib import Path
 
 from evidence import SCHEMA
+from register import REGISTRY
 
 FOLDERS = ("art", "originals", "media", "notes", "letters", "tmp", "history")
-REGISTRY = (
-    "request_id,event_id,date,institution,priority,question,expected,channel,"
-    "thread_ref,status,receipt,answer,next_action,next_date,cost,approval,source_id\n"
-)
 PLAN = "priority,person,question,period,source,url,expected,reason,access,status,next_step\n"
 
 

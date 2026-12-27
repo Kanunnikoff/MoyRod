@@ -17,6 +17,7 @@ import workspace
 from book import Book, build, continuation, read_project
 from chronology import UNKNOWN, parse_estimate
 from project import start
+from register import ORIGINAL
 
 
 class Reliability(unittest.TestCase):
@@ -203,6 +204,8 @@ class Reliability(unittest.TestCase):
             self.data[key] = original
 
     def test_private_notes(self):
+        # Сохраняем проверку совместимости с исходными 17 столбцами.
+        (self.folder / "requests.csv").write_text(ORIGINAL + "\n")
         self.begin()
         note = "Закрытая пометка"
         (self.draft / "notes/next.md").write_text(note)

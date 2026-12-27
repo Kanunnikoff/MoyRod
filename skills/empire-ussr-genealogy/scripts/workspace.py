@@ -13,6 +13,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from evidence import DECISIONS, Coverage, require
+from register import request_summary
 
 EDITABLE = ("family.json", "plan.csv", "requests.csv", "notes/next.md")
 OUTPUTS = ("book.htm", "book.pdf")
@@ -240,31 +241,28 @@ def resume(folder, data, warnings=()):
     for key, item in matters:
         if item.get("verify"):
             lines.append(f"- {key} · {', '.join(item['refs'])} · {item['verify']}")
-    for name, fields in (
-        (
-            "plan.csv",
-            ("priority", "person", "question", "source", "status", "next_step"),
-        ),
-        (
-            "requests.csv",
-            ("request_id", "institution", "status", "next_action", "next_date"),
-        ),
-    ):
+    for name in ("plan.csv", "requests.csv"):
         path = safe(folder, name)
         if not path.is_file():
             continue
         with path.open(encoding="utf-8-sig", newline="") as stream:
-            rows = list(csv.DictReader(stream))
-        if name == "requests.csv":
-            # Один запрос может иметь несколько событий. Порядок добавления важнее даты письма.
-            rows = list(
-                {r.get("request_id") or i: r for i, r in enumerate(rows)}.values()
-            )
+            rows = list(csv.DictReader(stream, strict=True))
         if rows:
             lines.extend(["", "## " + name])
-            lines.extend(
-                "- " + " · ".join(r.get(f) or "—" for f in fields) for r in rows
-            )
+            if name == "requests.csv":
+                lines.extend(request_summary(rows))
+            else:
+                fields = (
+                    "priority",
+                    "person",
+                    "question",
+                    "source",
+                    "status",
+                    "next_step",
+                )
+                lines.extend(
+                    "- " + " · ".join(r.get(f) or "—" for f in fields) for r in rows
+                )
     if warnings:
         lines.extend(["", "## Сверить вручную", *("- " + w for w in warnings)])
     return "\n".join(lines) + "\n"
