@@ -63,9 +63,49 @@ def intersect(a, b):
                 j += 1
 
 
+def completeness(row):
+    # Считаем позиции родословной, а не уникальных предков. Повторный
+    # предок может занимать два места в одном поколении.
+    result = []
+    for n, k in enumerate(row.get("slots", []), 1):
+        if n > 12 or type(k) != int or not 0 <= k <= 2**n:
+            raise ValueError("Проверьте заполненность поколений")
+        result.append(dict(generation=n, known=k, possible=2**n, missing=2**n - k))
+    return result
+
+
+def quality(pair):
+    rows = pair.get("metrics", [])
+    if not rows:
+        return {"largest_cm": None}
+    if len(rows) != len(pair.get("segments", [])):
+        raise ValueError("Для каждого интервала нужна одна пара показателей")
+    sizes = []
+    density = []
+    for (_, lo, hi), (size, markers) in zip(pair["segments"], rows, strict=True):
+        if (
+            type(markers) != int
+            or markers < 1
+            or type(size) not in (float, int)
+            or not math.isfinite(size)
+            or size <= 0
+        ):
+            raise ValueError("Проверьте длину в сМ и число маркеров")
+        sizes.append(size)
+        density.append(round(markers * 1_000_000 / (hi - lo), 2))
+    if "cm" in pair and max(sizes) > pair["cm"]:
+        raise ValueError("Участок больше общей длины")
+    return dict(
+        largest_cm=max(sizes), markers_per_mb=density, reported_cm=pair.get("cm")
+    )
+
+
 def compare(data):
     root = data["root"]
     people = {}
+    profiles = {}
+    coverage = {}
+    details = []
     adj = defaultdict(set)
     edges = {}
     cm = {}
@@ -74,7 +114,7 @@ def compare(data):
     for row in data["people"]:
         key = row["id"]
         if (
-            row.keys() - {"id", "consent", "branch", "refs"}
+            row.keys() - {"id", "consent", "branch", "refs", "profiles", "slots"}
             or row.get("consent") is not True
             or not valid(key, "M")
             or key in people
@@ -84,14 +124,23 @@ def compare(data):
             raise ValueError("Ветвь требует документа")
         if not all(valid(x, "S") for x in row.get("refs", [])):
             raise ValueError("Нужны коды документов")
+        if not isinstance(row.get("profiles", []), list) or not isinstance(
+            row.get("slots", []), list
+        ):
+            raise ValueError("Проверьте списки")
+        for code in row.get("profiles", []):
+            if not valid(code, "P") or code in profiles:
+                raise ValueError("Профиль уже учтён или не обезличен")
+            profiles[code] = key
+        coverage[key] = completeness(row)
         people[key] = row
     if root not in people:
         raise ValueError("Нет корневого человека")
     for pair in data["pairs"]:
-        a, b = pair["a"], pair["b"]
+        a, b = [profiles.get(pair[x], pair[x]) for x in ("a", "b")]
         key = frozenset((a, b))
         if (
-            pair.keys() - {"a", "b", "segments", "cm"}
+            pair.keys() - {"a", "b", "segments", "cm", "metrics"}
             or len(key) != 2
             or key in edges
             or not key <= people.keys()
@@ -105,6 +154,7 @@ def compare(data):
                 raise ValueError("Проверьте сумму")
             cm[key] = v
         edges[key] = intervals(pair.get("segments", []))
+        details.append(dict(pair=[a, b], **quality(pair)))
         adj[a].add(b)
         adj[b].add(a)
     groups = []
@@ -140,7 +190,22 @@ def compare(data):
             shared = list(intersect(intervals(intersect(x, y)), z))
             if shared:
                 overlaps.append({"codes": [root, a, b], "candidate_intervals": shared})
+    # Отсутствие пары означает, что сведения не поступили.
+    possible = len(adj[root]) * (len(adj[root]) - 1) // 2
+    known = sum(len(adj[root] & adj[k]) for k in adj[root]) // 2
+    from itertools import islice
+
+    todo = list(
+        islice(
+            ([a, b] for a, b in combinations(sorted(adj[root]), 2) if b not in adj[a]),
+            50,
+        )
+    )
     return {
+        "coverage": coverage,
+        "metrics": details,
+        "untested": possible - known,
+        "check_pairs": todo,
         "groups": groups,
         "overlaps": overlaps,
         "unlinked": sorted(people.keys() - adj[root] - {root}),
