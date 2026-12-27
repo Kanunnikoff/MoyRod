@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 from PIL import Image, ImageDraw, ImageOps
 
-ROOT = Path(__file__).resolve().parents[1] / "skills/empire-ussr-genealogy"
+ROOT = Path(__file__).resolve().parents[1] / "skills/moyrod"
 sys.path.insert(0, str(ROOT / "scripts"))
 from book import Book
 from plates import Collection, read, region, sha, tilt, variants, write

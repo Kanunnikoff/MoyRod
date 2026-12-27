@@ -4,9 +4,10 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
-NAME = "empire-ussr-genealogy"
+NAME = "moyrod"
 SOURCE = ROOT / "skills" / NAME
 GUIDES = [
+    "exchange",
     "intake",
     "evidence",
     "sources",
@@ -40,6 +41,7 @@ GUIDES = [
     "inventories",
 ]
 FILES = [
+    "scripts/exchange.py",
     "SKILL.md",
     "agents/openai.yaml",
     "assets/layout.htm",
@@ -172,7 +174,7 @@ FILES = [
 def main():
     out = ROOT / "dist"
     out.mkdir(exist_ok=True)
-    with ZipFile(out / (NAME + ".zip"), "w", compression=ZIP_DEFLATED) as z:
+    with ZipFile(out / "MoyRod.zip", "w", compression=ZIP_DEFLATED) as z:
         for name in FILES:
             path = SOURCE / name
             if path.is_symlink() or SOURCE.resolve() not in path.resolve().parents:
@@ -183,8 +185,8 @@ def main():
     # Текстовые чаты получают все справочники в едином документе без необходимости
     # читать соседние файлы или исполнять программы.
     header = header.replace(
-        "# Родословная",
-        "# Родословная · 1.12.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Мой Род",
+        "# Мой Род · 1.13.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -250,7 +252,7 @@ def main():
             (ROOT / "LICENSE").read_text(encoding="utf8"),
         ]
     )
-    (out / (NAME + ".md")).write_text("\n\n---\n\n".join(parts), encoding="utf8")
+    (out / "MoyRod.md").write_text("\n\n---\n\n".join(parts), encoding="utf8")
 
 
 if __name__ == "__main__":

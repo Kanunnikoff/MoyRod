@@ -14,7 +14,7 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "empire-ussr-genealogy"
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "moyrod"
 sys.path.insert(0, str(SKILL / "scripts"))
 from book import Book, build
 from project import start

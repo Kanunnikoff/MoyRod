@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "empire-ussr-genealogy"
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "moyrod"
 sys.path.insert(0, str(SKILL / "scripts"))
 import workspace
 from book import Book, build, continuation, read_project

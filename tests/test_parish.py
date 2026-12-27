@@ -12,7 +12,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-SKILL = Path(__file__).resolve().parents[1] / "skills/empire-ussr-genealogy"
+SKILL = Path(__file__).resolve().parents[1] / "skills/moyrod"
 sys.path.insert(0, str(SKILL / "scripts"))
 
 import menology

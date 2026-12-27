@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "empire-ussr-genealogy"
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "moyrod"
 sys.path.insert(0, str(SKILL / "scripts"))
 from book import read_project
 from project import start

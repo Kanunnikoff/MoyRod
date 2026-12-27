@@ -19,7 +19,7 @@ from openpyxl import load_workbook
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
-SKILL = Path(__file__).resolve().parents[1] / "skills/empire-ussr-genealogy"
+SKILL = Path(__file__).resolve().parents[1] / "skills/moyrod"
 ASSETS = SKILL / "assets"
 sys.path.insert(0, str(SKILL / "scripts"))
 
