@@ -1,6 +1,8 @@
 """Сборка переносимых вариантов только из явно перечисленных файлов."""
 
 import re
+import json
+import hashlib
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -8,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 NAME = "moyrod"
 SOURCE = ROOT / "skills" / NAME
 GUIDES = [
+    "firststeps",
     "international",
     "proofdesk",
     "budget",
@@ -59,6 +62,7 @@ GUIDES = [
     "inventories",
 ]
 FILES = [
+    "scripts/firststeps.py",
     "assets/welcome.json",
     "scripts/international.py",
     "assets/proofs.htm",
@@ -260,6 +264,14 @@ def main(out=None):
                 raise ValueError(name)
             z.write(path, NAME + "/" + name)
         z.write(ROOT / "LICENSE", NAME + "/LICENSE")
+        # В опись попадают фактически упакованные байты, включая лицензию.
+        contents = {
+            name.removeprefix(NAME + "/"): hashlib.sha256(z.read(name)).hexdigest()
+            for name in z.namelist()
+        }
+        z.writestr(
+            NAME + "/contents.json", json.dumps(contents, sort_keys=True, indent=2)
+        )
     _, metadata, header = (
         (SOURCE / "SKILL.md").read_text(encoding="utf8").split("---", 2)
     )

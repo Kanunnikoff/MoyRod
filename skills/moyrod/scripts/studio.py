@@ -13,6 +13,7 @@ from string import Template
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ROUTES = {
+    "firststeps": "firststeps",
     "international": "international",
     "proofdesk": "proofdesk",
     "budget": "budget",
@@ -73,6 +74,7 @@ python scripts/studio.py КОМАНДА [параметры]
   budget                    Расходы и проверка результата
   proofdesk                 Ручная проверка родственных связей
   international             Языки исследования
+  firststeps                Первое знакомство и установка
   guide [раздел]            список тем или один справочник
 
 Исследование · import, team, watch, language, early, parish, research,
