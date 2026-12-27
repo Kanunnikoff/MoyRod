@@ -3,7 +3,7 @@
 import argparse, json, hashlib, re, sys
 from pathlib import Path
 from deskio import save, read_bytes, emit
-from exchange import parse, children, first
+from exchange import parse, children, first, family_roles
 
 GX = "http://gedcomx.org/"
 TYPES = {
@@ -73,7 +73,11 @@ def facts(n, sources):
     return out
 
 
+ARCHIVE = "https://github.com/Kanunnikoff/MoyRod/gedcom-source"
+
+
 def from_nodes(nodes):
+    guarded = family_roles(nodes)
     sources = {
         n["key"]: first(n, "TITL") or first(n, "ABBR") or n["key"]
         for n in nodes
@@ -125,6 +129,9 @@ def from_nodes(nodes):
                     )
                 )
             for c in children(n, "CHIL"):
+                child = c["value"].strip("@")
+                if (n["key"], child) in guarded or (None, child) in guarded:
+                    continue
                 for parent in parents:
                     relations.append(
                         dict(
@@ -186,6 +193,10 @@ def validate(obj):
 def ged(obj):
     if validate(obj):
         raise ValueError("Сначала устраните замечания в отчёте")
+    if ARCHIVE in obj:
+        # Не смешиваем изменённые поля с прежним снимком. Повторно разбираем
+        # источник как недоверенный ввод и сравниваем всю доступную проекцию.
+        return restore(obj)
     people = obj["persons"]
     sources = obj.get("sourceDescriptions", [])
     ids = {
@@ -276,11 +287,35 @@ def ged(obj):
     return "\n".join(lines + ["0 TRLR", ""])
 
 
+def restore(obj):
+    text = obj[ARCHIVE]["text"]
+    if not isinstance(text, str):
+        raise ValueError("Неверный исходник")
+    nodes = parse(text.encode())
+    if snapshot(text, nodes) != obj:
+        raise ValueError(
+            "Модель расходится с исходником. Отмените экспорт и сверьте правки"
+        )
+    return text
+
+
+def snapshot(text, nodes):
+    obj = from_nodes(nodes)
+    obj[ARCHIVE] = {
+        "text": text,
+        "sha256": hashlib.sha256(text.encode()).hexdigest(),
+        "reviewFamilies": sorted([fid or "*", who] for fid, who in family_roles(nodes)),
+    }
+    return obj
+
+
 def review(raw, encoding="utf-8-sig"):
     text = raw.decode(encoding)
     is_x = text.lstrip().startswith("{")
     tree = json.loads(text) if is_x else parse(raw, encoding)
-    obj = tree if is_x else from_nodes(tree)
+    obj = tree if is_x else snapshot(text, tree)
+    if is_x and ARCHIVE in obj:
+        restore(obj)
     return dict(
         sha256=hashlib.sha256(raw).hexdigest(),
         original=tree,

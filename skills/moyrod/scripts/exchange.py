@@ -108,6 +108,59 @@ def date_value(value):
     return dt.isoformat()[: 10 if day else 7 if month else 4]
 
 
+def family_roles(records):
+    """Прямая ссылка и обратная, если есть, должны описывать одну роль."""
+    persons = {r["key"]: r for r in records if r["tag"] == "INDI"}
+    families = {}
+    guarded = set()
+    for fam in records:
+        if fam["tag"] != "FAM":
+            continue
+        fid = fam["key"]
+        require(fid, "Нет номера семьи")
+        roles = families[fid] = {}
+        for role in ("HUSB", "WIFE", "CHIL"):
+            rows = children(fam, role)
+            require(role == "CHIL" or len(rows) <= 1, "Роль в семье повторяется")
+            for r in rows:
+                who = r["value"][1:-1]
+                require(
+                    r["value"] == f"@{who}@" and who in persons and who not in roles,
+                    "Неизвестный или повторный участник",
+                )
+                roles[who] = "FAMC" if role == "CHIL" else "FAMS"
+    for who, row in persons.items():
+        seen = set()
+        for tag in ("FAMC", "FAMS"):
+            for r in children(row, tag):
+                fid = r["value"][1:-1]
+                require(
+                    r["value"] == f"@{fid}@"
+                    and families.get(fid, {}).get(who) == tag
+                    and fid not in seen,
+                    "Несогласованные ссылки на семью",
+                )
+                seen.add(fid)
+                if tag == "FAMC" and (
+                    children(r, "STAT")
+                    or any(x["value"].upper() != "BIRTH" for x in children(r, "PEDI"))
+                ):
+                    guarded.add((fid, who))
+        # При неясной записи об усыновлении безопаснее отложить все семьи ребёнка.
+        for event in children(row, "ADOP"):
+            refs = children(event, "FAMC")
+            if not refs:
+                guarded.add((None, who))
+            for r in refs:
+                fid = r["value"][1:-1]
+                require(
+                    families.get(fid, {}).get(who) == "FAMC",
+                    "Неверная семья усыновления",
+                )
+                guarded.add((fid, who))
+    return guarded
+
+
 def decode(raw, encoding="utf-8-sig"):
     records = parse(raw, encoding)
     # Сохраняем контекст события в отчёте до отбора подтверждённых полей.
@@ -170,6 +223,7 @@ def decode(raw, encoding="utf-8-sig"):
             )
         people[k] = row
     require(people, "В файле нет людей")
+    guarded = family_roles(records)
     for fam in records:
         if fam["tag"] != "FAM":
             continue
@@ -188,6 +242,11 @@ def decode(raw, encoding="utf-8-sig"):
         if len(adults) == 2:
             pairs.append([*adults, "partner"])
         for kid in members["CHIL"]:
+            if (fam["key"], kid) in guarded or (None, kid) in guarded:
+                warnings.append(
+                    f"{kid} · проверить PEDI, STAT или ADOP. Связь с родителями отложена"
+                )
+                continue
             pairs.extend([parent, kid, "parent"] for parent in adults)
     return people, pairs, warnings
 
