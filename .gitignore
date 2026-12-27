@@ -36,3 +36,6 @@ press/
 vault/
 *.wav
 !skills/empire-ussr-genealogy/assets/lesson.wav
+
+population.json
+*.ged

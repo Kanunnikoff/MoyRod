@@ -16,7 +16,14 @@ from evidence import DECISIONS, Coverage, require
 from register import request_summary
 
 REPORTS = ("dashboard.htm", "dashboard.pdf", "requests.xlsx")
-EDITABLE = ("office.json", "family.json", "plan.csv", "requests.csv", "notes/next.md")
+EDITABLE = (
+    "population.json",
+    "office.json",
+    "family.json",
+    "plan.csv",
+    "requests.csv",
+    "notes/next.md",
+)
 OUTPUTS = ("book.htm", "book.pdf")
 DRAFT = "draft"
 HISTORY = "history"
@@ -126,6 +133,24 @@ def verify_base(folder, draft):
                     current.is_file() and current.read_bytes() == archive.read(key),
                     f"После начала работы изменился {key}. Сначала согласуйте версии.",
                 )
+                if key == "population.json":
+                    from settlement import keyed
+
+                    before = json.loads(archive.read(key))
+                    after = json.loads(staged.read_bytes())
+                    for table in ("records", "coverage", "sources", "gaps"):
+                        require(
+                            keyed(before.get(table, [])).keys()
+                            <= keyed(after.get(table, [])).keys(),
+                            "Пропали строки описи населения · " + table,
+                        )
+                    updated = keyed(after["records"])
+                    for record in before["records"]:
+                        require(
+                            len(updated[record["id"]]["members"])
+                            >= len(record["members"]),
+                            "Сократился состав записи · " + record["id"],
+                        )
                 if key == "office.json":
                     from office import preserve_office
 

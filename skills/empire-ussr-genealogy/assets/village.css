@@ -1,0 +1,19 @@
+#village h3{color:var(--brass);break-after:avoid}
+#village h4{margin:.35em 0;break-after:avoid}
+#village .vcard{padding:16px 20px;margin:12px 0;background:#f0e9d9;border-left:4px solid #996331;break-inside:avoid}
+#village .vcard ul{list-style:none;margin:0;padding:0}
+#village li small{display:inline-block;color:#76512d;min-width:10em}
+#village select,#village button{font:16px Georgia;color:var(--forest);background:#f5eddb;border:1px solid #b9976d;padding:8px}
+#village .vbar,#village .vlink{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0;break-inside:avoid}
+#village .vlink span{text-align:center;flex:1}
+#village .vlink button{width:32%}
+#village td{overflow-wrap:anywhere}
+#village .vstate{display:block}
+#village .v-done{color:#176451}
+#village .v-lost{color:#8b2c24}
+#village .v-partial{color:#774714}
+@media screen{#village .vHidden{display:none}#village .vDim{opacity:.35}}
+@media print{#village .vbar{display:none}#village tr{break-inside:avoid}#village td{padding:7px}#village .vcard{padding:10px 14px}#village .vlink button{border:none}}
+@media screen and (max-width:700px){#village .vlink button{width:100%}}
+#village p small,#village button small{display:inline}
+@media print{#village .vpart[data-section="5"]{break-before:page}#village .vpart[data-section="8"]{break-before:page}#village .vpart[data-section="9"]{break-before:page}}

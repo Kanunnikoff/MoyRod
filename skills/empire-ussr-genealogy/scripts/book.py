@@ -16,6 +16,7 @@ from zipfile import BadZipFile
 
 import chronicle
 import dashboard
+import generations
 import memorial
 import office
 import remembrance
@@ -147,6 +148,8 @@ def identity(person):
 class Book:
     def __init__(self, directory, data, registry=(), *, abridged=False):
         self.abridged = abridged
+        self.population = None
+        self.mentions = defaultdict(list)
         self.registry = registry
         self.base, self.d = directory, data
         self.people, self.sources = index(data["people"]), index(data["sources"])
@@ -356,6 +359,8 @@ class Book:
             bio.append(
                 f"<p>{label} · {self.badge(item)} {self.refs(item)}</p>{self.verification(item)}"
             )
+        for key in dict.fromkeys(self.mentions.get(k, [])):
+            bio.append(tag("vrow-" + key, "Запись " + key + " ↗") + "　")
         for i, key in enumerate(self.memories.get(k, []), 1):
             bio.append(tag("memory-" + key, f"Память {i} ↗") + "　")
         for i, key in enumerate(self.press.get(k, []), 1):
@@ -583,6 +588,7 @@ class Book:
         memorial.add(self)
         chronicle.add(self, text, image)
         remembrance.add(self, text, image, encode)
+        generations.add(self)
         self.chapter("decisions", "История гипотез", self.decisions())
         self.chapter("coverage", "Проверка кадров", self.coverage())
         self.chapter(
@@ -634,6 +640,12 @@ class Book:
             .replace(
                 "@@MEMORY_CSS@@", (ASSETS / "memory.css").read_text(encoding="utf8")
             )
+            .replace(
+                "@@VILLAGE_JS@@", (ASSETS / "village.js").read_text(encoding="utf8")
+            )
+            .replace(
+                "@@VILLAGE_CSS@@", (ASSETS / "village.css").read_text(encoding="utf8")
+            )
             .replace("@@OAK@@", self.background())
             .replace("@@TITLE@@", text(self.d["title"]))
             .replace(
@@ -666,6 +678,9 @@ def read_project(folder, use_draft=False):
         with registry.open(encoding="utf-8-sig", newline="") as file:
             rows = list(csv.DictReader(file))
     book = Book(folder, data, rows)
+    population = safe(source, "population.json")
+    if population.exists():
+        generations.prepare(book, population, text)
     notes = resume(source, data, book.audit.warnings)
     if book.study.tasks:
         notes += "\n## Очередь проверок\n" + "".join(

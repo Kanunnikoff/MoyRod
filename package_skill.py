@@ -18,6 +18,8 @@ GUIDES = [
     "letters",
     "templates",
     "office",
+    "population",
+    "revisions",
     "oral",
     "photos",
     "memory",
@@ -56,6 +58,14 @@ FILES = [
     "assets/search.json",
     "assets/letters.json",
     "assets/interviews.json",
+    "assets/village.json",
+    "assets/revisions.json",
+    "assets/village.css",
+    "assets/village.js",
+    "scripts/settlement.py",
+    "scripts/population.py",
+    "scripts/population_export.py",
+    "scripts/generations.py",
     "assets/memories-example.json",
     "assets/school.png",
     "assets/inscription.png",
@@ -139,7 +149,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная · 1.8.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.9.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -174,6 +184,8 @@ def main():
     )
     for filename, title in [
         ("interviews", "Банк вопросов для семейного разговора"),
+        ("revisions", "Десять ревизий и пометы"),
+        ("village", "Учебная база населения"),
         ("memories-example", "Живая память · учебная подборка"),
         ("press-catalog", "Библиотеки и условия проверки"),
         ("press-titles", "История заглавий газет"),
