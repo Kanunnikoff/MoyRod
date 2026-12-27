@@ -8,11 +8,43 @@
 
 *Учебный пример. Дуб нарисован ИИ специально для книги. В самих HTM и PDF нажмите на имя, чтобы открыть биографию. На этой странице показан снимок обложки.*
 
+## 1.11.0 · Миграции, переселения, эмиграция и утраченные ветви семьи
+
+**Кто из семьи действительно доехал до места назначения?** В учебном примере мать и дочь прошли осмотр на выезде и по прибытии. Брат записан в состав семьи, но графа осмотра пуста. Помощник предложит проверить другие эшелоны и школьные списки. Судьба брата остаётся открытым вопросом.
+
+[Дорогами предков · PDF с. 80–88](demo/example.pdf#page=80) · [Интерактивная книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.11.0/example.htm) · [Учебные GeoJSON, KML и GPX](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.11.0/migration-example.zip)
+
+| № | Направление | Что проверяет исследователь |
+|---|---|---|
+| 1 | Признаки переезда | События детей, брак, приход, состав двора и смена владельца |
+| 2 | Время перемещения | Последний личный след в одном месте и первый в другом у каждого члена семьи |
+| 3 | Переселения крестьян | Ходоки, ссуды, проезд, водворение, обратное движение |
+| 4 | XVI–XVIII века | Переводы между имениями, служилые люди, заселение слобод и сыскные дела |
+| 5 | Городской учёт | Приписка, регистрация, постояльцы и временное отсутствие |
+| 6 | Заработок и учёба | Отходничество, распределение выпускников, стройки и общежития |
+| 7 | Переписи | Какие поимённые листы сохранились и кого считали жителем |
+| 8 | Эмиграция | Волны от Российской империи до позднего СССР, транзит и возвращение |
+| 9 | Зарубежные архивы | 35 источников, территории, доступ, языки и условия поиска |
+| 10 | Имена | Девичьи, брачные и принятые позднее фамилии, отчества и ошибки чтения |
+| 11 | Принудительный труд | Транспорт, страхование, лагерь, освобождение и четыре версии дальнейшей судьбы |
+| 12 | Разлука | Эвакуация, депортация, спецпоселение, детский дом, воссоединение |
+| 13 | Боковые ветви | Где прервался след и какой документ позволит различить версии |
+| 14 | Атлас | Фильтры по человеку, ветви, поколению, времени, виду, статусу и обстоятельствам |
+| 15 | Семейная книга | 12 тематических разделов, ссылки на места, документы и биографии |
+
+**16 программных возможностей.** Реестр перемещений, интервалы дат, варианты имён на 13 языках, обратная транслитерация с латиницы, поиск старых топонимов, сопоставление зарубежных записей, сравнение состава семей, проверка географических противоречий, поиск пробелов по ветвям, составление поисковых запросов, справочник архивов, автономный атлас, три формата географической выгрузки, многоязычные черновики писем, проверка допуска к передаче и обновление обеих книг при применении партии.
+
+В справочнике есть FamilySearch, Geneanet, WikiTree, National Archives США, Ellis Island, Library of Congress, Library and Archives Canada, The National Archives Великобритании, National Archives of Australia, Trove, архивы Аргентины и Бразилии, Bundesarchiv, Archivportal-D, Deutsche Digitale Bibliothek, Österreichisches Staatsarchiv, Matricula, Szukaj w Archiwach, Geneteka, Národní archiv, Земский архив в Опаве, FranceArchives, Gallica, Astia, Raduraksti, Saaga, ePaveldas, архивы Сербии, Болгарии и Турции, Yad Vashem, JewishGen, Arolsen Archives, Архив ООН и описание фонда БРЭМ.
+
+**Границы применения.** Команды готовят запросы локально. Доступ к каталогам зависит от сайта и прав пользователя. Варианты написания и сходство записей требуют проверки по подлинникам. Стрелки условны. Исторические карты с разрешением на использование встраиваются отдельно. Проверяйте риск узнавания по географии даже без имён. Книга для передачи родственникам и открытая редакция исключают всю главу о перемещениях.
+
+[Методика](skills/empire-ussr-genealogy/references/mobility.md) · [Команды и формат реестра](skills/empire-ussr-genealogy/references/migration.md) · [Справочник](skills/empire-ussr-genealogy/assets/abroad.json) · [Учебные записи](skills/empire-ussr-genealogy/assets/journey-example.json)
+
 ## 1.10.0 · Сословия, имущество и хозяйственная история предков
 
 В квитанции за 1912 год Павел Ветров назван арендатором мельницы на косе. В описи 1915 года на той же косе появляется паровая мукомольня. Сменили двигатель или построили вторую мельницу? Откройте обе карточки и сравните признаки. В этой же главе можно проследить передачу половины дома от матери к дочери и сравнить хозяйство семьи с соседними дворами.
 
-[Глава «Чем жили наши предки» в PDF, с. 71–78](demo/example.pdf#page=71) · [Книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.10.0/example.htm) · [Учебные таблицы, JSON и SQLite](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.10.0/economy-example.zip)
+[Глава «Чем жили наши предки» в PDF, с. 72–79](demo/example.pdf#page=72) · [Книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.10.0/example.htm) · [Учебные таблицы, JSON и SQLite](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.10.0/economy-example.zip)
 
 | № | Направление | Что можно проверить |
 |---|---|---|
@@ -42,7 +74,7 @@
 
 В 1834 году два брата записаны в одном дворе № 17. В 1850 году их семьи занимают дворы № 21 и № 39. В 1858 году оба встречаются под № 33. Что произошло с семьёй и что ещё нужно проверить? В учебной деревне есть и другой случай. В один год в разных дворах встречаются Ветров и Ветлов. Можно перейти к каждой записи и сравнить основания.
 
-[Открыть главу «Из поколения в поколение» в PDF на с. 57](demo/example.pdf#page=57) · [Интерактивная книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.9.0/example.htm) · [Учебные таблицы, SQLite, JSON и GEDCOM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.9.0/population-example.zip)
+[Открыть главу «Из поколения в поколение» в PDF на с. 58](demo/example.pdf#page=58) · [Интерактивная книга HTM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.9.0/example.htm) · [Учебные таблицы, SQLite, JSON и GEDCOM](https://github.com/Kanunnikoff/empire-ussr-genealogy/releases/download/v1.9.0/population-example.zip)
 
 | № | Возможность | Что можно проверить |
 |---|---|---|
@@ -333,7 +365,10 @@ S=skills/empire-ussr-genealogy
 python -m pip install -r "$S/scripts/requirements.txt"
 python -m playwright install chromium
 D="$HOME/family-demo"
-python "$S/scripts/economy.py" "$D" demo
+python "$S/scripts/migration.py" "$D" demo
+python "$S/scripts/migration.py" "$D" report
+python "$S/scripts/migration.py" "$D" groups Выезд Прибытие
+python "$S/scripts/migration.py" "$D" review T6 T8 T10
 python "$S/scripts/economy.py" "$D" report
 python "$S/scripts/economy.py" "$D" convert 12 десятина 1910
 python "$S/scripts/economy.py" "$D" export "$D-economy"
@@ -359,7 +394,7 @@ python "$S/scripts/book.py" "$D"
 
 ## Для разработчиков
 
-[Точка входа](skills/empire-ussr-genealogy/SKILL.md) · [Справочники](skills/empire-ussr-genealogy/references/) · [Проверки книги](tests/test_book.py) · [Проверки документов](tests/test_scans.py) · [Проверки географии и описей](tests/test_geography.py) · [Проверки судеб](tests/test_fates.py) · [Проверки переписки](tests/test_office.py) · [Проверки прессы](tests/test_press.py) · [Проверки реконструкции семей](tests/test_population.py) · [Проверки хозяйственной истории](tests/test_economy.py) · [Лицензия MIT](LICENSE)
+[Точка входа](skills/empire-ussr-genealogy/SKILL.md) · [Справочники](skills/empire-ussr-genealogy/references/) · [Проверки книги](tests/test_book.py) · [Проверки документов](tests/test_scans.py) · [Проверки географии и описей](tests/test_geography.py) · [Проверки судеб](tests/test_fates.py) · [Проверки переписки](tests/test_office.py) · [Проверки прессы](tests/test_press.py) · [Проверки реконструкции семей](tests/test_population.py) · [Проверки хозяйственной истории](tests/test_economy.py) · [Проверки перемещений](tests/test_migration.py) · [Лицензия MIT](LICENSE)
 
 Команда `python -m unittest discover -s tests -v` проверяет сборку на учебных данных. Команда `python package_skill.py` создаёт ZIP и единый Markdown в `dist/` только из перечисленных файлов. Права на семейные документы и сторонние архивные материалы сохраняются у их правообладателей.
 

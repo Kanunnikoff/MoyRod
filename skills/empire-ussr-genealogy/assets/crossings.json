@@ -1,0 +1,125 @@
+{
+  "ru": {
+    "terms": [
+      "прибытие",
+      "выбытие",
+      "переселенцы"
+    ],
+    "subject": "Поиск в регистрационных книгах",
+    "request": "Прошу сообщить, сохранились ли записи о прибытии и выбытии этого человека и его семьи. Буду признателен за архивный шифр и сведения о предыдущем и следующем месте проживания, если они указаны."
+  },
+  "uk": {
+    "terms": [
+      "прибуття",
+      "вибуття",
+      "переселенці"
+    ],
+    "subject": "Пошук у реєстраційних книгах",
+    "request": "Прошу повідомити, чи збереглися записи про прибуття та вибуття цієї особи й родини. Прошу вказати архівний шифр та попереднє й наступне місця проживання, якщо вони зазначені."
+  },
+  "be": {
+    "terms": [
+      "прыбыццё",
+      "выбыццё",
+      "перасяленцы"
+    ],
+    "subject": "Пошук у рэгістрацыйных кнігах",
+    "request": "Ці захаваліся запісы пра прыбыццё і выбыццё гэтай асобы і яе сям’і? Прашу паведаміць архіўны шыфр і папярэдняе ды наступнае месцы жыхарства, калі яны пазначаны."
+  },
+  "en": {
+    "terms": [
+      "arrival",
+      "departure",
+      "naturalization"
+    ],
+    "subject": "Family history enquiry about arrival and departure records",
+    "request": "Could you please advise whether you hold arrival or departure records for this person and their family? I would appreciate a reference and any previous or subsequent place of residence recorded."
+  },
+  "de": {
+    "terms": [
+      "Anmeldung",
+      "Abmeldung",
+      "Meldekarte"
+    ],
+    "subject": "Anfrage zu historischen Melderegistern",
+    "request": "Könnten Sie mir bitte mitteilen, ob An- oder Abmeldungen dieser Person und ihrer Familie vorliegen? Über die Signatur und gegebenenfalls den früheren oder nächsten Wohnort würde ich mich freuen."
+  },
+  "pl": {
+    "terms": [
+      "zameldowanie",
+      "wymeldowanie",
+      "emigracja"
+    ],
+    "subject": "Prośba o sprawdzenie ksiąg meldunkowych",
+    "request": "Czy zachowały się wpisy o przybyciu i wyjeździe tej osoby oraz jej rodziny? Proszę o podanie sygnatury oraz poprzedniego i kolejnego miejsca zamieszkania, jeśli je odnotowano."
+  },
+  "fr": {
+    "terms": [
+      "arrivée",
+      "départ",
+      "naturalisation"
+    ],
+    "subject": "Recherche dans les registres de population",
+    "request": "Pourriez-vous me préciser si vous conservez des mentions de l’arrivée ou du départ de cette personne et de sa famille ? Si possible, merci de m’indiquer la cote et les lieux de résidence antérieur et suivant."
+  },
+  "cs": {
+    "terms": [
+      "přihlášení",
+      "odhlášení",
+      "pobyt"
+    ],
+    "subject": "Dotaz na pobytové přihlášky",
+    "request": "Dochovaly se záznamy o příchodu a odchodu této osoby a její rodiny? Prosím o sdělení signatury a případně předchozího a následujícího bydliště."
+  },
+  "lv": {
+    "terms": [
+      "ierašanās",
+      "izbraukšana",
+      "dzīvesvieta"
+    ],
+    "subject": "Ziņas par dzīvesvietu",
+    "request": "Vai ir saglabājušās ziņas par šīs personas un ģimenes ierašanos un aizbraukšanu? Lūdzu, norādiet arhīva šifru un iepriekšējo un nākamo dzīvesvietu, ja tā ir minēta."
+  },
+  "lt": {
+    "terms": [
+      "atvykimas",
+      "išvykimas",
+      "gyvenamoji vieta"
+    ],
+    "subject": "Prašymas dėl gyvenamosios vietos įrašų",
+    "request": "Ar yra įrašų apie šio asmens ir šeimos atvykimą bei išvykimą? Prašau nurodyti archyvinį šifrą ir, jei žinoma, ankstesnę bei paskesnę gyvenamąją vietą."
+  },
+  "et": {
+    "terms": [
+      "saabumine",
+      "lahkumine",
+      "elukoht"
+    ],
+    "subject": "Päring elukoha kohta",
+    "request": "Kas selle isiku ja tema perekonna saabumise ja lahkumise kohta on säilinud andmeid? Palun teatage arhiiviviide ning võimaluse korral eelmine ja järgmine elukoht."
+  },
+  "fi": {
+    "terms": [
+      "muuttaneet",
+      "tulomuuttajat",
+      "lähtömuuttajat"
+    ],
+    "subject": "Tiedustelu muuttaneiden luetteloista",
+    "request": "Onko tämän henkilön ja hänen perheensä muutosta säilynyt merkintöjä? Pyydän ilmoittamaan arkistotunnuksen sekä mahdollisen edellisen ja seuraavan asuinpaikan."
+  },
+  "es": {
+    "terms": [
+      "llegada",
+      "salida",
+      "naturalización"
+    ],
+    "subject": "Consulta sobre registros de inmigración",
+    "request": "¿Se conservan registros de llegada o salida de esta persona y su familia? Les agradecería la referencia de archivo y los lugares de residencia anterior y posterior, si constan.",
+    "letter": [
+      "Estimado equipo del archivo:",
+      "¿Se conservan registros de llegada o salida de esta persona y su familia? Les agradecería la referencia de archivo y los lugares de residencia anterior y posterior, si constan.",
+      "Les ruego que me indiquen el coste antes de iniciar cualquier trabajo de pago. Espero poder confirmar el presupuesto por separado.",
+      "Atentamente,"
+    ]
+  }
+}

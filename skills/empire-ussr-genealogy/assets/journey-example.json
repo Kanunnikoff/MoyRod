@@ -1,0 +1,447 @@
+{
+  "format": 1,
+  "sources": [
+    {
+      "id": "J1",
+      "origin": "JG1",
+      "kind": "record",
+      "title": "Списки новосёлов и расчётные книжки · учебный источник",
+      "locator": "Вымышленная тетрадь 1"
+    },
+    {
+      "id": "J2",
+      "origin": "JG2",
+      "kind": "record",
+      "title": "Ведомости школы и общежития · учебный источник",
+      "locator": "Вымышленная тетрадь 2"
+    },
+    {
+      "id": "J3",
+      "origin": "JG3",
+      "kind": "record",
+      "title": "Журнал эвакуационного пункта · учебный источник",
+      "locator": "Вымышленная тетрадь 3"
+    },
+    {
+      "id": "J4",
+      "origin": "JG4",
+      "kind": "record",
+      "title": "Списки прибывших и выбывших · учебный источник",
+      "locator": "Вымышленная тетрадь 4"
+    }
+  ],
+  "marks": [
+    {
+      "id": "T1",
+      "text": "Отмечен при осмотре семьи на хуторе.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J1"
+      ],
+      "locator": "Лист 1",
+      "person": "P2",
+      "place": "L4",
+      "role": "present",
+      "date": "1913",
+      "presence": true,
+      "generation": 1,
+      "release": false
+    },
+    {
+      "id": "T2",
+      "text": "Вместе с родителями прибыл в Малые Липы.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J1"
+      ],
+      "locator": "Лист 2",
+      "person": "P2",
+      "place": "L1",
+      "role": "home",
+      "date": "1916",
+      "presence": true,
+      "generation": 1,
+      "release": false
+    },
+    {
+      "id": "T3",
+      "text": "Лично получил аванс за сплав леса.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J1"
+      ],
+      "locator": "Лист 3",
+      "person": "P2",
+      "place": "L2",
+      "role": "work",
+      "date": "1929-05",
+      "presence": true,
+      "generation": 1,
+      "release": false
+    },
+    {
+      "id": "T4",
+      "text": "Расписалась за свидетельство об окончании курсов.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J2"
+      ],
+      "locator": "Лист 4",
+      "person": "P3",
+      "place": "L2",
+      "role": "study",
+      "date": "1931-06",
+      "presence": true,
+      "generation": 1,
+      "release": false
+    },
+    {
+      "id": "T5",
+      "text": "Приняла класс в новой школе.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J2"
+      ],
+      "locator": "Лист 5",
+      "person": "P3",
+      "place": "L1",
+      "role": "work",
+      "date": "1938-09-01",
+      "presence": true,
+      "generation": 1,
+      "release": false
+    },
+    {
+      "id": "T6",
+      "text": "Прошла осмотр перед отправлением.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J3"
+      ],
+      "locator": "Лист 6",
+      "person": "P3",
+      "place": "L1",
+      "role": "present",
+      "date": "1941-07",
+      "presence": true,
+      "generation": 1,
+      "release": true,
+      "group": "Выезд"
+    },
+    {
+      "id": "T7",
+      "text": "Врач осмотрел девочку на сборном пункте.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J3"
+      ],
+      "locator": "Лист 7",
+      "person": "P1",
+      "place": "L1",
+      "role": "present",
+      "date": "1941-07",
+      "presence": true,
+      "generation": 0,
+      "release": false,
+      "group": "Выезд"
+    },
+    {
+      "id": "T8",
+      "text": "Получила паёк после прибытия.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J3"
+      ],
+      "locator": "Лист 8",
+      "person": "P3",
+      "place": "L3",
+      "role": "present",
+      "date": "1941-08",
+      "presence": true,
+      "generation": 1,
+      "release": true,
+      "group": "Прибытие"
+    },
+    {
+      "id": "T9",
+      "text": "Есть отметка о медицинском осмотре ребёнка.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J3"
+      ],
+      "locator": "Лист 9",
+      "person": "P1",
+      "place": "L3",
+      "role": "present",
+      "date": "1941-08",
+      "presence": true,
+      "generation": 0,
+      "release": false,
+      "group": "Прибытие"
+    },
+    {
+      "id": "T10",
+      "text": "По возвращении расписалась за ключ от дома.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J4"
+      ],
+      "locator": "Лист 10",
+      "person": "P3",
+      "place": "L1",
+      "role": "home",
+      "date": "1944-06",
+      "presence": true,
+      "generation": 1,
+      "release": true
+    },
+    {
+      "id": "T11",
+      "text": "Числится в списке семьи. Графа осмотра пуста.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J3"
+      ],
+      "locator": "Лист 11",
+      "person": "P8",
+      "place": "L1",
+      "role": "registered",
+      "date": "1941-07",
+      "presence": false,
+      "generation": 0,
+      "release": false,
+      "group": "Выезд"
+    },
+    {
+      "id": "T12",
+      "text": "В перечне спецпоселенцев встречается однофамилец.",
+      "category": "lead",
+      "include": true,
+      "refs": [
+        "J4"
+      ],
+      "locator": "Лист 12",
+      "verify": "Проверить отчество и состав семьи.",
+      "person": "P8",
+      "place": "L4",
+      "role": "mentioned",
+      "date": "1946",
+      "presence": false,
+      "generation": 0,
+      "release": false
+    },
+    {
+      "id": "T13",
+      "text": "Заявление о выезде за границу через сборный пункт. Исполнение неизвестно.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J4"
+      ],
+      "locator": "Лист 13",
+      "person": "P8",
+      "place": "L2",
+      "role": "planned",
+      "date": "1957",
+      "presence": false,
+      "generation": 0,
+      "release": false
+    },
+    {
+      "id": "T14",
+      "text": "При поступлении в техникум получила место в общежитии.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J2"
+      ],
+      "locator": "Лист 14",
+      "person": "P1",
+      "place": "L2",
+      "role": "study",
+      "date": "1960",
+      "presence": true,
+      "generation": 0,
+      "release": false
+    },
+    {
+      "id": "T15",
+      "text": "В первый день работы расписалась в журнале на городской фабрике.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J2"
+      ],
+      "locator": "Лист 15",
+      "person": "P1",
+      "place": "L3",
+      "role": "work",
+      "date": "1965",
+      "presence": true,
+      "generation": 0,
+      "release": false
+    }
+  ],
+  "moves": [
+    {
+      "id": "M1",
+      "text": "В посемейном списке указан прежний хутор. Причина смены двора неизвестна.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J1"
+      ],
+      "locator": "Лист 1",
+      "a": "T1",
+      "b": "T2",
+      "kind": "settle",
+      "cause": "unknown"
+    },
+    {
+      "id": "M2",
+      "text": "Летом нанялся на сплав. Срок найма не говорит о смене постоянного жилья.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J1"
+      ],
+      "locator": "Лист 2",
+      "a": "T2",
+      "b": "T3",
+      "kind": "work",
+      "cause": "voluntary"
+    },
+    {
+      "id": "M3",
+      "text": "Из слободы учительница могла приехать прямо в село.",
+      "category": "lead",
+      "include": true,
+      "refs": [
+        "J2"
+      ],
+      "locator": "Лист 3",
+      "verify": "Искать первое назначение после курсов.",
+      "a": "T4",
+      "b": "T5",
+      "kind": "origin",
+      "cause": "unknown"
+    },
+    {
+      "id": "M4",
+      "text": "В списке эвакуированных мать отмечена при отправлении и по прибытии.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J3"
+      ],
+      "locator": "Лист 4",
+      "a": "T6",
+      "b": "T8",
+      "kind": "war",
+      "cause": "forced",
+      "release": true
+    },
+    {
+      "id": "M5",
+      "text": "Путь дочери подтверждают отдельные записи осмотра.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J3"
+      ],
+      "locator": "Лист 5",
+      "a": "T7",
+      "b": "T9",
+      "kind": "war",
+      "cause": "forced"
+    },
+    {
+      "id": "M6",
+      "text": "Журнал указывает прежний эвакуационный пункт и возвращение в село.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J4"
+      ],
+      "locator": "Лист 6",
+      "a": "T8",
+      "b": "T10",
+      "kind": "return",
+      "cause": "unknown",
+      "release": true
+    },
+    {
+      "id": "M7",
+      "text": "Возможное выселение остаётся отдельной версией.",
+      "category": "lead",
+      "include": true,
+      "refs": [
+        "J4"
+      ],
+      "locator": "Лист 7",
+      "verify": "Сверить личное дело с записью о рождении.",
+      "a": "T11",
+      "b": "T12",
+      "kind": "exile",
+      "cause": "unknown"
+    },
+    {
+      "id": "M8",
+      "text": "Неясно, добрался ли заявитель до сборного пункта для выезда за границу.",
+      "category": "lead",
+      "include": true,
+      "refs": [
+        "J4"
+      ],
+      "locator": "Лист 8",
+      "verify": "Сверить путевой лист и список пассажиров.",
+      "a": "T11",
+      "b": "T13",
+      "kind": "abroad",
+      "cause": "unknown"
+    },
+    {
+      "id": "M9",
+      "text": "Ведомость прибытия на фабрику указывает место учёбы.",
+      "category": "record",
+      "include": true,
+      "refs": [
+        "J2"
+      ],
+      "locator": "Лист 9",
+      "a": "T14",
+      "b": "T15",
+      "kind": "city",
+      "cause": "unknown"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G11",
+      "text": "После отправки семьи след старшего ребёнка в списках теряется.",
+      "category": "lead",
+      "include": true,
+      "refs": [
+        "J3"
+      ],
+      "locator": "Лист 11",
+      "verify": "Сверить отдельные списки детей и документы школы.",
+      "anchor": "T11",
+      "options": {
+        "Другая группа": "Проверить следующие эшелоны.",
+        "Остался дома": "Проверить школьный журнал и список дворов."
+      }
+    }
+  ]
+}

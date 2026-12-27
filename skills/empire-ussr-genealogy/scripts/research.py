@@ -336,6 +336,16 @@ class Research:
         return interval(spans)
 
     def audit(self):
+        from journeys import direct
+
+        # Учитываем личные отметки атласа в проверке хронологии без
+        # размножения событий и раскрытия закрытых записей в замечаниях.
+        visits = defaultdict(list)
+        for mark in (self.book.journal or {}).get("marks", []):
+            if mark.get("include") is True and direct(mark):
+                visits[mark["person"]].append(
+                    (period(mark), {**mark, "id": "migration/" + mark["id"]})
+                )
         for pid, person in self.people.items():
             if self.birth(pid) is None:
                 self.notes[pid].append(
@@ -364,6 +374,7 @@ class Research:
                 for _, r, _ in self.life.get(pid, [])
                 if "id" in r or "series" in r
             ]
+            sequence.extend(visits[pid])
             sequence.sort(key=lambda el: el[0].first)
             born, died = (
                 parse_estimate(person.get(k, ""))

@@ -1,0 +1,512 @@
+{
+  "fs": {
+    "title": "FamilySearch · Catalog",
+    "region": "Мир",
+    "years": "по приходу и коллекции",
+    "languages": [
+      "en",
+      "ru"
+    ],
+    "access": "Каталог открыт, для снимков возможны вход, центр или запрет",
+    "terms": [
+      "church records",
+      "emigration"
+    ],
+    "url": "https://www.familysearch.org/en/search/catalog"
+  },
+  "geneanet": {
+    "title": "Geneanet",
+    "region": "Европа и диаспоры",
+    "years": "по фонду и дереву",
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "access": "Базовый поиск, часть записей по подписке. Деревья требуют проверки",
+    "terms": [
+      "archives",
+      "émigration"
+    ],
+    "url": "https://www.geneanet.org/"
+  },
+  "wiki": {
+    "title": "WikiTree",
+    "region": "Мир",
+    "years": "по профилю",
+    "languages": [
+      "en"
+    ],
+    "access": "Открытые профили, редактирование по правилам сообщества. Использовать ссылки на документы",
+    "terms": [
+      "immigration",
+      "biography"
+    ],
+    "url": "https://www.wikitree.com/"
+  },
+  "nara": {
+    "title": "National Archives · Immigration Records",
+    "region": "США",
+    "years": "около 1820–1982 с пробелами",
+    "languages": [
+      "en"
+    ],
+    "access": "Бесплатный путеводитель, снимки также у партнёров, копии могут быть платными",
+    "terms": [
+      "passenger arrival",
+      "manifest"
+    ],
+    "url": "https://www.archives.gov/research/immigration/passenger-arrival.html"
+  },
+  "ellis": {
+    "title": "Statue of Liberty & Ellis Island Foundation · Passenger Search",
+    "region": "США, Нью-Йорк",
+    "years": "XIX–XX вв., сверить годы формы",
+    "languages": [
+      "en"
+    ],
+    "access": "Поиск, для отдельных функций учётная запись. Копии и сувениры отдельно",
+    "terms": [
+      "ship",
+      "port of arrival"
+    ],
+    "url": "https://www.statueofliberty.org/discover/heritagesearch/"
+  },
+  "loc": {
+    "title": "Library of Congress · Chronicling America",
+    "region": "США",
+    "years": "по штату и годам выхода",
+    "languages": [
+      "en"
+    ],
+    "access": "Открытые газеты, неполное распознавание",
+    "terms": [
+      "obituary",
+      "arrival"
+    ],
+    "url": "https://guides.loc.gov/chronicling-america"
+  },
+  "canada": {
+    "title": "Library and Archives Canada · Passenger lists",
+    "region": "Канада",
+    "years": "1865–1935, разные порты, отдельно Form 30A",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "access": "Открытый поиск, просмотреть листы по судну и рейсу",
+    "terms": [
+      "passenger lists",
+      "Form 30A"
+    ],
+    "url": "https://www.canada.ca/en/library-archives/collection/research-help/genealogy-family-history/immigration/passenger-lists-1865-1935.html"
+  },
+  "uk": {
+    "title": "The National Archives · Passenger lists",
+    "region": "Великобритания",
+    "years": "BT 26 входящие 1878–1960, BT 27 исходящие 1890–1960, с пробелами",
+    "languages": [
+      "en"
+    ],
+    "access": "Путеводитель открыт, именные базы партнёров могут быть платными. Проверить охват европейских рейсов",
+    "terms": [
+      "BT 26",
+      "BT 27"
+    ],
+    "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/passenger-lists/"
+  },
+  "au": {
+    "title": "National Archives of Australia · RecordSearch",
+    "region": "Австралия",
+    "years": "индекс 1898–1972 выборочно, до 1924 проверить штаты",
+    "languages": [
+      "en"
+    ],
+    "access": "Открытый указатель, не все сканы доступны. Сверить порт и способ прибытия",
+    "terms": [
+      "passenger arrivals",
+      "aircraft"
+    ],
+    "url": "https://www.naa.gov.au/explore-collection/immigration-and-citizenship/passenger-arrival-records"
+  },
+  "trove": {
+    "title": "Trove · Newspapers",
+    "region": "Австралия",
+    "years": "по заглавию и штату",
+    "languages": [
+      "en"
+    ],
+    "access": "Открытые газеты, у внешних коллекций свои условия",
+    "terms": [
+      "shipping",
+      "family notices"
+    ],
+    "url": "https://trove.nla.gov.au/"
+  },
+  "ar": {
+    "title": "Archivo General de la Nación · Pasajeros vía marítima",
+    "region": "Аргентина, Буэнос-Айрес",
+    "years": "1882–1937",
+    "languages": [
+      "es"
+    ],
+    "access": "Открытая форма для морских прибытий. Не охватывает все границы",
+    "terms": [
+      "pasajeros",
+      "buque"
+    ],
+    "url": "https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios"
+  },
+  "br": {
+    "title": "Arquivo Nacional · Entrada de Estrangeiros",
+    "region": "Бразилия",
+    "years": "XIX–XX вв., по порту",
+    "languages": [
+      "pt"
+    ],
+    "access": "Путеводитель, в SIAN проверить регистрацию и доступность снимков",
+    "terms": [
+      "entrada de estrangeiros",
+      "passageiros"
+    ],
+    "url": "https://www.gov.br/arquivonacional/pt-br/servicos/acervos/copy_of_acervos-mais-consultados/entrada-de-estrangeiros"
+  },
+  "barch": {
+    "title": "Bundesarchiv · invenio",
+    "region": "Германия",
+    "years": "XIX–XX вв., по фонду",
+    "languages": [
+      "de"
+    ],
+    "access": "Описания, для дел о лицах проверить доступ и заявление",
+    "terms": [
+      "Auswanderung",
+      "Einbürgerung"
+    ],
+    "url": "https://www.bundesarchiv.de/"
+  },
+  "ad": {
+    "title": "Archivportal-D",
+    "region": "Германия",
+    "years": "по земле и городскому архиву",
+    "languages": [
+      "de"
+    ],
+    "access": "Поиск бесплатный, проверить держателя регистрационных книг",
+    "terms": [
+      "Melderegister",
+      "Fremdarbeiter"
+    ],
+    "url": "https://www.archivportal-d.de/"
+  },
+  "ddb": {
+    "title": "Deutsche Digitale Bibliothek",
+    "region": "Германия",
+    "years": "по виду материала и городу",
+    "languages": [
+      "de"
+    ],
+    "access": "Открытые описания, снимки и права у поставщика",
+    "terms": [
+      "Adressbuch",
+      "Zeitung"
+    ],
+    "url": "https://www.deutsche-digitale-bibliothek.de/"
+  },
+  "at": {
+    "title": "Österreichisches Staatsarchiv",
+    "region": "Австрия",
+    "years": "по ведомству империи или республики",
+    "languages": [
+      "de"
+    ],
+    "access": "Открытый путеводитель, для личных дел проверить ограничения",
+    "terms": [
+      "Flüchtlinge",
+      "Heimatrecht"
+    ],
+    "url": "https://www.oesta.gv.at/"
+  },
+  "mat": {
+    "title": "Matricula Online",
+    "region": "Австрия, Германия и другие страны",
+    "years": "по приходу, конфессии и книге",
+    "languages": [
+      "de",
+      "la"
+    ],
+    "access": "Открытые снимки доступных книг, закрытые годы и пропуски",
+    "terms": [
+      "Trauung",
+      "Sterbebuch"
+    ],
+    "url": "https://data.matricula-online.eu/en/"
+  },
+  "sz": {
+    "title": "Szukaj w Archiwach",
+    "region": "Польша",
+    "years": "по архиву и фонду",
+    "languages": [
+      "pl",
+      "ru"
+    ],
+    "access": "Открытый поиск, наличие описания не гарантирует сканы",
+    "terms": [
+      "księgi ludności",
+      "meldunkowe"
+    ],
+    "url": "https://www.szukajwarchiwach.gov.pl/"
+  },
+  "gen": {
+    "title": "Geneteka",
+    "region": "Польша и соседние территории",
+    "years": "по приходу, типу акта и годам",
+    "languages": [
+      "pl"
+    ],
+    "access": "Открытый добровольческий указатель. Сверить оригинал",
+    "terms": [
+      "małżeństwa",
+      "urodzenia"
+    ],
+    "url": "https://geneteka.genealodzy.pl/"
+  },
+  "cz": {
+    "title": "Národní archiv",
+    "region": "Чехия",
+    "years": "по фонду и периоду",
+    "languages": [
+      "cs"
+    ],
+    "access": "Путеводитель, уточнить региональный архив для метрик",
+    "terms": [
+      "pobytové přihlášky",
+      "emigrace"
+    ],
+    "url": "https://www.nacr.cz/"
+  },
+  "opava": {
+    "title": "Zemský archiv v Opavě",
+    "region": "Чехия, Опава",
+    "years": "по приходу и книге",
+    "languages": [
+      "cs",
+      "de"
+    ],
+    "access": "Цифровой читальный зал, доступ зависит от единицы",
+    "terms": [
+      "matriky",
+      "sčítání"
+    ],
+    "url": "https://www.archives.cz/web/digitalni_badatelna/"
+  },
+  "fr": {
+    "title": "FranceArchives",
+    "region": "Франция",
+    "years": "XIX–XX вв., по ведомству",
+    "languages": [
+      "fr"
+    ],
+    "access": "Открытые описания, перейти к архиву департамента",
+    "terms": [
+      "naturalisation",
+      "réfugiés"
+    ],
+    "url": "https://francearchives.gouv.fr/"
+  },
+  "gal": {
+    "title": "Gallica · BnF",
+    "region": "Франция и зарубежная печать",
+    "years": "по изданию",
+    "languages": [
+      "fr",
+      "ru"
+    ],
+    "access": "Открытый поиск, сверить номер и изображение",
+    "terms": [
+      "Journal officiel",
+      "avis de décès"
+    ],
+    "url": "https://gallica.bnf.fr/"
+  },
+  "fi": {
+    "title": "Kansallisarkisto · Astia",
+    "region": "Финляндия",
+    "years": "по приходу, муниципалитету и серии",
+    "languages": [
+      "fi",
+      "sv"
+    ],
+    "access": "Открытые описи, для ограниченных материалов проверить вход и разрешение",
+    "terms": [
+      "muuttaneiden luettelot",
+      "passiluettelo"
+    ],
+    "url": "https://astia.narc.fi/uusiastia/"
+  },
+  "lv": {
+    "title": "Raduraksti",
+    "region": "Латвия",
+    "years": "по приходу и описи",
+    "languages": [
+      "lv",
+      "de",
+      "ru"
+    ],
+    "access": "Для просмотра проверить регистрацию, часть материалов в архиве",
+    "terms": [
+      "draudze",
+      "tautas skaitīšana"
+    ],
+    "url": "https://www.raduraksti.arhivi.lv/"
+  },
+  "ee": {
+    "title": "Rahvusarhiiv · Saaga",
+    "region": "Эстония",
+    "years": "по приходу и книге",
+    "languages": [
+      "et",
+      "de",
+      "ru"
+    ],
+    "access": "Проверить бесплатную регистрацию и ограничения снимков",
+    "terms": [
+      "personaalraamat",
+      "hingeloend"
+    ],
+    "url": "https://www.ra.ee/dgs/explorer.php"
+  },
+  "lt": {
+    "title": "ePaveldas",
+    "region": "Литва",
+    "years": "по коллекции",
+    "languages": [
+      "lt",
+      "pl",
+      "ru"
+    ],
+    "access": "Каталог, открытые сканы выборочно",
+    "terms": [
+      "metrikų knyga",
+      "laikraštis"
+    ],
+    "url": "https://www.epaveldas.lt/"
+  },
+  "rs": {
+    "title": "Државни архив Србије",
+    "region": "Сербия",
+    "years": "для эмиграции после 1917 уточнить фонд и юрисдикцию",
+    "languages": [
+      "sr",
+      "en"
+    ],
+    "access": "Правила читального зала, местную регистрацию уточнять отдельно",
+    "terms": [
+      "руска емиграција",
+      "избеглице"
+    ],
+    "url": "https://www.arhivsrbije.rs/en/for-the-researches/faq"
+  },
+  "bg": {
+    "title": "Държавна агенция Архиви",
+    "region": "Болгария",
+    "years": "межвоенные и последующие фонды",
+    "languages": [
+      "bg"
+    ],
+    "access": "Портал, проверить областной архив и условия копирования",
+    "terms": [
+      "руски бежанци",
+      "емигранти"
+    ],
+    "url": "https://www.archives.government.bg/"
+  },
+  "tr": {
+    "title": "Devlet Arşivleri",
+    "region": "Турция",
+    "years": "османские и республиканские фонды раздельно",
+    "languages": [
+      "tr"
+    ],
+    "access": "Путеводитель, для каталога уточнить регистрацию, копии отдельно",
+    "terms": [
+      "muhacir",
+      "iskân"
+    ],
+    "url": "https://www.devletarsivleri.gov.tr/"
+  },
+  "yad": {
+    "title": "Yad Vashem · Names",
+    "region": "Израиль, Европа и диаспоры",
+    "years": "Холокост и последующие свидетельства",
+    "languages": [
+      "he",
+      "en",
+      "ru"
+    ],
+    "access": "Открытая база. Сверить лист свидетельства и его составителя, не раскрывать контакты",
+    "terms": [
+      "Pages of Testimony",
+      "evacuation"
+    ],
+    "url": "https://collections.yadvashem.org/en/names/"
+  },
+  "jg": {
+    "title": "JewishGen · Databases",
+    "region": "Исторические еврейские общины мира",
+    "years": "по региону и базе",
+    "languages": [
+      "en"
+    ],
+    "access": "Для баз проверить регистрацию и условия расширенного поиска",
+    "terms": [
+      "town",
+      "Yizkor"
+    ],
+    "url": "https://www.jewishgen.org/"
+  },
+  "aa": {
+    "title": "Arolsen Archives · Online Search",
+    "region": "Европа, перемещённые лица",
+    "years": "нацистские преследования и послевоенный розыск",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "access": "Открытая часть, не все документы выложены. Учитывать чувствительность карточек",
+    "terms": [
+      "DP registration",
+      "CM/1",
+      "Zwangsarbeit"
+    ],
+    "url": "https://arolsen-archives.org/en/archive/online-search/"
+  },
+  "un": {
+    "title": "United Nations Archives · UNRRA",
+    "region": "Международные организации",
+    "years": "1940-е, по миссии",
+    "languages": [
+      "en"
+    ],
+    "access": "Путеводитель, искать историю лагеря и перемещений групп, персональные дела проверять отдельно",
+    "terms": [
+      "UNRRA",
+      "displaced persons"
+    ],
+    "url": "https://archives.un.org/en/content/archives-predecessor-organizations"
+  },
+  "cn": {
+    "title": "Главное бюро по делам российских эмигрантов в Маньчжурской империи",
+    "region": "Китай, Харбин · архив Хабаровского края",
+    "years": "1934–1945",
+    "languages": [
+      "ru"
+    ],
+    "access": "Описание фонда, поимённое наличие и условия проверить в архиве",
+    "terms": [
+      "БРЭМ",
+      "Харбин",
+      "КВЖД"
+    ],
+    "url": "https://guides.rusarchives.ru/funds/74/glavnoe-byuro-po-delam-rossiyskih-emigrantov-v-manchzhurskoy-imperii-1934-1945-gg"
+  }
+}

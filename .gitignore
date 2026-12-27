@@ -43,3 +43,8 @@ population.json
 economy.json
 economy.xlsx
 *.sqlite3
+
+migration.json
+*.geojson
+*.kml
+*.gpx

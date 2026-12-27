@@ -18,9 +18,11 @@ import chronicle
 import dashboard
 import estate_chapter
 import generations
+import journeys
 import memorial
 import office
 import remembrance
+import roads
 from chapters import Chapters
 from evidence import CATEGORIES, DECISIONS, STATES, Evidence
 from fates import Fates
@@ -147,8 +149,9 @@ def identity(person):
 
 
 class Book:
-    def __init__(self, directory, data, registry=(), *, abridged=False):
+    def __init__(self, directory, data, registry=(), *, abridged=False, journal=None):
         self.abridged = abridged
+        self.journal = journal
         self.economy = None
         self.assets_by_person = defaultdict(list)
         self.population = None
@@ -595,6 +598,7 @@ class Book:
         remembrance.add(self, text, image, encode)
         generations.add(self)
         estate_chapter.add(self)
+        roads.add(self, image)
         self.chapter("decisions", "История гипотез", self.decisions())
         self.chapter("coverage", "Проверка кадров", self.coverage())
         self.chapter(
@@ -658,6 +662,8 @@ class Book:
             .replace(
                 "@@ECONOMY_JS@@", (ASSETS / "economy.js").read_text(encoding="utf8")
             )
+            .replace("@@ROADS_CSS@@", (ASSETS / "roads.css").read_text(encoding="utf8"))
+            .replace("@@ROADS_JS@@", (ASSETS / "roads.js").read_text(encoding="utf8"))
             .replace("@@OAK@@", self.background())
             .replace("@@TITLE@@", text(self.d["title"]))
             .replace(
@@ -689,13 +695,23 @@ def read_project(folder, use_draft=False):
     if registry.is_file():
         with registry.open(encoding="utf-8-sig", newline="") as file:
             rows = list(csv.DictReader(file))
-    book = Book(folder, data, rows)
+    journal = safe(source, "migration.json")
+    book = Book(
+        folder,
+        data,
+        rows,
+        journal=json.loads(journal.read_text(encoding="utf8"))
+        if journal.exists()
+        else None,
+    )
     population = safe(source, "population.json")
     if population.exists():
         generations.prepare(book, population, text)
     economy = safe(source, "economy.json")
     if economy.exists():
         estate_chapter.prepare(book, economy, text)
+    if journal.exists():
+        journeys.validate(book.journal, book, text)
     notes = resume(source, data, book.audit.warnings)
     if book.study.tasks:
         notes += "\n## Очередь проверок\n" + "".join(

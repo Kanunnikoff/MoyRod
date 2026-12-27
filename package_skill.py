@@ -18,6 +18,8 @@ GUIDES = [
     "letters",
     "templates",
     "office",
+    "mobility",
+    "migration",
     "estates",
     "economy",
     "population",
@@ -60,6 +62,16 @@ FILES = [
     "assets/search.json",
     "assets/letters.json",
     "assets/interviews.json",
+    "assets/abroad.json",
+    "assets/crossings.json",
+    "assets/journey-example.json",
+    "assets/roads.css",
+    "assets/roads.js",
+    "scripts/migration.py",
+    "scripts/journeys.py",
+    "scripts/borders.py",
+    "scripts/geo_export.py",
+    "scripts/roads.py",
     "assets/economy-guide.json",
     "assets/estate-example.json",
     "assets/economy.css",
@@ -159,7 +171,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная · 1.10.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.11.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -195,6 +207,9 @@ def main():
     for filename, title in [
         ("interviews", "Банк вопросов для семейного разговора"),
         ("revisions", "Десять ревизий и пометы"),
+        ("abroad", "Международный справочник"),
+        ("crossings", "Поиск и обращения на тринадцати языках"),
+        ("journey-example", "Дорогами предков · учебный пример"),
         ("economy-guide", "Направления имущественного поиска"),
         ("estate-example", "Хозяйство · учебный пример"),
         ("village", "Учебная база населения"),
