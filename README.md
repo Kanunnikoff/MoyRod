@@ -45,6 +45,10 @@ HTM работает без сети. В PDF сохраняются перехо
 
 ## Инструменты исследования
 
+[Учебник практической генеалогии](skills/moyrod/references/course.md) · `python scripts/studio.py firststeps course`. Двенадцать занятий с разбором и повторением трудных мест.
+
+[Поиск и сверка на пяти языках](skills/moyrod/references/international.md) · `international en --manual`. Доступны ru, en, uk, pl, de.
+
 [Задачи и команды](skills/moyrod/references/paths.md)
 
 - [Поиск по генеалогическим базам](skills/moyrod/references/lookup.md) · `lookup`. Поиск по ВГД, FamilySearch и военным базам с фиксацией проверенных страниц.
@@ -61,11 +65,13 @@ HTM работает без сети. В PDF сохраняются перехо
 
 - [Ручная проверка родственных связей](skills/moyrod/references/proofdesk.md) · `proofdesk`. Интерактивная сверка каждой связи с источниками, пометками и переносом решений между сеансами.
 
-- [Языки исследования](skills/moyrod/references/international.md) · `international`. Английское руководство и вопросы для начала исследования на пяти языках.
+- [Языки исследования](skills/moyrod/references/international.md) · `international`. Поиск, сверка, интервью и краткое руководство на пяти языках. Команда `international de --library --out manual.htm` открывает все справочники с переводом при наличии установленных языковых пар.
 
 - [Первое знакомство и установка](skills/moyrod/references/firststeps.md) · `firststeps`. Проверка комплекта, безопасная установка в новую папку и учебный маршрут без личных данных.
 
 - [Единый поиск и проверка находок](skills/moyrod/references/mission.md) · `mission`. Поиск по семейной книге, источникам и переписке с продолжением исследования по сохранённому отчёту.
+
+- [Комплексная проверка семейного исследования](skills/moyrod/references/quality.md) · `quality`. Проверка учебного архива от поиска до готовой книги без изменения исходных материалов. Добавлена автономная библиотека справочников с переводом при наличии местных языковых пар.
 
 ## С чего продолжить поиск
 
@@ -179,5 +185,3 @@ python "$S/scripts/studio.py" build "$D"
 Команда `python -m unittest discover -s tests -v` запускает проверки. Команда `python package_skill.py` собирает навык, полную и краткую инструкции и отдельные справочники в `dist/`. Для расширенных проверок распознавания, архивных описей и семейных записей см. [работу со снимками](skills/moyrod/references/reading.md), [описями](skills/moyrod/references/inventories.md) и [медиаматериалами](skills/moyrod/references/memory.md).
 
 Историю изменений ведём в [описаниях выпусков на GitHub](https://github.com/Kanunnikoff/MoyRod/releases). В README поддерживаем актуальные инструкции, примеры и ссылки на руководства.
-
-[Учебник практической генеалогии](skills/moyrod/references/course.md) · `python scripts/studio.py firststeps course`. Двенадцать занятий с разбором и повторением трудных мест.

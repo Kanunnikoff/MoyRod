@@ -13,6 +13,7 @@ from string import Template
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ROUTES = {
+    "quality": "quality",
     "mission": "mission",
     "firststeps": "firststeps",
     "international": "international",
@@ -77,6 +78,7 @@ python scripts/studio.py КОМАНДА [параметры]
   international             Языки исследования
   firststeps                Первое знакомство и установка
   mission                   Единый поиск и проверка находок
+  quality                   Комплексная проверка семейного исследования
   guide [раздел]            список тем или один справочник
 
 Исследование · import, team, watch, language, early, parish, research,

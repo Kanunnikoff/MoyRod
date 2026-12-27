@@ -66,7 +66,8 @@
       "matches transfer import": "Используйте обезличенные коды и согласие. Проверьте семейные роли и предварительный отчёт перед слиянием.",
       "office budget": "Сначала бесплатные материалы. Не раскрывайте контакты. Для отправки письма и оплаты нужны отдельные разрешения.",
       "team workspace build print": "Проверьте черновик и оба формата книги. Перед передачей исключите личные данные и скрытые вложения.",
-      "guide trials": "Изучите методику и пройдите испытания на вымышленных семьях."
+      "guide trials": "Изучите методику и пройдите испытания на вымышленных семьях.",
+      "quality": "Проверьте полный цикл на учебном архиве."
     }
   },
   "en": {
@@ -136,7 +137,8 @@
       "matches transfer import": "Use anonymous codes with consent. Review family roles and the preview before merging.",
       "office budget": "Use free sources first. Keep contacts private. Obtain separate approval for sending letters and for payment.",
       "team workspace build print": "Check the draft and both book formats. Remove private data and hidden attachments before sharing.",
-      "guide trials": "Read the guide and practise on fictional families."
+      "guide trials": "Read the guide and practise on fictional families.",
+      "quality": "Run the complete workflow on a fictional archive."
     }
   },
   "uk": {
@@ -206,7 +208,8 @@
       "matches transfer import": "Використовуйте знеособлені коди за згодою. Перевірте ролі й звіт перед об’єднанням.",
       "office budget": "Спочатку безоплатні джерела. Не розкривайте контакти. Для листа й оплати потрібні окремі дозволи.",
       "team workspace build print": "Перевірте чернетку й обидва формати книги. Перед передачею вилучіть особисті дані та приховані вкладення.",
-      "guide trials": "Прочитайте посібник і виконайте вправи на вигаданих родинах."
+      "guide trials": "Прочитайте посібник і виконайте вправи на вигаданих родинах.",
+      "quality": "Перевірте весь процес на навчальному архіві."
     }
   },
   "pl": {
@@ -276,7 +279,8 @@
       "matches transfer import": "Za zgodą używaj anonimowych kodów. Przed scaleniem sprawdź role i raport.",
       "office budget": "Najpierw źródła bezpłatne. Chroń dane kontaktowe. Wysyłka i płatność wymagają osobnych zgód.",
       "team workspace build print": "Sprawdź szkic i oba formaty księgi. Przed udostępnieniem usuń dane prywatne i ukryte załączniki.",
-      "guide trials": "Przeczytaj poradnik i rozwiązuj zadania na fikcyjnych rodzinach."
+      "guide trials": "Przeczytaj poradnik i rozwiązuj zadania na fikcyjnych rodzinach.",
+      "quality": "Sprawdź cały proces na fikcyjnym archiwum."
     }
   },
   "de": {
@@ -346,7 +350,8 @@
       "matches transfer import": "Mit Einwilligung anonyme Kennungen verwenden. Rollen und Vorschau vor dem Zusammenführen prüfen.",
       "office budget": "Zuerst kostenlose Quellen nutzen. Kontaktdaten schützen. Versand und Zahlung getrennt genehmigen lassen.",
       "team workspace build print": "Entwurf und beide Buchformate prüfen. Private Daten und versteckte Anhänge vor der Weitergabe entfernen.",
-      "guide trials": "Anleitung lesen und an erfundenen Familien üben."
+      "guide trials": "Anleitung lesen und an erfundenen Familien üben.",
+      "quality": "Gesamtablauf an einem Übungsarchiv prüfen."
     }
   }
 }
