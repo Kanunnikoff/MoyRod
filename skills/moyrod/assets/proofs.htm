@@ -1,14 +1,17 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>Мой Род · Проверка связей</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>Мой Род · Проверка связей</title>
 <style>
 *{box-sizing:border-box}body{max-width:920px;margin:auto;padding:24px 5%;color:#183930;background:#f6f3ea;font:17px/1.5 system-ui}h1,h2{font-family:Georgia,serif;line-height:1.15}small{color:#775132;letter-spacing:.07em}button,select,input,textarea{padding:11px;border:1px solid #8d9686;border-radius:8px;font:inherit;background:white;color:inherit;max-width:100%}button{background:#185544;color:white;cursor:pointer}article{background:#fffdf9;padding:20px;margin:18px 0;border-radius:14px;box-shadow:0 4px 14px #18393012;overflow-wrap:anywhere}article[data-state=checked]{border-left:6px solid #26855a}article[data-state=reject],article[data-state=doubt]{border-left:6px solid #af521d}textarea{display:block;width:100%;margin-top:12px}nav{display:flex;flex-wrap:wrap;gap:8px}progress{accent-color:#185544;width:100%}h2{font-weight:normal}li{margin-bottom:6px}
+details{margin:1em 0;background:#f4f2e9;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600}details p{white-space:pre-wrap}
+.sheet{overflow:auto;max-height:65vh}.sheet img{width:100%;cursor:zoom-in}.sheet img.large{width:250%;cursor:zoom-out}
 </style><body>
 <small>МОЙ РОД · ЛИЧНЫЙ АРХИВ</small><h1>Проверка родства</h1><p>Сверьте каждую связь с документом. Перед закрытием сохраните решения отдельным файлом.</p>
 <nav><select id="filter" aria-label="Отбор"><option value="">Все связи</option></select><input type="search" id="find" placeholder="Имя или источник" aria-label="Поиск"><button id="save">Скачать решения</button></nav>
 <progress></progress><div id="summary" role="status"></div><main></main>
 <script type="application/json" id="data">PLACEHOLDER_DATA</script>
 <script>
-const $=s=>document.querySelector(s),{cards,stale}=JSON.parse($('#data').textContent);
+const $=s=>document.querySelector(s),{cards,stale,images}=JSON.parse($('#data').textContent);
 const labels={open:'К проверке',checked:'Проверено',doubt:'Есть вопрос',reject:'Оспорено'};
 function options(el){for(const [v,t] of Object.entries(labels)) el.add(new Option(t,v))}
 options($('#filter'));
@@ -17,6 +20,16 @@ let dirty=false;
 for(const c of cards){
  const box=add($('main'),'article');add(box,'small',c.relation+' · '+c.method);add(box,'h2',c.names.join(' → '));add(box,'p',c.reason);
  const list=add(box,'ul');for(const x of c.refs)add(list,'li',x);if(!c.refs.length)add(box,'p','Нет ссылок на документы');
+ for(const item of c.materials||[]){
+  const row=add(box,'details');add(row,'summary',item.refs.join(', ')+' · '+item.title);
+  if(item.image!==undefined){
+   const panel=add(row,'div');panel.className='sheet';panel.tabIndex=0;
+   const img=add(panel,'img');img.src=images[item.image];img.alt=item.title;
+   const zoom=add(row,'button','Увеличить');
+   zoom.onclick=img.onclick=()=>{zoom.textContent=img.classList.toggle('large')?'Уместить':'Увеличить'};
+  }
+  add(row,'p',item.text);
+ }
  const status=add(box,'select');status.setAttribute('aria-label','Решение');options(status);status.value=c.mark.state;
  const note=add(box,'textarea');note.placeholder='Что ещё проверить';note.setAttribute('aria-label','Комментарий');note.value=c.mark.note;note.maxLength=2000;
  status.onchange=()=>{dirty=true;c.mark.state=status.value;update()};note.oninput=()=>{dirty=true;c.mark.note=note.value};
@@ -25,7 +38,7 @@ function update(){
  const q=$('#find').value.toLowerCase(),f=$('#filter').value;
  let done=0,shown=0;
  cards.forEach((c,i)=>{const box=$('main').children[i];box.dataset.state=c.mark.state;
- box.hidden=!!((f&&c.mark.state!==f)||![...c.names,...c.refs].join(' ').toLowerCase().includes(q));
+ box.hidden=!!((f&&c.mark.state!==f)||![...c.names,...c.refs,...(c.materials||[]).map(m=>m.text)].join(' ').toLowerCase().includes(q));
  if(!box.hidden)shown++;if(c.mark.state!=='open')done++});
  $('progress').max=cards.length||1;$('progress').value=done;
  $('#summary').textContent='Решений '+done+' из '+cards.length+' · Показано '+shown+' · Устарело '+stale;
