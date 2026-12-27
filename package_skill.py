@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parent
 NAME = "moyrod"
 SOURCE = ROOT / "skills" / NAME
 GUIDES = [
+    "lookup",
+    "paths",
     "practice",
     "studio",
     "pressbook",
@@ -50,6 +52,8 @@ GUIDES = [
     "inventories",
 ]
 FILES = [
+    "scripts/deskio.py",
+    "scripts/lookup.py",
     "scripts/studio.py",
     "assets/studio.htm",
     "scripts/pressbook.py",
@@ -214,7 +218,8 @@ def handbooks(out, header):
     lite += "Для открытого поиска начни с семейного архива, исторической географии, перечня фондов и описей. Ищи по месту и периоду в государственных и местных архивах, НЭБ, РНБ, FamilySearch, на ВГД и в краеведческой прессе. Для службы проверь «Память народа», ОБД «Мемориал», «Подвиг народа». Для принудительного труда и перемещений — Arolsen Archives. Проверяй условия доступа. Без инструментов ограничься доступным текстом и обозначь, что осталось проверить или собрать.\n\n"
     lite += (
         "Для сборки нужны программы из MoyRod.zip. В чате запрашивай по одному нужному файлу из references в MoyRod-Modules.zip. Для начала поиска подойдут intake.md, evidence.md и sources.md.\n\n"
-        + plain(routes)
+        + plain(routes.split("<!-- navigation -->")[0])
+        + "Для дополнительных задач откройте references/paths.md из сборника.\n"
         + "\n"
     )
     name = "MoyRod-Lite.md"
@@ -237,13 +242,16 @@ def main(out=None):
                 raise ValueError(name)
             z.write(path, NAME + "/" + name)
         z.write(ROOT / "LICENSE", NAME + "/LICENSE")
-    header = (SOURCE / "SKILL.md").read_text(encoding="utf8").split("---", 2)[-1]
+    _, metadata, header = (
+        (SOURCE / "SKILL.md").read_text(encoding="utf8").split("---", 2)
+    )
+    version = re.search(r'(?m)^  version: "([0-9]+[.][0-9]+[.][0-9]+)"$', metadata)[1]
     handbooks(out, header)
     # Текстовые чаты получают все справочники в едином документе без необходимости
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Мой Род",
-        "# Мой Род · 2.0.1\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        f"# Мой Род · {version}\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
 
     header = re.sub(r"\[([^]]+)\]\(references/[^)]+\)", r"\1", header)

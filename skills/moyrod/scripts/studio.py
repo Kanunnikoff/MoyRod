@@ -13,6 +13,7 @@ from string import Template
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ROUTES = {
+    "lookup": "lookup",
     "start": "project",
     "build": "book",
     "plan": "strategy",
@@ -57,6 +58,7 @@ python scripts/studio.py КОМАНДА [параметры]
   status D                  сводка и план без изменения проекта
   build D [--browser ПУТЬ]  книга HTM, PDF и главная страница index.htm
   plan D --minutes 45       очередь проверок
+  lookup                    Поиск по генеалогическим базам
   guide [раздел]            список тем или один справочник
 
 Исследование · import, team, watch, language, early, parish, research,

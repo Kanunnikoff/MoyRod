@@ -3,7 +3,7 @@ name: moyrod
 description: Поиск предков в Российской империи, СССР и эмиграции. Применяй для семейной истории, архивных документов и переписки, чтения метрик и ревизий, проверки родства, судеб репрессированных и участников войн, GEDCOM, генеалогического дерева и книги HTM и PDF. Исключи поиск контактов живущих. Genealogy and family history.
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   requirements: Методика работает в текстовом чате. Для поиска нужен доступ к источникам. Для сборки книги нужны Python 3.10+, Playwright, Chromium, Pillow и pypdf. Для таблиц нужен openpyxl, для указателя поселения и полной выгрузки — SQLite с FTS5.
 ---
 
@@ -21,6 +21,10 @@ metadata:
 - Биография — [служба](references/service.md), [розыск и репрессии](references/tracing.md), [сопоставление судеб](references/fates.md), [переселения](references/mobility.md), [маршруты](references/migration.md), [сословия](references/estates.md), [имущество](references/economy.md), [пресса](references/press.md), [занятия](references/livelihood.md).
 - Семья — [воспоминания](references/oral.md), [фотографии](references/photos.md), [совместная работа](references/collaborate.md), [отдельные издания и согласия](references/memory.md), [печать](references/pressbook.md).
 - Обращения — [образцы](references/templates.md), [реестр и ответы](references/office.md). Покажи адресата, полный текст и вложения до отправки каждого письма. Продолжай имеющуюся цепочку. Уточняй согласие на контакты заявителя только при необходимости. Оплату согласуй отдельно с указанием суммы.
+
+<!-- navigation -->
+
+Дополнительные команды и примеры собраны в [указателе](references/paths.md). При поиске по базам начинай с него.
 
 ## Первое знакомство
 
