@@ -15,7 +15,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from evidence import DECISIONS, Coverage, require
 from register import request_summary
 
-EDITABLE = ("family.json", "plan.csv", "requests.csv", "notes/next.md")
+REPORTS = ("dashboard.htm", "dashboard.pdf", "requests.xlsx")
+EDITABLE = ("office.json", "family.json", "plan.csv", "requests.csv", "notes/next.md")
 OUTPUTS = ("book.htm", "book.pdf")
 DRAFT = "draft"
 HISTORY = "history"
@@ -48,7 +49,7 @@ def stamp():
 
 
 def inputs(folder):
-    for name in (*EDITABLE, *OUTPUTS, HANDOFF):
+    for name in (*EDITABLE, *OUTPUTS, *REPORTS, HANDOFF):
         file = safe(folder, name)
         if file.exists():
             require(file.is_file(), f"Ожидался файл {name}")
@@ -104,6 +105,11 @@ def editable_state(folder):
     }
 
 
+def archived_rows(archive, key):
+    text = archive.read(key).decode("utf-8-sig")
+    return list(csv.reader(io.StringIO(text, newline=""), strict=True))
+
+
 def verify_base(folder, draft):
     name = safe(draft, "base.txt").read_text(encoding="utf8")
     require(
@@ -120,14 +126,14 @@ def verify_base(folder, draft):
                     current.is_file() and current.read_bytes() == archive.read(key),
                     f"После начала работы изменился {key}. Сначала согласуйте версии.",
                 )
-                if key.endswith(".csv"):
-                    rows = list(
-                        csv.reader(
-                            io.StringIO(
-                                archive.read(key).decode("utf-8-sig"), newline=""
-                            )
-                        )
+                if key == "office.json":
+                    from office import preserve_office
+
+                    preserve_office(
+                        json.loads(archive.read(key)), json.loads(staged.read_bytes())
                     )
+                if key.endswith(".csv"):
+                    rows = archived_rows(archive, key)
                     with staged.open(encoding="utf-8-sig", newline="") as f:
                         new = list(csv.reader(f, strict=True))
                     require(
@@ -143,6 +149,17 @@ def verify_base(folder, draft):
                             "Сохраните прежние события обращений и добавьте новые в конце",
                         )
             else:
+                if key == "office.json" and staged.exists():
+                    # Отметку прежнего формата вычисляем по исходной копии. Иначе
+                    # при подключении можно случайно пропустить проверку новых строк.
+                    data = json.loads(staged.read_bytes())
+                    count = 0
+                    if "requests.csv" in archive.namelist():
+                        count = len(archived_rows(archive, "requests.csv")) - 1
+                    require(
+                        data["baseline"] == count,
+                        "Граница реестра отличается от исходной копии",
+                    )
                 require(not current.exists(), f"После начала работы появился {key}")
 
 
@@ -318,7 +335,7 @@ def restore(archive_path, target):
         "Для восстановления укажите новую папку",
     )
     with ZipFile(archive_path) as archive:
-        allowed = set(EDITABLE + OUTPUTS + (HANDOFF,))
+        allowed = set(EDITABLE + OUTPUTS + REPORTS + (HANDOFF,))
         names = archive.namelist()
         require(
             "family.json" in names and len(set(names)) == len(names),

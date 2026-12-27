@@ -17,3 +17,14 @@ book.htm
 book.pdf
 draft/
 .book.lock
+
+office.json
+requests.xlsx
+dashboard.pdf
+dashboard.htm
+!skills/empire-ussr-genealogy/assets/dashboard.htm
+!demo/dashboard.htm
+!demo/dashboard.pdf
+!demo/requests.xlsx
+*.eml
+*.mbox

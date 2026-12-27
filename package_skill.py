@@ -16,6 +16,8 @@ GUIDES = [
     "fates",
     "regions",
     "letters",
+    "templates",
+    "office",
     "book",
     "reliability",
     "analysis",
@@ -47,6 +49,21 @@ FILES = [
     "assets/atlas.js",
     "assets/atlas.css",
     "assets/search.json",
+    "assets/letters.json",
+    "assets/dashboard.htm",
+    "assets/desk.json",
+    "assets/desk.csv",
+    "scripts/institutions.py",
+    "scripts/correspondence.py",
+    "scripts/mailbox_import.py",
+    "scripts/duplicates.py",
+    "scripts/deadlines.py",
+    "scripts/responses.py",
+    "scripts/attachments.py",
+    "scripts/expenses.py",
+    "scripts/dashboard.py",
+    "scripts/reassessment.py",
+    "scripts/office.py",
     "scripts/atlas.py",
     "scripts/inventories.py",
     "scripts/inventory-requirements.txt",
@@ -90,7 +107,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная · 1.5.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.6.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -116,6 +133,11 @@ def main():
     parts.append(
         "# Возможные чтения сокращений и терминов\n\nСверяйте значения с периодом и графой документа. Ключи приведены к нижнему регистру без пробелов и точек.\n\n```json\n"
         + (SOURCE / "assets/service-terms.json").read_text(encoding="utf8")
+        + "\n```"
+    )
+    parts.append(
+        "# Темы писем и языки\n\n```json\n"
+        + (SOURCE / "assets/letters.json").read_text(encoding="utf8")
         + "\n```"
     )
     parts.extend(

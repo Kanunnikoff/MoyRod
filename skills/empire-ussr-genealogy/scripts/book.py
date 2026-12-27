@@ -14,7 +14,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zipfile import BadZipFile
 
+import dashboard
 import memorial
+import office
 from chapters import Chapters
 from evidence import CATEGORIES, DECISIONS, STATES, Evidence
 from fates import Fates
@@ -38,7 +40,15 @@ from workspace import (
     verify_base,
 )
 
-DATA_ERRORS = (ValueError, OSError, KeyError, TypeError, BadZipFile, csv.Error)
+DATA_ERRORS = (
+    ImportError,
+    ValueError,
+    OSError,
+    KeyError,
+    TypeError,
+    BadZipFile,
+    csv.Error,
+)
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 TYPES = {
     "parent": ("Родитель", "Ребёнок"),
@@ -647,6 +657,7 @@ def read_project(folder, use_draft=False):
             for row in book.fates.theories[pid]:
                 if row["state"] == "paused":
                     notes += f"- {pid} · Отложено · {row['title']}\n"
+    notes += office.load(source, book)
     return book, notes
 
 
@@ -702,6 +713,9 @@ def render(folder, book, notes, browser_path, draft, state):
                 outline=True,
                 tagged=True,
             )
+            reports = (
+                dashboard.build(book, browser, temp) if hasattr(book, "office") else {}
+            )
             browser.close()
         reader = PdfReader(io.BytesIO(raw))
         check(reader.pages[0].get("/Annots"), "Потеряны ссылки на дереве")
@@ -720,7 +734,7 @@ def render(folder, book, notes, browser_path, draft, state):
         )
         handoff = temp / "resume.md"
         handoff.write_text(notes, encoding="utf8")
-        changes = {OUTPUTS[0]: htm, OUTPUTS[1]: pdf, HANDOFF: handoff}
+        changes = {**reports, OUTPUTS[0]: htm, OUTPUTS[1]: pdf, HANDOFF: handoff}
         if draft:
             changes.update(
                 {
