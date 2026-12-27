@@ -137,6 +137,7 @@ tr:nth-child(even){background:#f2ead9}
   img{max-height:450px}
   video,audio{display:none}
 }
+@@READER_CSS@@
 </style>
 <body>
 <aside class="screen"><a href="#home">К корню</a><a href="#contents">Содержание</a>
@@ -195,6 +196,7 @@ if(places)places.onchange=()=>{
     pin.classList.toggle("muted",!!places.value&&!ids.includes(pin.getAttribute("href").slice(7)));
   }
 };
+@@READER_JS@@
 function audit(){
   for(const item of all("article")) if(item.offsetHeight>680){item.classList.add("long");item.querySelector(".media")?.classList.add("long")}
   const bad=[];

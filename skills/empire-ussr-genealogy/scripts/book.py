@@ -19,6 +19,7 @@ from evidence import CATEGORIES, DECISIONS, STATES, Evidence
 from PIL import Image, ImageOps
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
+from reader import reader
 from research import Research
 from workspace import (
     DRAFT,
@@ -418,6 +419,13 @@ class Book:
             if kind == "application":
                 visual += f'<a class="screen" download="{name}" href="{encoded}">Сохранить документ</a>'
         transcript = text(record["transcript"])
+        if "lines" in record:
+            check(ext in PICTURES, "Разметка возможна только на одиночном изображении")
+            panel = reader(self, record, path, visual, text, encode)
+            return (
+                f'<article class="long" id="media{i}"><h3>{title}</h3>{self.related(record)}　{self.refs(record)}'
+                f"{panel}<p>{transcript}</p></article>"
+            )
         return (
             f'<article id="media{i}"><h3>{title}</h3>{self.related(record)}　{self.refs(record)}'
             f'<div class="media"><div>{visual}</div><div><small>Расшифровка</small><p>{transcript}</p></div></div></article>'
@@ -575,6 +583,10 @@ class Book:
         return (
             (ASSETS / "layout.htm")
             .read_text(encoding="utf8")
+            .replace("@@READER_JS@@", (ASSETS / "reader.js").read_text(encoding="utf8"))
+            .replace(
+                "@@READER_CSS@@", (ASSETS / "reader.css").read_text(encoding="utf8")
+            )
             .replace("@@OAK@@", self.background())
             .replace("@@TITLE@@", text(self.d["title"]))
             .replace(

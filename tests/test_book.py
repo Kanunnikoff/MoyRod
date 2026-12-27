@@ -187,7 +187,29 @@ class Tests(unittest.TestCase):
             page.locator("#zoom").click()
             page.locator(".card.root").first.click()
             self.assertTrue(page.url.endswith("#person-P1"))
-            page.locator("article img").first.click()
+            page.locator(".spot").nth(2).click()
+            self.assertIn("Ветрова", page.locator(".reading.active").inner_text())
+            self.assertTrue(
+                page.evaluate("""() => {
+                const rect=s=>document.querySelector(s).getBoundingClientRect();
+                return rect('aside').bottom<=rect('.open-sheet').top &&
+                  rect('.viewer').bottom<=rect('.reading.active .jump').top
+            }""")
+            )
+            page.locator(".jump").nth(1).click()
+            self.assertEqual(
+                page.locator(".spot").nth(1).get_attribute("aria-pressed"), "true"
+            )
+            page.locator(".controls select").select_option(index=3)
+            self.assertEqual(
+                page.locator(".plate img").evaluate("node=>node.style.filter"),
+                "invert(1)",
+            )
+            page.locator(".controls input").fill("2")
+            self.assertEqual(
+                page.locator(".plate").evaluate("node=>node.style.width"), "200%"
+            )
+            page.locator(".open-sheet").click()
             self.assertTrue(page.locator("dialog").is_visible())
             browser.close()
         before = pdf.read_bytes()

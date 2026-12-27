@@ -16,6 +16,8 @@ GUIDES = [
     "book",
     "reliability",
     "analysis",
+    "reading",
+    "paleography",
 ]
 FILES = [
     "SKILL.md",
@@ -26,6 +28,14 @@ FILES = [
     "assets/note.png",
     "assets/example.json",
     "assets/name-variants.json",
+    "assets/reader.js",
+    "assets/reader.css",
+    "assets/lexicon.json",
+    "scripts/reader.py",
+    "scripts/plates.py",
+    "scripts/reading.py",
+    "scripts/scans.py",
+    "scripts/reading-requirements.txt",
     "scripts/dating.py",
     "scripts/names.py",
     "scripts/research.py",
@@ -55,7 +65,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная · 1.2.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.3.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -66,6 +76,11 @@ def main():
     parts.append(
         "# Поисковые формы имён\n\n```json\n"
         + (SOURCE / "assets/name-variants.json").read_text(encoding="utf8")
+        + "\n```"
+    )
+    parts.append(
+        "# Словарь и типы документов\n\n```json\n"
+        + (SOURCE / "assets/lexicon.json").read_text(encoding="utf8")
         + "\n```"
     )
     parts.extend(

@@ -1,0 +1,5 @@
+# Необязательные библиотеки. Выберите только нужные функции.
+pypdfium2>=4.30
+defusedxml>=0.7.1
+opencv-python-headless>=4.12
+tesserocr>=2.8
