@@ -1,0 +1,19 @@
+.maptools {display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;padding:16px;background:#efe6d3;border-radius:8px}
+.maptools label {display:grid;gap:6px;font:14px Arial;color:var(--forest);max-width:100%}
+.maptools input,.maptools select,.maptools button {padding:7px 9px;border-radius:6px;font:16px Arial;border:1px solid var(--line);color:var(--forest);background:#fffcf5;max-width:100%;min-width:0}
+.maptools button {background:var(--forest);color:white}
+#map-list summary {cursor:pointer;padding:12px 0;color:var(--brass)}
+#map-list a {display:block;padding:3px 0}
+.diagram path.journey {stroke:#923e19;stroke-width:3}
+.diagram path.possible {stroke-dasharray:8 6}
+.feature {padding:8px 12px;margin:12px 0;border-left:3px solid #bc8d59;background:#f2ebd8;break-inside:avoid}
+.cell.disputed {background:#f4cdc2}
+.cell.listed {background:#f9e4b5}
+.cell.available {background:#bde2f2}
+@media screen {#geography .off{display:none}.route-key {font-size:.9em;color:#77512a}}
+@media print {
+  #heritage article,#repositories article,.route-card{padding:10px 0}
+  .feature{margin:6px 0}
+  #heritage .back,#repositories .back,.route-card .back{float:right;margin-left:1em}
+  #heritage p,#repositories p,.route-card p {margin:.3em 0}
+}

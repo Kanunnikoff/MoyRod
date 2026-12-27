@@ -7,7 +7,10 @@ from math import isfinite
 from chronology import Span, parse_estimate
 from dating import birth_window, period
 from evidence import require, valid_id
+from geography import check_geography
+from holdings import verify
 from names import Names, fold
+from planner import schedule
 
 TYPES = (
     "places",
@@ -20,6 +23,13 @@ TYPES = (
     "dictionary",
     "surnames",
     "gap_years",
+    "branches",
+    "routes",
+    "connections",
+    "parishes",
+    "repositories",
+    "holdings",
+    "targets",
 )
 MATRIX = {
     "read": "Проверено",
@@ -27,6 +37,9 @@ MATRIX = {
     "blocked": "Нет доступа",
     "lost": "Утрата подтверждена",
     "unknown": "Не выяснено",
+    "listed": "В описи",
+    "available": "Доступны снимки",
+    "disputed": "Сверить утрату",
 }
 FAMILY = {"parent": ("дети", "родители"), "partner": ("супруги", "супруги")}
 FIELD_LABELS = (
@@ -79,6 +92,9 @@ HEADINGS = (
     "country",
     "archive",
     "note",
+    "stan",
+    "territory",
+    "municipality",
 )
 
 
@@ -125,6 +141,8 @@ class Research:
         self.observations()
         self.audit()
         self.survey()
+        check_geography(self)
+        verify(self)
         self.pairs = [
             self.compare(a, b) for a, b in self.names.pairs(self.raw.get("compare", []))
         ]
@@ -480,7 +498,8 @@ class Research:
                 state = actual
             else:
                 require(
-                    state in MATRIX and state != "read",
+                    state in MATRIX
+                    and state not in {"read", "listed", "available", "disputed"},
                     "Для полного просмотра нужна ведомость кадров",
                 )
             if state == "lost":
@@ -606,4 +625,5 @@ class Research:
         for item in self.book.audit.latest.values():
             if item["status"] == "open" and item.get("people"):
                 add(item["people"][0], item["text"], item["next"], item["refs"], 0, 2)
+        schedule(self, add)
         return sorted(tasks, key=lambda r: -r["rank"])

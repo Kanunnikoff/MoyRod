@@ -18,6 +18,8 @@ GUIDES = [
     "analysis",
     "reading",
     "paleography",
+    "geography",
+    "inventories",
 ]
 FILES = [
     "SKILL.md",
@@ -28,6 +30,15 @@ FILES = [
     "assets/note.png",
     "assets/example.json",
     "assets/name-variants.json",
+    "assets/atlas.js",
+    "assets/atlas.css",
+    "assets/search.json",
+    "scripts/atlas.py",
+    "scripts/inventories.py",
+    "scripts/inventory-requirements.txt",
+    "scripts/geography.py",
+    "scripts/holdings.py",
+    "scripts/planner.py",
     "assets/reader.js",
     "assets/reader.css",
     "assets/lexicon.json",
@@ -65,7 +76,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная · 1.3.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.4.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -81,6 +92,11 @@ def main():
     parts.append(
         "# Словарь и типы документов\n\n```json\n"
         + (SOURCE / "assets/lexicon.json").read_text(encoding="utf8")
+        + "\n```"
+    )
+    parts.append(
+        "# Справочник по эпохам и альтернативам\n\n```json\n"
+        + (SOURCE / "assets/search.json").read_text(encoding="utf8")
         + "\n```"
     )
     parts.extend(

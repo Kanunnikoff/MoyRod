@@ -138,6 +138,7 @@ tr:nth-child(even){background:#f2ead9}
   video,audio{display:none}
 }
 @@READER_CSS@@
+@@ATLAS_CSS@@
 </style>
 <body>
 <aside class="screen"><a href="#home">К корню</a><a href="#contents">Содержание</a>
@@ -189,14 +190,8 @@ for(const img of all("article img")){
   img.onkeydown=e=>{if(e.key==="Enter")img.click()};
 }
 dlg.onclick=()=>dlg.close();
-const places=one("#places-filter");
-if(places)places.onchange=()=>{
-  const ids=(places.selectedOptions[0].dataset.sites||"").split(" ");
-  for(const pin of all("#geography .diagram a[href^='#place-']")){
-    pin.classList.toggle("muted",!!places.value&&!ids.includes(pin.getAttribute("href").slice(7)));
-  }
-};
 @@READER_JS@@
+@@ATLAS_JS@@
 function audit(){
   for(const item of all("article")) if(item.offsetHeight>680){item.classList.add("long");item.querySelector(".media")?.classList.add("long")}
   const bad=[];

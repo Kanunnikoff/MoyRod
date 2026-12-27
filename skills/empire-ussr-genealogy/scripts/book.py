@@ -131,7 +131,8 @@ def identity(person):
 
 
 class Book:
-    def __init__(self, directory, data):
+    def __init__(self, directory, data, registry=()):
+        self.registry = registry
         self.base, self.d = directory, data
         self.people, self.sources = index(data["people"]), index(data["sources"])
         self.root = data["root"]
@@ -587,6 +588,8 @@ class Book:
             .replace(
                 "@@READER_CSS@@", (ASSETS / "reader.css").read_text(encoding="utf8")
             )
+            .replace("@@ATLAS_JS@@", (ASSETS / "atlas.js").read_text(encoding="utf8"))
+            .replace("@@ATLAS_CSS@@", (ASSETS / "atlas.css").read_text(encoding="utf8"))
             .replace("@@OAK@@", self.background())
             .replace("@@TITLE@@", text(self.d["title"]))
             .replace(
@@ -613,7 +616,12 @@ def read_project(folder, use_draft=False):
     previous = latest(folder)
     if previous:
         preserve(previous, data)
-    book = Book(folder, data)
+    registry = safe(source, "requests.csv")
+    rows = []
+    if registry.is_file():
+        with registry.open(encoding="utf-8-sig", newline="") as file:
+            rows = list(csv.DictReader(file))
+    book = Book(folder, data, rows)
     notes = resume(source, data, book.audit.warnings)
     if book.study.tasks:
         notes += "\n## Очередь проверок\n" + "".join(

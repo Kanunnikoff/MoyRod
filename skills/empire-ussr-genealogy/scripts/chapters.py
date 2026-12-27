@@ -3,6 +3,8 @@
 from html import escape
 from math import cos, radians
 
+from atlas import controls, heritage, repositories, routes_svg, trips
+from atlas import years as era_label
 from dating import STYLES, UNITS, birth_window, display, period
 from research import HEADINGS, MATRIX
 
@@ -22,6 +24,9 @@ LABELS = dict(
             "Страна",
             "Хранитель",
             "Примечание",
+            "Стан",
+            "Историческая территория",
+            "Муниципалитет",
         ),
         strict=True,
     )
@@ -80,7 +85,7 @@ def chunks(items, size):
         yield items[i : i + size]
 
 
-def atlas(places):
+def atlas(places, routes=()):
     points = [r for r in places.values() if "lat" in r]
     if not points:
         return []
@@ -131,6 +136,7 @@ def atlas(places):
             + '<svg class="atlas" role="group" aria-label="Карта мест" viewBox="0 0 960 364"><g class="grid">'
             + "".join(lines)
             + "</g><g>"
+            + routes_svg(routes, places, group, lat, lon, scale, aspect, page)
             + "".join(markers)
             + '</g></svg><div class="keys">'
             + "".join(keys)
@@ -161,7 +167,7 @@ class Chapters:
         return f' · <a href="#place-{k}">{escape(self.study.places[k]["name"])}</a>'
 
     def geography(self):
-        blocks = atlas(self.study.places)
+        blocks = atlas(self.study.places, self.study.raw.get("routes", []))
         if blocks:
             options = []
             for pid, seq in self.study.life.items():
@@ -183,6 +189,8 @@ class Chapters:
                     + "".join(options)
                     + "</select></label>",
                 )
+            blocks.insert(0, controls(self.study))
+        blocks.extend(trips(self))
         for k, r in self.study.places.items():
             label = (
                 f"{r['lat']}°, {r['lon']}° · {escape(r['precision'])}"
@@ -203,7 +211,7 @@ class Chapters:
                     LABELS[f] + " — " + escape(era[f]) for f in HEADINGS if f in era
                 )
                 lines.append(
-                    f"<p><b>{era['from']}–{era['to']}</b>　{summary} {self.refs(era)}</p>"
+                    f"<p><b>{era_label(era)}</b>　{summary} {self.refs(era)}</p>"
                 )
             links = [
                 f'<a href="#event-{e["id"]}">{escape(e["date"])} · {escape(e["text"])}</a>'
@@ -443,9 +451,12 @@ class Chapters:
         return blocks
 
     def tasks(self):
+        def sentence(value):
+            return escape(value) + ("" if value.endswith((".", "!", "?", "…")) else ".")
+
         return [
             f'<article class="task"><small>{r["priority"]} · {r["why"]}</small><h3>{self.person(r["person"])}</h3>'
-            f"<p>{escape(r['text'])} {escape(r['step'])}　{self.refs(r)}</p></article>"
+            f"<p>{sentence(r['text'])} {escape(r['step'])}　{self.refs(r)}</p></article>"
             for r in self.study.tasks
         ]
 
@@ -487,6 +498,8 @@ class Chapters:
         for key, title, make in (
             ("timeline", "Хронология семьи", self.timeline),
             ("geography", "География семьи", self.geography),
+            ("heritage", "Родные места", lambda: heritage(self)),
+            ("repositories", "Где искать документы", lambda: repositories(self)),
             ("households", "История дворов", self.households),
             ("ages", "Когда родились", self.ages),
             ("neighbors", "Окружение", self.network),
