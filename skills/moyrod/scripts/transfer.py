@@ -261,9 +261,13 @@ def ged(obj):
         details(item)
         for tag, id in members[k]:
             add(1, tag, id)
+    roles = {p["id"]: p.get("gender", {}).get("type") for p in people}
     for fid, a, b, pair, row in groups:
         lines.append("0 " + fid + " FAM")
-        add(1, "HUSB", ids[a])
+        # В паре GEDCOM X порядок участников не задаёт роли.
+        if pair and (roles[a] == GX + "Female" or roles[b] == GX + "Male"):
+            a, b = b, a
+        add(1, "WIFE" if not pair and roles[a] == GX + "Female" else "HUSB", ids[a])
         add(1, "WIFE" if pair else "CHIL", ids[b])
         details(row)
     for s in sources:

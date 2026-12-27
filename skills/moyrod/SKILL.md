@@ -3,7 +3,7 @@ name: moyrod
 description: Поиск предков в Российской империи, СССР и эмиграции. Применяй для семейной истории, архивных документов и переписки, чтения метрик и ревизий, проверки родства, судеб репрессированных и участников войн, GEDCOM, генеалогического дерева и книги HTM и PDF. Исключи поиск контактов живущих. Genealogy and family history.
 license: MIT
 metadata:
-  version: "2.9.0"
+  version: "3.0.0"
   requirements: Методика работает в текстовом чате. Для поиска нужен доступ к источникам. Для сборки книги нужны Python 3.10+, Playwright, Chromium, Pillow и pypdf. Для таблиц нужен openpyxl, для указателя поселения и полной выгрузки — SQLite с FTS5.
 ---
 
@@ -26,7 +26,7 @@ metadata:
 
 Reply in the user's language. For English instructions and multilingual intake see [international](references/international.md).
 
-Дополнительные команды и примеры собраны в [указателе](references/paths.md). При поиске по базам начинай с него.
+Дополнительные команды и примеры собраны в [указателе](references/paths.md). Для общего сеанса открой [поиск и контроль результатов](references/mission.md). При обработке дерева сверь [обмен](references/transfer.md), перед расходами — [бюджет](references/budget.md), для ДНК — [обезличенные совпадения](references/matches.md).
 
 ## Первое знакомство
 

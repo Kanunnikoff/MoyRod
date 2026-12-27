@@ -37,16 +37,71 @@ small{font-size:.82rem;letter-spacing:.035em;color:var(--gold);font-weight:600}
 li{padding-bottom:8px}ul{padding-left:20px}footer{padding-block:25px;border-top:1px solid var(--line)}
 [hidden]{display:none!important}:focus-visible{outline:3px solid #cc8023;outline-offset:3px}
 @media(max-width:680px){header{padding-block:28px}.stats{grid-template-columns:1fr 1fr}.stats span{padding-left:10px}section{margin:28px 0}nav div{gap:14px}h2{font-size:1.75rem}aside a{padding:.66em 1em}}
+#finder{border-block:1px solid #dcd7c8;padding:1.6rem 0}#finder .row{margin:1em 0;justify-content:flex-start}
+#finder input,#finder button,#finder select{max-width:100%;padding:.65em;border:1px solid #a2aca3;border-radius:.5em;font:inherit;background:white}
+#finder button{cursor:pointer;background:#185544;color:white}#found details{border-left:3px solid #c4a879;padding:.6em 1em;background:white}
+#finder code{font-size:.9rem}#resultCount{font-size:.95rem;color:#6b4a2a}
 </style></head>
 <body>
 <nav><b><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="25" cy="25" r="23"/><path d="M25 9v31m-10 0q10-3 10-9 0 6 10 9M13 12l12 11 12-11M8 22l17 10 17-10M15 19v7m20-7v7M19 10l6 6 6-6"/></svg>Мой Род</b>
-<div><a href="#work">Поиск</a><a href="#family">Люди</a><a href="#review">Сверка</a><a href="#mail">Переписка</a></div></nav>
+<div><a href="#finder">Материалы</a><a href="#work">Поиск</a><a href="#family">Люди</a><a href="#review">Сверка</a><a href="#mail">Переписка</a></div></nav>
 <div class="band"><header><div><small>ЛИЧНЫЙ АРХИВ</small><h1>$title</h1><p>В корне дерева · $root</p></div>
 <aside><a href="book.htm">Открыть книгу ↗</a><a href="book.pdf">PDF</a></aside></header></div>
 <main><div class="stats"><span><em>$family</em>В семье</span><span><em>$candidates</em>Кандидаты</span><span><em>$links</em>Проверенные связи</span><span><em>$sources</em>Источники</span></div>
 <section id="work"><div class="row"><h2>План исследования</h2><select aria-label="Показать задачи" id="when"><option value="now">Ближайший час</option><option value="later">Дальше</option><option value="">Вся очередь</option></select></div>
 <p>Открытых вопросов · $questions. На первый час запланировано $minutes мин. Сначала проверяем ближайшие поколения, затем учитываем приоритет.</p>
 <div class="grid">$agenda</div><p role="status" hidden>Задач в этой группе нет.</p></section>
+<section id="finder" data-project="$project_key">
+<small>РАБОЧАЯ ТЕТРАДЬ</small>
+<h2>Поиск по материалам</h2>
+<p>Ищите в книге, документах и переписке этого проекта. Данные остаются в браузере.</p>
+<div class="row"><input type="search" id="term" aria-label="Текст или шифр" placeholder="Имя, место или шифр"><select id="scope" aria-label="Область поиска"><option value="">Все разделы</option><option>Люди</option><option>Источники</option><option>Проверки</option><option>Переписка</option><option>Записи</option></select></div>
+<p role="status" id="resultCount"></p><div id="found"></div>
+<button type="button" id="more" hidden>Показать ещё</button>
+<details id="research-log"><summary>Продолжить по отчёту поиска</summary>
+<p>Выберите местный файл JSON, созданный командой mission. Новые результаты остаются кандидатами до сверки подлинника.</p>
+<input type="file" accept=".json" aria-label="Отчёт поиска" id="openRun"><p role="status" id="runState"></p><ul id="runRows"></ul></details>
+<details><summary>Как получить отчёт</summary><p>Из папки навыка выполните <code>python scripts/studio.py mission D --place Примерово --year 1900 --out report.json</code>. Замените D на свою папку. Для поиска в разрешённой копии добавьте <code>--file путь</code>. Для запросов вовне сначала проверьте план.</p></details>
+</section>
+<script type="application/json" id="records">$records</script>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), rows=JSON.parse(el("records").textContent);
+const fold=s=>s.normalize('NFC').toLowerCase().replaceAll('ё','е').replaceAll('ѣ','е').replaceAll('і','и').replaceAll('ъ','');
+const index=rows.map(r=>fold(r.slice(1,3).join(" ")));
+let size=10;
+function draw(reset){
+ if(reset)size=10;
+ const words=fold(el('term').value.trim()).split(/\s+/).filter(Boolean), scope=el("scope").value;
+ const box=el("found");box.replaceChildren();let count=0;
+ if(words.length||scope)rows.forEach(([kind,title,body,person],i)=>{
+ if((scope&&kind!==scope)||!words.every(w=>index[i].includes(w)))return;
+ if(++count>size)return;
+ const node=document.createElement("details"),head=document.createElement("summary"),p=document.createElement("p");
+ head.textContent=kind+" · "+title;p.textContent=body;node.append(head,p);
+ if(person){const a=document.createElement('a');a.textContent='Открыть карточку ↗';a.href="book.htm#person-"+encodeURIComponent(person);node.append(a)}
+ box.append(node)
+ });
+ el('resultCount').textContent=words.length||scope?"Совпадений "+count+" · показано "+Math.min(size,count):"Доступно записей "+rows.length;
+ el('more').hidden=size>=count;
+}
+el("term").oninput=el("scope").onchange=()=>draw(true);el('more').onclick=()=>{size+=10;draw(false)};draw(true);
+el("openRun").onchange=async e=>{
+ const file=e.target.files[0], box=el("runRows"),state=el("runState");box.replaceChildren();state.textContent="";
+ if(!file)return;
+ try{
+ if(file.size>33554432)throw Error();
+ const run=JSON.parse(await file.text());
+ if(run.format!=="MoyRod/mission-1"||run.project!==document.getElementById("finder").dataset.project||!Array.isArray(run.scans))throw Error();
+ const list=document.createDocumentFragment();
+ for(const r of run.scans){
+ const li=document.createElement("li");li.textContent=r.file+" · фрагментов "+r.count+" · совпадений "+r.hits.length+" · строки "+(r.hits.slice(0,30).map(h=>h.row).join(", ")||"—");list.append(li)
+ }
+ box.append(list);state.textContent=run.next;
+ }catch{state.textContent="Проверьте формат, размер файла и соответствие текущей сборке книги."}
+}
+})();
+</script>
 <section id="family"><div class="row"><h2>Люди в книге</h2><input type="search" id="name" aria-label="Поиск человека" placeholder="Имя, год или код"><select aria-label="Группа людей" id="group"><option value="">Все карточки</option><option value="family">Семья</option><option value="candidate">Кандидаты</option></select></div>
 <p>Выберите имя, чтобы открыть биографию. Пунктирная рамка обозначает человека, родство с которым ещё проверяем.</p>
 <div class="grid">$people</div><p role="status" hidden>Совпадений нет. Попробуйте другую часть имени.</p></section>

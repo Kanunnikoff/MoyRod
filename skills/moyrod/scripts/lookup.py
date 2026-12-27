@@ -104,7 +104,13 @@ def records(raw, ext, encoding):
     text = raw.decode(encoding)
     if ext == ".json":
         obj = json.loads(text)
-        rows = obj if isinstance(obj, list) else obj.get("entries")
+        rows = (
+            obj
+            if isinstance(obj, list)
+            else obj.get("entries")
+            if isinstance(obj, dict)
+            else None
+        )
         if not isinstance(rows, list):
             raise ValueError("Нужен список результатов")
         return [json.dumps(r, ensure_ascii=False) for r in rows]

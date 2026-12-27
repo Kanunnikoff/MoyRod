@@ -13,6 +13,7 @@ from string import Template
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ROUTES = {
+    "mission": "mission",
     "firststeps": "firststeps",
     "international": "international",
     "proofdesk": "proofdesk",
@@ -75,6 +76,7 @@ python scripts/studio.py КОМАНДА [параметры]
   proofdesk                 Ручная проверка родственных связей
   international             Языки исследования
   firststeps                Первое знакомство и установка
+  mission                   Единый поиск и проверка находок
   guide [раздел]            список тем или один справочник
 
 Исследование · import, team, watch, language, early, parish, research,
@@ -144,6 +146,8 @@ def page(book, office):
     """Вставляем только экранированные значения за один проход, без данных в коде JS."""
     from book import field, identity
 
+    from mission import home_index, fingerprint
+
     plan, requests = describe(book)
     candidates = sum(p["status"] == "candidate" for p in book.people.values())
 
@@ -181,6 +185,8 @@ def page(book, office):
 
     return Template((ROOT / "assets/studio.htm").read_text(encoding="utf8")).substitute(
         marker=HOME_MARK,
+        records=home_index(book),
+        project_key=fingerprint(book),
         title=escape(book.d["title"]),
         root=person_link(book.root),
         family=len(book.people) - candidates,

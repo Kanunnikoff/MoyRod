@@ -21,3 +21,9 @@ Use the [command index](skills/moyrod/references/paths.md) to investigate a pari
 Keep your project outside the installation directory and version control. Never upload private trees or DNA files to public services. Research notes, review pages and logs may identify people even when the public book hides them. Review every export. No command guarantees identification, archive access or scheduled monitoring.
 
 [MIT license](LICENSE)
+
+## Research desk
+
+Run `python scripts/studio.py mission D --place Vilnius --year 1890 --out D/plan.json`. Review the routes, then resume with `mission D --resume D/plan.json --file notes.csv --out D/results.json`. The Materials section in index.htm searches the private project and reads the results locally. Repeated files are detected by content. No record is promoted to a relative automatically.
+
+Use `proofdesk D --out D/review.htm` to review links and export decisions. Use `international en --parallel ru` for a bilingual introduction. The full guides cover regional search, data exchange, evidence assessment, budget and privacy. [First steps](skills/moyrod/references/firststeps.md) explains installation checks and the offline exercise.
