@@ -70,7 +70,9 @@ def start(book, config, plan=None, minutes=60):
         "project": fingerprint(book),
         "config": config,
         "local": local,
-        "archives": gazetteer.search(place, year, config["event"]),
+        "archives": gazetteer.search(
+            place, year, config["event"], book.study.places.values()
+        ),
         "agenda": agenda,
         "routes": lookup.routes(
             names, place, config.get("unit", ""), config.get("dgs", "")
