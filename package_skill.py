@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent
 NAME = "moyrod"
 SOURCE = ROOT / "skills" / NAME
 GUIDES = [
+    "trials",
     "transfer",
     "gazetteer",
     "lookup",
@@ -54,6 +55,8 @@ GUIDES = [
     "inventories",
 ]
 FILES = [
+    "assets/trials.json",
+    "scripts/trials.py",
     "scripts/transfer.py",
     "assets/guide-links.json",
     "scripts/gazetteer.py",

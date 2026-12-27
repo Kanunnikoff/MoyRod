@@ -13,6 +13,7 @@ from string import Template
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ROUTES = {
+    "trials": "trials",
     "transfer": "transfer",
     "gazetteer": "gazetteer",
     "lookup": "lookup",
@@ -63,6 +64,7 @@ python scripts/studio.py КОМАНДА [параметры]
   lookup                    Поиск по генеалогическим базам
   gazetteer                 Региональный указатель архивов
   transfer                  Обмен GEDCOM и GEDCOM X
+  trials                    Испытания помощника на вымышленных семьях
   guide [раздел]            список тем или один справочник
 
 Исследование · import, team, watch, language, early, parish, research,
