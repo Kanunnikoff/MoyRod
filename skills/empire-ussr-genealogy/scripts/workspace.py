@@ -159,6 +159,10 @@ def preserve(previous, data):
             data.get(key, [])[: len(old)] == old,
             f"Прежние записи {key} изменены. Добавьте новую строку.",
         )
+    for key in ("fates", "formations", "theories"):
+        before = {item["id"] for item in previous.get("research", {}).get(key, [])}
+        after = {item["id"] for item in data.get("research", {}).get(key, [])}
+        require(before <= after, f"Пропали записи раздела {key}. Проверьте черновик.")
     new = {row["source"]: row for row in data.get("coverage", [])}
     for r in previous.get("coverage", []):
         current = new.get(r["source"])

@@ -13,6 +13,9 @@ from names import Names, fold
 from planner import schedule
 
 TYPES = (
+    "formations",
+    "theories",
+    "fates",
     "places",
     "events",
     "spellings",

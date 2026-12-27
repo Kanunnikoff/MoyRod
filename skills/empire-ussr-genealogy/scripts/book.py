@@ -14,8 +14,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zipfile import BadZipFile
 
+import memorial
 from chapters import Chapters
 from evidence import CATEGORIES, DECISIONS, STATES, Evidence
+from fates import Fates
 from PIL import Image, ImageOps
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
@@ -146,6 +148,7 @@ class Book:
         self.validate()
         self.audit = Evidence(data, self.people, self.sources)
         self.study = Research(self, text)
+        self.fates = Fates(self)
         for pid, notes in self.study.notes.items():
             self.audit.warnings.extend(f"{pid} · {n}" for n in notes)
         for message in self.audit.warnings:
@@ -338,6 +341,8 @@ class Book:
             bio.append(
                 f"<p>{label} · {self.badge(item)} {self.refs(item)}</p>{self.verification(item)}"
             )
+        if k in self.fates.people:
+            bio.append(tag("dossier-" + k, "Судьбы поколений ↗") + "　")
         if k in self.study.life:
             bio.append(tag("life-" + k, "Хронология ↗"))
         if p["status"] == "candidate":
@@ -555,6 +560,7 @@ class Book:
         )
         if self.study.names:
             Chapters(self).add()
+        memorial.add(self)
         self.chapter("decisions", "История гипотез", self.decisions())
         self.chapter("coverage", "Проверка кадров", self.coverage())
         self.chapter(
@@ -590,6 +596,12 @@ class Book:
             )
             .replace("@@ATLAS_JS@@", (ASSETS / "atlas.js").read_text(encoding="utf8"))
             .replace("@@ATLAS_CSS@@", (ASSETS / "atlas.css").read_text(encoding="utf8"))
+            .replace(
+                "@@MEMORIAL_JS@@", (ASSETS / "memorial.js").read_text(encoding="utf8")
+            )
+            .replace(
+                "@@MEMORIAL_CSS@@", (ASSETS / "memorial.css").read_text(encoding="utf8")
+            )
             .replace("@@OAK@@", self.background())
             .replace("@@TITLE@@", text(self.d["title"]))
             .replace(
@@ -628,6 +640,13 @@ def read_project(folder, use_draft=False):
             f"- {r['priority']} · {r['person']} · {r['text']} · {r['step']}\n"
             for r in book.study.tasks
         )
+    if book.fates.people:
+        notes += "\n## Судьбы поколений\n"
+        for pid, steps in book.fates.recommendations.items():
+            notes += "".join(f"- {pid} · {step}\n" for step in steps)
+            for row in book.fates.theories[pid]:
+                if row["state"] == "paused":
+                    notes += f"- {pid} · Отложено · {row['title']}\n"
     return book, notes
 
 

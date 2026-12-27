@@ -11,6 +11,9 @@ GUIDES = [
     "evidence",
     "sources",
     "teachers",
+    "service",
+    "tracing",
+    "fates",
     "regions",
     "letters",
     "book",
@@ -30,6 +33,17 @@ FILES = [
     "assets/note.png",
     "assets/example.json",
     "assets/name-variants.json",
+    "assets/service-terms.json",
+    "assets/memorial.js",
+    "assets/memorial.css",
+    "scripts/military.py",
+    "scripts/units.py",
+    "scripts/awards.py",
+    "scripts/repression.py",
+    "scripts/captivity.py",
+    "scripts/tracing.py",
+    "scripts/fates.py",
+    "scripts/memorial.py",
     "assets/atlas.js",
     "assets/atlas.css",
     "assets/search.json",
@@ -76,7 +90,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная · 1.4.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.5.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -97,6 +111,11 @@ def main():
     parts.append(
         "# Справочник по эпохам и альтернативам\n\n```json\n"
         + (SOURCE / "assets/search.json").read_text(encoding="utf8")
+        + "\n```"
+    )
+    parts.append(
+        "# Возможные чтения сокращений и терминов\n\nСверяйте значения с периодом и графой документа. Ключи приведены к нижнему регистру без пробелов и точек.\n\n```json\n"
+        + (SOURCE / "assets/service-terms.json").read_text(encoding="utf8")
         + "\n```"
     )
     parts.extend(

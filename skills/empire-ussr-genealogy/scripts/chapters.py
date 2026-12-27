@@ -85,7 +85,7 @@ def chunks(items, size):
         yield items[i : i + size]
 
 
-def atlas(places, routes=()):
+def atlas(places, routes=(), prefix=""):
     points = [r for r in places.values() if "lat" in r]
     if not points:
         return []
@@ -136,7 +136,7 @@ def atlas(places, routes=()):
             + '<svg class="atlas" role="group" aria-label="Карта мест" viewBox="0 0 960 364"><g class="grid">'
             + "".join(lines)
             + "</g><g>"
-            + routes_svg(routes, places, group, lat, lon, scale, aspect, page)
+            + routes_svg(routes, places, group, lat, lon, scale, aspect, page, prefix)
             + "".join(markers)
             + '</g></svg><div class="keys">'
             + "".join(keys)

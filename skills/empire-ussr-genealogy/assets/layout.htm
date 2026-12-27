@@ -139,6 +139,7 @@ tr:nth-child(even){background:#f2ead9}
 }
 @@READER_CSS@@
 @@ATLAS_CSS@@
+@@MEMORIAL_CSS@@
 </style>
 <body>
 <aside class="screen"><a href="#home">К корню</a><a href="#contents">Содержание</a>
@@ -149,6 +150,13 @@ tr:nth-child(even){background:#f2ead9}
 "use strict";
 const one = sel => document.querySelector(sel), all = sel => [...document.querySelectorAll(sel)];
 const root = one(".tree").id;
+for(const a of all(".trace-picture")){
+  const original=document.getElementById(a.dataset.source)?.querySelector("img");
+  if(original){
+    const img=original.cloneNode();
+    a.append(img);
+  }else a.remove();
+}
 for (const item of all("article")) {
   const back = document.createElement("a");
   back.className = "back"; back.href="#"+root; back.textContent = "К дереву ↑";
@@ -184,7 +192,7 @@ one("#zoom").onclick=()=>{
   one("#zoom").textContent=large?"Вписать дерево":"Увеличить дерево";
 };
 const dlg=one("dialog");
-for(const img of all("article img")){
+for(const img of all("article img:not(.trace-picture img)")){
   img.tabIndex=0;
   img.onclick=()=>{dlg.querySelector("img").src=img.src;dlg.showModal()};
   img.onkeydown=e=>{if(e.key==="Enter")img.click()};
@@ -192,6 +200,7 @@ for(const img of all("article img")){
 dlg.onclick=()=>dlg.close();
 @@READER_JS@@
 @@ATLAS_JS@@
+@@MEMORIAL_JS@@
 function audit(){
   for(const item of all("article")) if(item.offsetHeight>680){item.classList.add("long");item.querySelector(".media")?.classList.add("long")}
   const bad=[];

@@ -1,0 +1,25 @@
+#memorial .trace{border-left:3px solid var(--brass);padding:14px 18px;margin:12px 0;background:#f4ecdb}
+#memorial .trace[data-scope=person]{border-color:var(--forest)}
+#memorial .trace[data-scope=unit]{border-left-style:dashed}
+#memorial h3{margin:.25em 0}
+#memorial p{margin:.35em 0}
+#memorial .back{float:right;margin-left:1em}
+.requisites{display:flex;flex-wrap:wrap;gap:4px 16px;font:15px/1.45 Arial;color:#574523}
+.requisites span{max-width:100%}
+#fate-controls output{font:16px Arial;align-self:center}
+@media screen{
+ #memorial .off{display:none}
+ #memorial .muted{opacity:.28}
+ #memorial .trace:target{outline:2px solid var(--brass)}
+}
+@media print{
+ #memorial .trace{margin:6px 0;padding:8px 12px}
+ #memorial .diagram{padding:4px 0}
+}
+#memorial .fate-journey{stroke:#923e19;stroke-width:3}
+
+#memorial .trace-picture img{display:block;max-height:155px;max-width:100%;margin:.6em 0;object-fit:contain}
+#memorial .fate-heading{break-after:avoid;font-size:28px;padding-top:1em}
+#memorial hr{border:0;border-top:1px solid var(--line)}
+#memorial .trace small{display:inline}
+#memorial .trace .back{padding-left:.3em}

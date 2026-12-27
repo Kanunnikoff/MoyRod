@@ -9,7 +9,7 @@ from geography import distance
 from holdings import ACCESS, IMAGES, PRIORITY, guide, signature
 
 
-def routes_svg(routes, places, group, lat, lon, scale, aspect, page):
+def routes_svg(routes, places, group, lat, lon, scale, aspect, page, prefix=""):
     def point(p):
         return (480 + (p["lon"] - lon) * scale * aspect, 174 - (p["lat"] - lat) * scale)
 
@@ -23,13 +23,20 @@ def routes_svg(routes, places, group, lat, lon, scale, aspect, page):
         style = "confirmed" if row["category"] == "record" else "possible"
         midx, midy = (x + u) / 2, (y + v) / 2
         # Стрелка в середине линии остаётся видна, даже если край закрыт меткой места.
+        marker = f"arrow{prefix}{page}"
+        style_name = prefix + "journey"
+        flags = (
+            f'data-start="{row["start"]}" data-end="{row["end"]}"'
+            if prefix
+            else f'data-trip="{i}"'
+        )
         paths.append(
-            f'<path data-trip="{i}" class="journey {style}" d="M{x} {y}L{midx} {midy}L{u} {v}" marker-mid="url(#arrow{page})"><title>{escape(row["text"])}</title></path>'
+            f'<path {flags} class="{style_name} {style}" d="M{x} {y}L{midx} {midy}L{u} {v}" marker-mid="url(#{marker})"><title>{escape(row["text"])}</title></path>'
         )
     if not paths:
         return ""
     return (
-        f'<defs><marker id="arrow{page}" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#793313"/></marker></defs>'
+        f'<defs><marker id="{marker}" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#793313"/></marker></defs>'
         + "".join(paths)
     )
 
