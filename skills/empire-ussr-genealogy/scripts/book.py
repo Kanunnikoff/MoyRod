@@ -18,6 +18,7 @@ import chronicle
 import dashboard
 import memorial
 import office
+import remembrance
 from chapters import Chapters
 from evidence import CATEGORIES, DECISIONS, STATES, Evidence
 from fates import Fates
@@ -144,7 +145,8 @@ def identity(person):
 
 
 class Book:
-    def __init__(self, directory, data, registry=()):
+    def __init__(self, directory, data, registry=(), *, abridged=False):
+        self.abridged = abridged
         self.registry = registry
         self.base, self.d = directory, data
         self.people, self.sources = index(data["people"]), index(data["sources"])
@@ -161,6 +163,7 @@ class Book:
         self.study = Research(self, text)
         self.fates = Fates(self)
         self.press = chronicle.validate(self, text)
+        self.memories = remembrance.links(self)
         for pid, notes in self.study.notes.items():
             self.audit.warnings.extend(f"{pid} · {n}" for n in notes)
         for message in self.audit.warnings:
@@ -353,11 +356,13 @@ class Book:
             bio.append(
                 f"<p>{label} · {self.badge(item)} {self.refs(item)}</p>{self.verification(item)}"
             )
+        for i, key in enumerate(self.memories.get(k, []), 1):
+            bio.append(tag("memory-" + key, f"Память {i} ↗") + "　")
         for i, key in enumerate(self.press.get(k, []), 1):
             bio.append(tag("press-" + key, f"Публикация {i} ↗") + "　")
         if k in self.fates.people:
             bio.append(tag("dossier-" + k, "Судьбы поколений ↗") + "　")
-        if k in self.study.life:
+        if not self.abridged and k in self.study.life:
             bio.append(tag("life-" + k, "Хронология ↗"))
         if p["status"] == "candidate":
             bio.append(
@@ -572,10 +577,12 @@ class Book:
             "Проверяемые версии",
             [self.portrait(k) for k in self.people if k not in self.order],
         )
-        if self.study.names:
+        # Скрытые для читателей сведения не являются пробелами исследования.
+        if self.study.names and not self.abridged:
             Chapters(self).add()
         memorial.add(self)
         chronicle.add(self, text, image)
+        remembrance.add(self, text, image, encode)
         self.chapter("decisions", "История гипотез", self.decisions())
         self.chapter("coverage", "Проверка кадров", self.coverage())
         self.chapter(
@@ -622,6 +629,10 @@ class Book:
             )
             .replace(
                 "@@PRESS_CSS@@", (ASSETS / "chronicle.css").read_text(encoding="utf8")
+            )
+            .replace("@@MEMORY_JS@@", (ASSETS / "memory.js").read_text(encoding="utf8"))
+            .replace(
+                "@@MEMORY_CSS@@", (ASSETS / "memory.css").read_text(encoding="utf8")
             )
             .replace("@@OAK@@", self.background())
             .replace("@@TITLE@@", text(self.d["title"]))

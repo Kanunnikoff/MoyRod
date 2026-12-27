@@ -18,6 +18,9 @@ GUIDES = [
     "letters",
     "templates",
     "office",
+    "oral",
+    "photos",
+    "memory",
     "press",
     "livelihood",
     "book",
@@ -52,6 +55,19 @@ FILES = [
     "assets/atlas.css",
     "assets/search.json",
     "assets/letters.json",
+    "assets/interviews.json",
+    "assets/memories-example.json",
+    "assets/school.png",
+    "assets/inscription.png",
+    "assets/lesson.wav",
+    "assets/memory.css",
+    "assets/memory.js",
+    "scripts/heritage.py",
+    "scripts/heritage-requirements.txt",
+    "scripts/voices.py",
+    "scripts/keepsakes.py",
+    "scripts/remembrance.py",
+    "scripts/share_book.py",
     "assets/chronicle.css",
     "assets/chronicle.js",
     "assets/press-example.json",
@@ -123,7 +139,7 @@ def main():
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Родословная",
-        "# Родословная · 1.7.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Родословная · 1.8.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
     import re
 
@@ -157,6 +173,8 @@ def main():
         + "\n```"
     )
     for filename, title in [
+        ("interviews", "Банк вопросов для семейного разговора"),
+        ("memories-example", "Живая память · учебная подборка"),
         ("press-catalog", "Библиотеки и условия проверки"),
         ("press-titles", "История заглавий газет"),
         ("professions", "Профессии и вопросы"),

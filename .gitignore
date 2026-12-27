@@ -32,3 +32,7 @@ dashboard.htm
 press/
 *.sqlite3
 *.sqlite3-*
+
+vault/
+*.wav
+!skills/empire-ussr-genealogy/assets/lesson.wav

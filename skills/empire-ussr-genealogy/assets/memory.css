@@ -1,0 +1,28 @@
+.memNav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.memNav a{background:#eae6d7;border-radius:20px;font:15px Arial;padding:.6em 1em;text-decoration:none}
+.memHeading{font:italic 26px Georgia;color:var(--brass);border-bottom:2px solid var(--brass);padding:.4em 0;break-after:avoid}
+.memItem blockquote{border-left:3px solid #b47440;margin:1em 0;padding:.4em 1em;font:italic 23px/1.45 Georgia}
+.memItem>div>small,.memVoice small{color:#794420}
+.memSpread{display:flex;gap:4%;align-items:start;break-inside:avoid;margin:1em 0}
+.memPhoto{position:relative;max-width:57%;flex:1;box-shadow:0 3px 10px #41280c25}
+.memPhoto img{display:block;width:100%;max-height:none}
+.memSpread ol{flex:1;margin:0;padding-left:1.7em}
+.memSpread li{margin-bottom:.8em}
+.memSpread li::marker{color:#804719;font-weight:bold}
+.memPhoto .pin{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;padding:0;border:2px solid #fff5dc;background:#174f48;color:white;border-radius:50%;text-decoration:none;box-shadow:0 2px 6px #15161170;font:bold 16px Arial}
+.memPhoto .pin:hover,.memPhoto .pin:focus{background:#944323}
+.memVoice{background:#ede8d8;padding:16px;border-radius:12px}
+.memVoice :is(audio,video){width:100%;max-height:340px}
+.memVoice button{display:flex;width:100%;gap:1em;text-align:left;padding:10px;border:none;font:18px/1.4 Georgia}
+.memVoice button small{flex:0 0 25%}
+.memVoice button:is(:hover,.speaking){background:#fffbf0;box-shadow:inset 3px 0 #885427}
+@media screen and (max-width:730px){.memSpread{display:block}.memPhoto{max-width:100%;margin-bottom:16px}.memVoice button{display:block}.memVoice small{display:block}.memPhoto .pin{width:23px;height:23px}}
+@media print{.memVoice :is(audio,video){display:none}.memVoice button{break-inside:avoid}.memPhoto{flex:none;width:48%}.memPhoto:only-child{width:55%}.memHeading{margin:10px 0}.memItem{padding:10px 0}.memItem h3{margin:6px 0}.memItem p{margin:.6em 0}}
+
+.memItem>div>small{display:inline}
+@media print{.memItem>div:not(.memVoice,.memSpread,.memPhoto){font-size:16px}.memItem blockquote{font-size:20px}.memSpread{margin:8px 0}.memPhoto img{max-height:none}}
+@media print{
+  .memItem>div:not(.memVoice,.memSpread,.memPhoto){line-height:1.26}
+  .memItem>.memSpread>.memPhoto:has(+.memPhoto),.memItem>.memSpread>.memPhoto+.memPhoto{width:45%}
+  .memItem>p{margin:.35em 0;font-size:17px}
+}

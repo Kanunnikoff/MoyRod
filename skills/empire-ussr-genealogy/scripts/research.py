@@ -13,6 +13,7 @@ from names import Names, fold
 from planner import schedule
 
 TYPES = (
+    "memories",
     "press",
     "formations",
     "theories",

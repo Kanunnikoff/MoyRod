@@ -141,6 +141,7 @@ tr:nth-child(even){background:#f2ead9}
 @@ATLAS_CSS@@
 @@MEMORIAL_CSS@@
 @@PRESS_CSS@@
+@@MEMORY_CSS@@
 </style>
 <body>
 <aside class="screen"><a href="#home">К корню</a><a href="#contents">Содержание</a>
@@ -203,6 +204,7 @@ dlg.onclick=()=>dlg.close();
 @@ATLAS_JS@@
 @@MEMORIAL_JS@@
 @@PRESS_JS@@
+@@MEMORY_JS@@
 function audit(){
   for(const item of all("article")) if(item.offsetHeight>680){item.classList.add("long");item.querySelector(".media")?.classList.add("long")}
   const bad=[];
