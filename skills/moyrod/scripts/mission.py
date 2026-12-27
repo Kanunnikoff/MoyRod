@@ -149,19 +149,72 @@ def online_catalog(report, code, loader=None):
     )
 
 
-def records_page(report, code, executable=None):
-    """Открываем один согласованный запрос в новом браузере без чужих сеансов."""
+SELECTORS = {
+    "fs": "[data-testid=record-row], [data-testid=search-result], .search-result",
+    "vgd": ".postbody, .post-message, .post_content, [id^=post_message]",
+    "ww1": ".search-results__item, .result-item",
+    "ww2": ".search-result-item, .search-results__item",
+    "obd": ".resultRow, .data-row",
+}
+
+
+def visible_rows(tab, code):
+    # Резервная таблица применяется отдельно, чтобы одна строка не вошла дважды.
+    for group in [SELECTORS[code], "tr, [role=row]"]:
+        rows = tab.locator(f":is({group}):visible").all_inner_texts()
+        if any(r.strip() for r in rows):
+            return rows
+    raise ValueError("Строки не распознаны. Проверьте выдачу или загрузите выписку")
+
+
+def record_batch(report, code, variant, page, rows, series):
+    if variant < 1 or page < 1:
+        raise ValueError("Нумерация начинается с единицы")
+    before = len(report["scans"])
+    scan_rows(report, code, rows)
+    if before == len(report["scans"]):
+        return False
+    scan = report["scans"][-1]
+    scan.update(source=code, variant=variant, page=page, series=series)
+    return True
+
+
+def records_page(
+    report,
+    code,
+    executable=None,
+    *,
+    variant=1,
+    pages=1,
+    series="index",
+    checkpoint=None,
+):
+    """Человек сверяет условия выдачи и управляет переходами в том же окне."""
     from playwright.sync_api import sync_playwright, Error
     from urllib.parse import urlsplit
 
+    if not 1 <= pages <= 20 or not 1 <= variant <= max(
+        1, len(report["config"]["names"])
+    ):
+        raise ValueError("Проверьте вариант и число страниц (1–20)")
     cfg = report["config"]
     options = lookup.routes(
         cfg["names"], cfg["place"], cfg.get("unit", ""), cfg.get("dgs", ""), code
     )
-    if not options or (code == "ww2" and not cfg["names"]):
-        raise ValueError("Для выбранного источника нужен запрос по фамилии")
-    # Хранимый отчёт не должен управлять адресом перехода. Перестраиваем его по списку разрешённых сайтов.
-    url = options[0]["url"]
+    if variant > len(options) or (code == "ww2" and not cfg["names"]):
+        raise ValueError("Проверьте запрос")
+    # URL создаётся заново. В сохранённом отчёте не доверяем ни адресам,
+    # ни присланным сайтом ссылкам на следующую страницу.
+    url = options[variant - 1]["url"]
+    n = 1 + max(
+        (
+            r["page"]
+            for r in report["scans"]
+            if (r.get("source"), r.get("variant"), r.get("series"))
+            == (code, variant, series)
+        ),
+        default=0,
+    )
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=False, executable_path=executable)
@@ -169,23 +222,37 @@ def records_page(report, code, executable=None):
             response = tab.goto(url, wait_until="domcontentloaded", timeout=45000)
             if not response or response.status >= 400:
                 raise ValueError("Доступ не подтверждён")
-            print(
-                "Проверьте фильтры и доступ. При запросе авторизации войдите самостоятельно. Для разбора только видимых строк выдачи введите ДА. Для остановки нажмите Enter."
-            )
-            if input().strip() != "ДА":
-                raise ValueError("Просмотр отменён")
-            host = urlsplit(tab.url)
-            if host.scheme != "https" or host.hostname != urlsplit(url).hostname:
-                raise ValueError("Сайт сменился")
-            rows = tab.locator(
-                "tr:visible, [role=row]:visible, .search-result:visible, .result-item:visible, .search-result-item:visible, .search-results__item:visible"
-            ).all_inner_texts()
+            for page in range(n, n + pages):
+                print(
+                    options[variant - 1]["query"],
+                    series,
+                    "· откройте страницу",
+                    page,
+                    "и проверьте условия. ДА — разобрать видимые строки, Enter — закончить.",
+                )
+                if input().strip() != "ДА":
+                    break
+                host = urlsplit(tab.url)
+                if host.scheme != "https" or host.netloc != urlsplit(url).netloc:
+                    raise ValueError("Сайт сменился")
+                if not record_batch(
+                    report, code, variant, page, visible_rows(tab, code), series
+                ):
+                    break
+                print(
+                    "Строк",
+                    report["scans"][-1]["count"],
+                    "кандидатов",
+                    len(report["scans"][-1]["hits"]),
+                )
+                if checkpoint:
+                    # Каждая принятая страница восстанавливается отдельно даже при сбое следующей.
+                    emit(report, Path(str(checkpoint) + f".{page}.json"))
             browser.close()
     except (Error, EOFError) as exc:
         raise ValueError(
-            "Нет доступа к строкам. Используйте разрешённую локальную копию."
+            "Просмотр прерван. Используйте последний снимок журнала."
         ) from exc
-    scan_rows(report, code, rows)
 
 
 def scan_rows(report, code, rows):
@@ -226,8 +293,15 @@ def main():
     g.add_argument("--file", type=Path)
     g.add_argument("--catalog", choices=["ia", "loc"])
     g.add_argument("--vgd")
-    g.add_argument("--browser-source", choices=["fs", "ww1", "ww2"])
+    g.add_argument("--browser-source", choices=list(SELECTORS))
     p.add_argument("--browser")
+    p.add_argument("--variant", type=int, default=1)
+    p.add_argument("--pages", type=int, default=1)
+    p.add_argument(
+        "--series",
+        choices=["index", "losses", "captivity", "awards", "hospital", "film", "topic"],
+        default="index",
+    )
     a = p.parse_args()
     if bool(a.catalog or a.vgd or a.browser_source) != a.online:
         p.error("Для сети укажите источник и --online вместе")
@@ -273,7 +347,15 @@ def main():
     if a.online:
         try:
             if a.browser_source:
-                records_page(report, a.browser_source, a.browser)
+                records_page(
+                    report,
+                    a.browser_source,
+                    a.browser,
+                    variant=a.variant,
+                    pages=a.pages,
+                    series=a.series,
+                    checkpoint=a.out,
+                )
             elif a.vgd:
                 raw, enc = lookup.page(a.vgd)
                 inspect(report, raw, a.vgd, ".html", enc)
