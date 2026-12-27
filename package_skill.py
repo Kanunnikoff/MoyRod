@@ -1,5 +1,6 @@
-"""Сборка двух переносимых вариантов только из явно перечисленных файлов."""
+"""Сборка переносимых вариантов только из явно перечисленных файлов."""
 
+import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -7,6 +8,8 @@ ROOT = Path(__file__).resolve().parent
 NAME = "moyrod"
 SOURCE = ROOT / "skills" / NAME
 GUIDES = [
+    "practice",
+    "studio",
     "pressbook",
     "collaborate",
     "languages",
@@ -47,6 +50,8 @@ GUIDES = [
     "inventories",
 ]
 FILES = [
+    "scripts/studio.py",
+    "assets/studio.htm",
     "scripts/pressbook.py",
     "scripts/collaborate.py",
     "scripts/languages.py",
@@ -184,8 +189,46 @@ FILES = [
 ] + [f"references/{name}.md" for name in GUIDES]
 
 
-def main():
-    out = ROOT / "dist"
+def plain(source):
+    # В самостоятельном файле нет соседних глав, но сохраняются названия
+    # разделов, имена нужных приложений и полные ссылки на источники.
+    return re.sub(
+        r"\[([^]]+)\]\((?!https?://|#)([^)]+)\)",
+        lambda m: f"{m[1]} ({Path(m[2]).name})",
+        source,
+    )
+
+
+def handbooks(out, header):
+    intake = (SOURCE / "references/intake.md").read_text(encoding="utf8")
+    questions = ", ".join(re.findall(r"^\d+\. \*\*([^.]+)\.", intake, re.MULTILINE))
+    start, body = header.split("## Первое знакомство", 1)
+    routes = start.split("## Инструменты", 1)[1].strip()
+    lite = (
+        "# Мой Род · краткое руководство\n\n"
+        + """Если исследование уже начато, продолжай с последней проверки. В новом исследовании предложи ответить одним сообщением на любые из вопросов ниже. Известное заполни сам. Когда доступен intake.md, приведи подробный опросник.\n\n"""
+        + questions
+        + """. Для каждого человека спроси все варианты имени, в том числе фамилию до брака, примерные даты и места событий, родителей, супругов, детей и откуда это известно. Ответ может быть неполным. Не требуй документов.\n\n"""
+    )
+    lite += plain(body[body.index("После ответа") :]) + "\n## Справочники по задаче\n\n"
+    lite += "Для открытого поиска начни с семейного архива, исторической географии, перечня фондов и описей. Ищи по месту и периоду в государственных и местных архивах, НЭБ, РНБ, FamilySearch, на ВГД и в краеведческой прессе. Для службы проверь «Память народа», ОБД «Мемориал», «Подвиг народа». Для принудительного труда и перемещений — Arolsen Archives. Проверяй условия доступа. Без инструментов ограничься доступным текстом и обозначь, что осталось проверить или собрать.\n\n"
+    lite += (
+        "Для сборки нужны программы из MoyRod.zip. В чате запрашивай по одному нужному файлу из references в MoyRod-Modules.zip. Для начала поиска подойдут intake.md, evidence.md и sources.md.\n\n"
+        + plain(routes)
+        + "\n"
+    )
+    name = "MoyRod-Lite.md"
+    (out / name).write_text(lite, encoding="utf8")
+    with ZipFile(out / "MoyRod-Modules.zip", "w", compression=ZIP_DEFLATED) as z:
+        z.write(out / name, name)
+        z.write(ROOT / "LICENSE", "LICENSE")
+        for item in FILES:
+            if item.endswith((".md", ".json")) and item != "assets/CREDITS.md":
+                z.write(SOURCE / item, item)
+
+
+def main(out=None):
+    out = out or ROOT / "dist"
     out.mkdir(exist_ok=True)
     with ZipFile(out / "MoyRod.zip", "w", compression=ZIP_DEFLATED) as z:
         for name in FILES:
@@ -195,17 +238,18 @@ def main():
             z.write(path, NAME + "/" + name)
         z.write(ROOT / "LICENSE", NAME + "/LICENSE")
     header = (SOURCE / "SKILL.md").read_text(encoding="utf8").split("---", 2)[-1]
+    handbooks(out, header)
     # Текстовые чаты получают все справочники в едином документе без необходимости
     # читать соседние файлы или исполнять программы.
     header = header.replace(
         "# Мой Род",
-        "# Мой Род · 1.19.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
+        "# Мой Род · 2.0.0\n\nВсе упомянутые справочники приведены ниже. Если доступны только тексты, веди структурированные данные и укажи, как собрать книгу из ZIP на компьютере. При отсутствии веб-доступа не выдумывай результаты.",
     )
-    import re
 
     header = re.sub(r"\[([^]]+)\]\(references/[^)]+\)", r"\1", header)
     parts = [header] + [
-        (SOURCE / f"references/{name}.md").read_text(encoding="utf8") for name in GUIDES
+        plain((SOURCE / f"references/{name}.md").read_text(encoding="utf8"))
+        for name in GUIDES
     ]
     parts.append(
         "# Поисковые формы имён\n\n```json\n"

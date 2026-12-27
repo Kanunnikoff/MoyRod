@@ -30,6 +30,7 @@ EDITABLE = (
 OUTPUTS = ("book.htm", "book.pdf")
 DRAFT = "draft"
 HISTORY = "history"
+HOME = "index.htm"
 HANDOFF = "notes/resume.md"
 
 
@@ -59,7 +60,7 @@ def stamp():
 
 
 def inputs(folder):
-    for name in (*EDITABLE, *OUTPUTS, *REPORTS, HANDOFF):
+    for name in (*EDITABLE, *OUTPUTS, *REPORTS, HOME, HANDOFF):
         file = safe(folder, name)
         if file.exists():
             require(file.is_file(), f"Ожидался файл {name}")
@@ -381,7 +382,7 @@ def restore(archive_path, target):
         "Для восстановления укажите новую папку",
     )
     with ZipFile(archive_path) as archive:
-        allowed = set(EDITABLE + OUTPUTS + REPORTS + (HANDOFF,))
+        allowed = set(EDITABLE + OUTPUTS + REPORTS + (HOME, HANDOFF))
         names = archive.namelist()
         require(
             "family.json" in names and len(set(names)) == len(names),

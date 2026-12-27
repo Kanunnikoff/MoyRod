@@ -4,13 +4,15 @@
 
 **[Скачать навык ZIP](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/MoyRod.zip)** · [Инструкция для чата](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/MoyRod.md) · [Полистать книгу в PDF](demo/example.pdf) · [История выпусков](https://github.com/Kanunnikoff/MoyRod/releases)
 
+[**Открыть учебный проект**](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/MoyRod-Demo.zip) · распакуйте архив целиком и откройте `index.htm`. Попробуйте отобрать кандидатов, перейти от спорной записи к биографии и посмотреть, какой источник проверить следующим. Установка и подключение к сети для просмотра не нужны.
+
 ## Как начать
 
 При обновлении со старого имени `empire-ussr-genealogy` установите `moyrod` и отключите прежнюю копию навыка. Рабочая папка семьи остаётся на месте.
 
 1. **Подключите навык** подходящим для вашего помощника способом.
    - **Codex, Claude Code, Gemini CLI, GitHub Copilot и другие приложения с поддержкой Agent Skills.** Импортируйте ZIP, если доступна такая функция, или распакуйте папку `moyrod` целиком в каталог навыков. Внутри неё должен лежать `SKILL.md`. Откройте новый сеанс.
-   - **ChatGPT, Claude, Gemini, DeepSeek и другие текстовые чаты.** Приложите [файл Markdown](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/MoyRod.md). Если он слишком большой, начните с [основной инструкции](skills/moyrod/SKILL.md) и [опросника](skills/moyrod/references/intake.md).
+   - **ChatGPT, Claude, Gemini, DeepSeek и другие текстовые чаты.** Приложите [файл Markdown](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/MoyRod.md). Если он слишком большой, начните с [краткого руководства](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/MoyRod-Lite.md) и прикладывайте по одному файлу из [сборника по темам](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/MoyRod-Modules.zip).
 2. **Выберите один вопрос** и напишите, что уже известно, откуда эти сведения и какие ветви семьи изучать. Точные даты можно уточнить позже. Если вы продолжаете поиск, приложите журнал проверок и открытые вопросы.
 3. **Согласуйте план поиска.** Помощник предложит отдельную папку для семейных материалов, подберёт источники по месту и времени и объяснит, что можно узнать в каждом из них.
 
@@ -43,6 +45,10 @@ HTM работает без сети. В PDF сохраняются перехо
 
 | Задача | Где искать и что проверить |
 |---|---|
+| Открыть проект и продолжить поиск | [Единая команда и личная страница](skills/moyrod/references/studio.md), [сохранение и восстановление](skills/moyrod/references/reliability.md) |
+| Сравнить семейные деревья | [Предпросмотр GEDCOM](skills/moyrod/references/exchange.md), [вопросы родным и сверка ответов](skills/moyrod/references/collaborate.md) |
+| Распределить время поиска | [Очередь проверок](skills/moyrod/references/strategy.md), [новые оцифровки в каталогах](skills/moyrod/references/watch.md) |
+| Разобрать раннюю перепись | [Дворы XVII–XVIII веков](skills/moyrod/references/ancestry.md), [слова и имена на разных языках](skills/moyrod/references/languages.md) |
 | Отличить тёзок | [Имена и окружение](skills/moyrod/references/analysis.md), [проверка личности](skills/moyrod/references/evidence.md), [независимость источников и противоречия](skills/moyrod/references/reliability.md) |
 | Найти нужный архив | [Старые названия и границы](skills/moyrod/references/geography.md), [архивы по регионам](skills/moyrod/references/regions.md), [описи и шифры дел](skills/moyrod/references/inventories.md) |
 | Прочитать рукопись | [Подготовка снимков](skills/moyrod/references/reading.md), [разбор почерка](skills/moyrod/references/paleography.md) и [проверка полноты просмотра](skills/moyrod/references/reliability.md) |
@@ -96,6 +102,9 @@ HTM работает без сети. В PDF сохраняются перехо
 
 ## Возможности и ограничения
 
+- При импорте GEDCOM сначала просмотрите совпадения. Перенос основных полей и подтверждённых связей выборочный. Сохраните исходник с заметками и мультимедиа.
+- Для сравнения каталогов предусмотрены Internet Archive, Библиотека Конгресса США и локальные выгрузки CSV. Сетевая проверка запускается отдельно. Каталоги могут ограничивать доступ. Программа сама не включает наблюдение по расписанию.
+- Личная страница содержит рабочие сведения. Для передачи родным используйте отдельное издание. Перед печатью согласуйте пробный макет в RGB с типографией.
 - В текстовом чате можно составить план, разобрать доступные материалы и подготовить письма. Поиск в интернете, чтение снимков, работа с файлами и почтой зависят от возможностей помощника и предоставленных разрешений.
 - Для сборки книги нужны файлы из ZIP, Python и браузер. Без запуска программ можно подготовить данные для последующей сборки. [Руководство по работе с книгой](skills/moyrod/references/book.md) включает настройку в Windows, macOS и Linux.
 - Перед отправкой помощник показывает адресата, полный текст и вложения. Отправка каждого письма и любые расходы требуют отдельного подтверждения. Уточнения по одному вопросу лучше отправлять в той же цепочке. Без подключения почты остаётся местный реестр.
@@ -121,14 +130,15 @@ python3 -m venv "$HOME/.venvs/family-book"
 source "$HOME/.venvs/family-book/bin/activate"
 python -m pip install -r "$S/scripts/requirements.txt"
 python -m playwright install chromium
-python "$S/scripts/parish.py" "$D" demo
+python "$S/scripts/studio.py" doctor
+python "$S/scripts/studio.py" demo "$D"
 python "$S/scripts/parish.py" "$D" compare BirthA BirthB
-python "$S/scripts/book.py" "$D" --check
-python "$S/scripts/book.py" "$D"
+python "$S/scripts/studio.py" build "$D" --check
+python "$S/scripts/studio.py" build "$D"
 )
 ```
 
-Откройте `book.htm` или `book.pdf` в папке `family-demo`. В учебных данных намеренно оставлены спорные факты и пробелы. Для настоящего исследования создайте отдельный проект по [инструкции](skills/moyrod/references/book.md).
+Откройте `index.htm`, `book.htm` или `book.pdf` в папке `family-demo`. В учебных данных намеренно оставлены спорные факты и пробелы. Для настоящего исследования создайте отдельный проект по [инструкции](skills/moyrod/references/book.md).
 
 </details>
 
@@ -136,6 +146,6 @@ python "$S/scripts/book.py" "$D"
 
 [Устройство навыка](skills/moyrod/SKILL.md) · [Справочники](skills/moyrod/references/) · [Проверки](tests/) · [Лицензия MIT](LICENSE)
 
-Команда `python -m unittest discover -s tests -v` запускает проверки. Команда `python package_skill.py` собирает ZIP и единый файл Markdown в `dist/`. Для расширенных проверок распознавания, архивных описей и семейных записей см. [работу со снимками](skills/moyrod/references/reading.md), [описями](skills/moyrod/references/inventories.md) и [медиаматериалами](skills/moyrod/references/memory.md).
+Команда `python -m unittest discover -s tests -v` запускает проверки. Команда `python package_skill.py` собирает навык, полную и краткую инструкции и отдельные справочники в `dist/`. Для расширенных проверок распознавания, архивных описей и семейных записей см. [работу со снимками](skills/moyrod/references/reading.md), [описями](skills/moyrod/references/inventories.md) и [медиаматериалами](skills/moyrod/references/memory.md).
 
 Историю изменений ведём в [описаниях выпусков на GitHub](https://github.com/Kanunnikoff/MoyRod/releases). В README поддерживаем актуальные инструкции, примеры и ссылки на руководства.

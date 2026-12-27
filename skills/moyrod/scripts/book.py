@@ -37,6 +37,7 @@ from workspace import (
     DRAFT,
     EDITABLE,
     HANDOFF,
+    HOME,
     OUTPUTS,
     editable_state,
     latest,
@@ -769,6 +770,9 @@ def continuation(folder):
 def build(folder, browser_path=None, apply=False):
     folder = folder.expanduser().resolve()
     with locked(folder):
+        import studio
+
+        studio.check_home(safe(folder, HOME))
         draft = safe(folder, DRAFT)
         check(
             apply or not draft.exists(),
@@ -778,10 +782,18 @@ def build(folder, browser_path=None, apply=False):
         book, notes = read_project(folder, apply)
         for warning in book.audit.warnings:
             print("Сверить ·", warning)
-        render(folder, book, notes, browser_path, draft if apply else None, state)
+        render(
+            folder,
+            book,
+            notes,
+            browser_path,
+            draft if apply else None,
+            state,
+            include_home=True,
+        )
 
 
-def render(folder, book, notes, browser_path, draft, state):
+def render(folder, book, notes, browser_path, draft, state, *, include_home=False):
     # Оба издания и личную памятку публикуем вместе после полной проверки.
     with tempfile.TemporaryDirectory(dir=folder) as work:
         temp = Path(work)
@@ -826,6 +838,16 @@ def render(folder, book, notes, browser_path, draft, state):
         handoff = temp / "resume.md"
         handoff.write_text(notes, encoding="utf8")
         changes = {**reports, OUTPUTS[0]: htm, OUTPUTS[1]: pdf, HANDOFF: handoff}
+        # Личная сводка входит в ту же операцию замены и отката, что и книга.
+        # Издания для родных и публикации вызывают render отдельно, без сводки.
+        if include_home and not book.abridged:
+            import studio
+
+            home = temp / HOME
+            home.write_text(
+                studio.page(book, "dashboard.htm" in reports), encoding="utf8"
+            )
+            changes[HOME] = home
         if draft:
             changes.update(
                 {

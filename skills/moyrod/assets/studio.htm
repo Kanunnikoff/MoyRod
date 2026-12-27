@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">$marker
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · Мой Род</title>
+<style>
+:root{color:#193d37;background:#f6f3ea;font:16px/1.55 system-ui,sans-serif;--line:#dcd7c8;--dim:#53665f;--gold:#885020}
+*{box-sizing:border-box}body,p,h1,h2,h3{margin:0}body{overflow-wrap:anywhere}a{color:inherit;text-underline-offset:.24em}
+main,header,nav,footer{max-width:1280px;margin:auto;padding:0 5%}
+nav,header,.row,nav div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+nav{min-height:76px;padding-block:15px}nav div{font-size:.91rem}nav a{text-decoration:none}nav a:hover,a:hover{text-decoration:underline}
+b,h1,h2,h3,.person strong,em{font:normal 1.4rem/1.2 Georgia,"Times New Roman",serif}
+b{display:flex;gap:12px;align-items:center;font-size:1.6rem}
+svg{width:42px;color:#996330}
+.band{background:#123b35;color:#fffaf0;border-bottom:4px solid #cfad6d}
+header{padding-block:46px;gap:26px}
+header div{flex:1 1 450px}header p{color:#e1e9d9}header small{color:#e7c688}
+h1{font-size:clamp(2rem,4vw,3.3rem);margin:12px 0 16px;max-width:27ch}
+aside{display:flex;flex-wrap:wrap;gap:10px}
+aside a{border:1px solid #eee0c4;padding:.72em 1.2em;text-decoration:none;border-radius:5px}
+aside a:first-child{background:#f6e5bc;color:#123b35}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding:24px 0;gap:14px;color:var(--dim)}
+.stats span{border-left:1px solid var(--line);padding-left:20px;font-size:.92rem}
+em{display:block;color:#183e37;font-size:2rem}
+section{margin:42px 0;scroll-margin:20px}
+h2{font-size:2rem}h3{font-size:1.36rem;margin:12px 0}
+section>p,footer{color:var(--dim);font-size:.92rem;margin-block:9px}
+select,input{color:inherit;background:white;border:1px solid #83958a;border-radius:6px;font:inherit;padding:9px 14px;max-width:100%}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));margin-top:18px}
+article,.person,details{padding:22px;background:#fffdf8;border:1px solid var(--line);border-radius:8px}
+article, .person{display:flex;flex-direction:column}
+article p{font-size:.96rem;color:var(--dim);margin-bottom:16px}
+article div{margin-top:auto;font-size:.85rem;color:var(--gold);padding-top:12px;border-top:1px solid var(--line)}
+small{font-size:.82rem;letter-spacing:.035em;color:var(--gold);font-weight:600}
+.person{text-decoration:none;gap:6px}.person:hover{border-color:#8a632d}.person span{font-size:.92rem;color:var(--dim)}
+.person[data-type=candidate]{border:1px dashed #865c2e}details{margin:12px 0}summary{cursor:pointer;font-weight:600}
+li{padding-bottom:8px}ul{padding-left:20px}footer{padding-block:25px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #cc8023;outline-offset:3px}
+@media(max-width:680px){header{padding-block:28px}.stats{grid-template-columns:1fr 1fr}.stats span{padding-left:10px}section{margin:28px 0}nav div{gap:14px}h2{font-size:1.75rem}aside a{padding:.66em 1em}}
+</style></head>
+<body>
+<nav><b><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="25" cy="25" r="23"/><path d="M25 9v31m-10 0q10-3 10-9 0 6 10 9M13 12l12 11 12-11M8 22l17 10 17-10M15 19v7m20-7v7M19 10l6 6 6-6"/></svg>Мой Род</b>
+<div><a href="#work">Поиск</a><a href="#family">Люди</a><a href="#review">Сверка</a><a href="#mail">Переписка</a></div></nav>
+<div class="band"><header><div><small>ЛИЧНЫЙ АРХИВ</small><h1>$title</h1><p>В корне дерева · $root</p></div>
+<aside><a href="book.htm">Открыть книгу ↗</a><a href="book.pdf">PDF</a></aside></header></div>
+<main><div class="stats"><span><em>$family</em>В семье</span><span><em>$candidates</em>Кандидаты</span><span><em>$links</em>Проверенные связи</span><span><em>$sources</em>Источники</span></div>
+<section id="work"><div class="row"><h2>План исследования</h2><select aria-label="Показать задачи" id="when"><option value="now">Ближайший час</option><option value="later">Дальше</option><option value="">Вся очередь</option></select></div>
+<p>Открытых вопросов · $questions. На первый час запланировано $minutes мин. Сначала проверяем ближайшие поколения, затем учитываем приоритет.</p>
+<div class="grid">$agenda</div><p role="status" hidden>Задач в этой группе нет.</p></section>
+<section id="family"><div class="row"><h2>Люди в книге</h2><input type="search" id="name" aria-label="Поиск человека" placeholder="Имя, год или код"><select aria-label="Группа людей" id="group"><option value="">Все карточки</option><option value="family">Семья</option><option value="candidate">Кандидаты</option></select></div>
+<p>Выберите имя, чтобы открыть биографию. Пунктирная рамка обозначает человека, родство с которым ещё проверяем.</p>
+<div class="grid">$people</div><p role="status" hidden>Совпадений нет. Попробуйте другую часть имени.</p></section>
+<section><h2>К следующей встрече</h2>
+<details id="review"><summary>Требуют сверки · $warnings</summary><ul>$issues</ul></details>
+<details id="mail"><summary>Обращения · $count</summary><ul>$letters</ul>$office</details></section>
+</main><footer>Личная рабочая страница на момент сборки книги. Храните вместе с проектом. Для передачи близким подготовьте отдельное издание.</footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+function normal(value) {return value.toLocaleLowerCase("ru").replaceAll("ё","е").trim()}
+function filter(id, group, query) {
+  const section = byId(id);
+  let count = 0;
+  for (const item of section.querySelectorAll(".grid > *")) {
+    item.hidden = Boolean(group && item.dataset.type !== group) || !normal(item.textContent).includes(normal(query));
+    if (!item.hidden) count++;
+  }
+  section.querySelector('[role="status"]').hidden = count !== 0;
+}
+function update() {
+  filter("work", byId("when").value, "");
+  filter("family", byId("group").value, byId("name").value);
+}
+function expand() {
+  const id = location.hash.slice(1);
+  if (["mail","review"].includes(id)) byId(id).open = true;
+}
+for (const key of ["when","group","name"]) byId(key).addEventListener("input",update);
+window.addEventListener("hashchange",expand);
+document.querySelectorAll("nav a").forEach(link=>link.addEventListener("click",()=>{
+  const section = byId(link.hash.slice(1));
+  if (section.tagName === "DETAILS") section.open=true;
+}));
+update();expand();
+</script></body></html>

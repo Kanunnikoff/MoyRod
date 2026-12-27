@@ -8,7 +8,7 @@ from pathlib import Path
 
 from book import read_project, text
 from evidence import require, valid_id
-from exchange import digest
+from exchange import MAX_SIZE, decode, digest, proposal
 from plates import read
 from workspace import locked
 
@@ -239,11 +239,58 @@ def evaluate(book, inputs=None, minutes=60):
     }
 
 
+def discrepancies(book, path, encoding="utf-8-sig"):
+    """Пересчитываем сравнение для текущей версии книги без импорта."""
+    require(path.stat().st_size <= MAX_SIZE, "Слишком большой файл")
+    people, pairs, issues = decode(path.read_bytes(), encoding)
+    review = proposal(book.d, people, pairs)
+    tasks = {}
+    labels = {"born": "рождение", "died": "смерть"}
+    namesakes = {item for group in review["same_names"] for item in group}
+    for key, matches in review["matches"].items():
+        for match in matches:
+            person = match["id"]
+            row = people[key]
+            reasons = [labels[k] for k in match["differences"]]
+            if key in namesakes or len(matches) > 1:
+                reasons.append("есть тёзки или несколько совпадений")
+            if not reasons:
+                continue
+            # В тексте задания нет внешних имён, контактов или адресов.
+            # Изменение сравниваемых данных снимает старое решение только для этой пары.
+            token = "G" + digest([key, row, book.people[person], reasons])[:14]
+            tasks[token] = {
+                "person": person,
+                "question": "Один ли это человек? Сверить · "
+                + ", ".join(reasons)
+                + ".",
+                "options": [
+                    {
+                        "type": "index",
+                        "access": "free",
+                        "minutes": 10,
+                        "source": f"GEDCOM · строка {row['line']}",
+                        "expected": "Различить людей или установить причину расхождения",
+                        "step": "Сверить родителей, место и даты по исходным записям. Не объединять автоматически.",
+                    }
+                ],
+            }
+    return tasks, issues
+
+
 def main():
     os.umask(0o077)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("project", type=Path)
     cli.add_argument("--plan", type=Path)
+    cli.add_argument(
+        "--gedcom",
+        type=Path,
+        help="Добавить в очередь расхождения и тёзок без применения импорта",
+    )
+    cli.add_argument(
+        "--encoding", choices=("utf-8-sig", "utf-16", "cp1251"), default="utf-8-sig"
+    )
     cli.add_argument("--minutes", type=int, default=60)
     cli.add_argument("--template", type=Path)
     cli.add_argument("--draft", action="store_true")
@@ -251,10 +298,20 @@ def main():
     try:
         with locked(a.project):
             b, _ = read_project(a.project, a.draft)
+            additional, issues = (
+                discrepancies(b, a.gedcom, a.encoding) if a.gedcom else ({}, [])
+            )
+            custom = read(a.plan) if a.plan else {}
+            require(isinstance(custom, dict), "Нужен словарь вопросов")
+            selected = {**additional, **custom}
+            result = evaluate(b, selected, a.minutes)
+            if a.gedcom:
+                result.update(comparisons=len(additional), gedcom_notes=issues)
             if a.template:
                 with a.template.open("x", encoding="utf8") as out:
-                    json.dump(template(b), out, ensure_ascii=False, indent=2)
-            result = evaluate(b, read(a.plan) if a.plan else {}, a.minutes)
+                    json.dump(
+                        {**template(b), **selected}, out, ensure_ascii=False, indent=2
+                    )
             print(json.dumps(result, ensure_ascii=False, indent=2))
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         cli.error(str(exc))
