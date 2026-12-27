@@ -13,6 +13,7 @@ from string import Template
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ROUTES = {
+    "budget": "budget",
     "matches": "matches",
     "trials": "trials",
     "transfer": "transfer",
@@ -67,6 +68,7 @@ python scripts/studio.py КОМАНДА [параметры]
   transfer                  Обмен GEDCOM и GEDCOM X
   trials                    Испытания помощника на вымышленных семьях
   matches                   Генетическая генеалогия
+  budget                    Расходы и проверка результата
   guide [раздел]            список тем или один справочник
 
 Исследование · import, team, watch, language, early, parish, research,
