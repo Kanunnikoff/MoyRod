@@ -18,6 +18,8 @@ Download [the fictional family](https://github.com/Kanunnikoff/MoyRod/releases/l
 
 Use the [command index](skills/moyrod/references/paths.md) to investigate a parish, compare households, review old handwriting, prepare an archive inquiry or check GEDCOM sources. Coverage includes FamilySearch, VGD, Russian archival guides, military databases, regional archives, libraries and local institutions. Access varies. Some services require your own browser session. An inaccessible record must stay unresolved.
 
+Before suggesting contact with a military authority, the assistant considers potential consequences for the person making the inquiry, including conscription or mobilization. If the risk is unclear, it asks for clarification first and suggests alternative sources. Browsing public historical records requires no personal military details.
+
 Keep your project outside the installation directory and version control. Never upload private trees or DNA files to public services. Research notes, review pages and logs may identify people even when the public book hides them. Review every export. No command guarantees identification, archive access or scheduled monitoring.
 
 [MIT license](LICENSE)

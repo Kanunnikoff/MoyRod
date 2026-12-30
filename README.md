@@ -99,6 +99,8 @@ HTM работает без сети. В PDF сохраняются перехо
 | Сохранить воспоминания | [Разговоры с родными](skills/moyrod/references/oral.md), [фотографии и вещи](skills/moyrod/references/photos.md), [подготовка издания для семьи](skills/moyrod/references/memory.md) |
 | Написать в учреждение | [Порядок работы и образцы запросов](skills/moyrod/references/letters.md), [конструктор письма](skills/moyrod/references/templates.md), [ответы, сроки и расходы](skills/moyrod/references/office.md) |
 
+Перед обращением в военкомат или другое военное ведомство помощник оценивает возможные последствия для самого заявителя, включая призыв и мобилизацию. При сомнениях он сначала задаёт уточняющие вопросы и предлагает другие источники. Для просмотра открытых документов о предке сведения о воинском учёте пользователя не нужны.
+
 [Пример реестра обращений в Excel](demo/requests.xlsx) · [Обзор обращений в браузере](https://github.com/Kanunnikoff/MoyRod/releases/latest/download/dashboard.htm) · [Обзор в PDF](demo/dashboard.pdf)
 
 ## Источники

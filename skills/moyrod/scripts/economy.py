@@ -103,7 +103,7 @@ def draft_letter(topic, context):
     text(context)
     card = history.GUIDE[topic]
     body = (
-        "Прошу по возможности "
+        "Прошу Вас по возможности "
         + card["ask"]
         + ". Если такие документы не сохранились, буду благодарен за подсказку, где продолжить поиск. Возможно, помогут "
         + card["alternative"]

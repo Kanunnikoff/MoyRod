@@ -28,10 +28,10 @@
     "successor": ["Место хранения документов", "подсказать, кому передали документы и сохранился ли акт передачи", "прежнее название и год реорганизации"],
     "trade": ["Торговля и промыслы", "проверить торговые ведомости и налоговые списки на имя владельца", "волость, предприятие и годы"],
     "parish": ["Приходская община", "проверить поимённый список членов общины и состав семьи", "храм, населённый пункт, период"],
-    "thanks": ["Благодарность", "Благодарю за внимательное отношение и помощь в сохранении семейной истории. Ваши сведения очень важны для нашей семьи.", "какие именно сведения помогли"]
+    "thanks": ["Благодарность", "Благодарю Вас за внимание и помощь в поиске сведений о нашей семье.", "какие именно сведения помогли"]
   },
   "languages": {
-    "ru": ["Уважаемые сотрудники учреждения!", "Исследую историю своей семьи.", "Прошу предварительно сообщить стоимость и дождаться моего согласия до начала платных работ.", "С уважением,"],
+    "ru": ["Уважаемые сотрудники [название учреждения или отдела]!", "Я восстанавливаю историю своей семьи.", "Если работа потребует оплаты, прошу Вас заранее сообщить стоимость и дождаться моего согласия.", "С уважением,"],
     "en": ["Dear Sir or Madam,", "I am researching my family history.", "Please provide an estimate and wait for my approval before undertaking any paid work.", "Yours faithfully,"],
     "de": ["Sehr geehrte Damen und Herren,", "ich erforsche meine Familiengeschichte.", "Bitte teilen Sie mir die voraussichtlichen Kosten mit und warten Sie vor kostenpflichtigen Arbeiten auf meine Zustimmung.", "Mit freundlichen Grüßen"],
     "pl": ["Szanowni Państwo,", "badam historię mojej rodziny.", "Proszę o podanie przewidywanych kosztów i o zaczekanie na moją zgodę przed podjęciem odpłatnych prac.", "Z poważaniem"],
