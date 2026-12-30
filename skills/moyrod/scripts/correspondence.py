@@ -147,14 +147,33 @@ def letter(topic, lang, context, body="", signature="[подпись]"):
     )
     title, request, hints = LIBRARY["topics"][topic]
     greeting, intro, price, ending = LIBRARY["languages"][lang]
+    # Тема сама по себе не определяет получателя. Памятка остаётся в поле
+    # проверки, чтобы сведения о заявителе не попали в текст для учреждения.
+    if topic in {"service", "draft", "grave"}:
+        hints += (
+            ". Если адресат — военное ведомство, оцени риски для заявителя, "
+            "включая призыв и мобилизацию. При сомнениях или нехватке сведений "
+            "сначала уточни их у пользователя. См. references/letters.md."
+        )
     if not body:
         require(lang == "ru", "Переведите согласованный содержательный абзац целиком")
-        body = request if topic == "thanks" else "Прошу по возможности " + request + "."
+        body = request if topic == "thanks" else "Прошу Вас по возможности " + request + "."
         if topic not in {"thanks", "follow", "price"}:
             body += " Буду признателен за указание источника сведений или возможного места хранения документов."
-    parts = [greeting, intro, context, body]
+    # Во вводном абзаце связываем цель поиска с обстоятельствами семьи.
+    # При продолжении переписки контекст уже содержит повод для ответа.
+    if lang == "ru":
+        opening = context.strip()
+        if topic not in {"thanks", "follow", "clarify"}:
+            opening = (intro + " " + opening).strip()
+        parts = [greeting, opening, body]
+    else:
+        parts = [greeting, intro, context, body]
     if topic not in {"thanks", "follow"}:
         parts.append(price)
+    if lang == "ru" and topic != "thanks":
+        parts.append("Благодарю Вас за внимание к моей просьбе!")
+    parts = [part for part in parts if part.strip()]
     return {
         "topic": title,
         "check": hints,

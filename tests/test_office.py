@@ -90,6 +90,37 @@ class Rules(unittest.TestCase):
         with self.assertRaises(ValueError):
             correspondence.letter("photo", "de", "ABC")
 
+    def test_russian_correspondence_layout(self):
+        # Два связанных предложения остаются вместе, авторский текст и подпись
+        # сохраняются дословно. В ответе не повторяем вступление первого письма.
+        context = "Ищу школьную летопись. Год известен со слов родных."
+        request = "Подскажите, пожалуйста, есть ли у Вас опись?"
+        signature = "И. П. Примеров"
+        for topic in ("school", "clarify", "thanks", "follow"):
+            letter = correspondence.letter(topic, "ru", context, request, signature)
+            blocks = letter["text"].split("\n\n")
+            self.assertTrue(all(block.strip() for block in blocks))
+            self.assertTrue(blocks[1].endswith(context))
+            if topic != "school":
+                self.assertEqual(blocks[1], context)
+            self.assertEqual(blocks[2], request)
+            self.assertEqual(blocks[-1].splitlines()[-1], signature)
+
+    def test_military_inquiry_keeps_risk_check_private(self):
+        for topic in ("service", "draft", "grave"):
+            with self.subTest(topic=topic):
+                context = "Ищу сведения о родственнике."
+                body = "Подскажите, пожалуйста, где хранится опись?"
+                original = correspondence.LIBRARY["topics"][topic][2]
+                draft = correspondence.letter(topic, "ru", context, body)
+                self.assertTrue(draft["check"].startswith(original))
+                self.assertIn("мобилизац", draft["check"])
+                self.assertNotIn("мобилизац", draft["text"])
+                self.assertIn(body, draft["text"].split("\n\n"))
+                self.assertEqual(correspondence.LIBRARY["topics"][topic][2], original)
+        civil = correspondence.letter("school", "ru", "Учебный пример")
+        self.assertEqual(civil["check"], correspondence.LIBRARY["topics"]["school"][2])
+
     def test_legacy(self):
         old = event(1, "старый этап", "ищем")
         self.assertEqual(correspondence.current([old], 1)["Q1"], old)
